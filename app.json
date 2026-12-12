@@ -1,1 +1,33 @@
+{
+  "expo": {
+    "name": "Zikir, Dua ve İslam Kahramanları",
+    "slug": "zikir-dua-kahramanlar",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.islamiyasam.zikirduakahramanlar",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#1B4332"
+      },
+      "permissions": [
+        "RECEIVE_BOOT_COMPLETED",
+        "SCHEDULE_EXACT_ALARM",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "color": "#1B4332"
+        }
+      ]
+    ]
+  }
+}
 
