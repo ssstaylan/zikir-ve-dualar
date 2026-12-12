@@ -1,0 +1,292 @@
+export const GORSEL_HAVUZU = {
+  cennetManzaralari: [
+    'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80',
+    'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80',
+    'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80',
+    'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80',
+    'https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=800&q=80',
+    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',
+    'https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=800&q=80'
+  ],
+  tarihiSahneler: [
+    'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=800&q=80',
+    'https://images.unsplash.com/photo-1564769625905-50e93615e769?w=800&q=80',
+    'https://images.unsplash.com/photo-1519817650390-64a93db51149?w=800&q=80',
+    'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=800&q=80',
+    'https://images.unsplash.com/photo-1551041777-ed277b8dd348?w=800&q=80',
+    'https://images.unsplash.com/photo-1590076215667-875d4ef2d7de?w=800&q=80'
+  ]
+};
+
+export const ZIKIRLER = [
+  {
+    id: 'z1',
+    baslik: 'Tevhid Zikri',
+    arapca: 'لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+    okunus: 'Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü’l-mülkü ve lehü’l-hamdü ve hüve alâ külli şey’in kadîr.',
+    anlam: 'Allah’tan başka ilah yoktur; O tektir, ortağı yoktur. Mülk yalnızca O’nundur, hamd O’na mahsustur ve O her şeye hakkıyla kadirdir.',
+    fazilet: 'Günde yüz defa okuyana on köle azat etmiş gibi sevap yazılır, yüz iyilik kaydedilir ve o gün akşama kadar şeytandan korunur.',
+    gorselIndex: 0,
+    kaynaklar: [
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Daavât, 64 (Hadis No: 6403)' },
+      { eser: 'Sahîh-i Müslim', yazar: 'İmam Müslim', detay: 'Zikir ve Dua, 28 (Hadis No: 2691)' }
+    ]
+  },
+  {
+    id: 'z2',
+    baslik: 'Tenzih ve Hamd Tesbihi',
+    arapca: 'سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ، سُبْحَانَ اللّٰهِ الْعَظِيمِ',
+    okunus: 'Sübhânallâhi ve bi-hamdihî, sübhânallâhi’l-azîm.',
+    anlam: 'Allah’ı hamd ile tüm noksan sıfatlardan tenzih ederim; yüce Allah’ı bütün eksikliklerden uzak tutarım.',
+    fazilet: 'Dile çok hafif, mizan terazisinde çok ağır gelen ve Rahman olan Allah’a pek sevimli iki mübarek kelimedir.',
+    gorselIndex: 1,
+    kaynaklar: [
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Daavât, 65; Tevhîd, 58 (Hadis No: 7563)' },
+      { eser: 'Sahîh-i Müslim', yazar: 'İmam Müslim', detay: 'Zikir, 31 (Hadis No: 2694)' }
+    ]
+  },
+  {
+    id: 'z3',
+    baslik: 'Havkale (Güç ve Kudret Zikri)',
+    arapca: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَلِيِّ الْعَظِيمِ',
+    okunus: 'Lâ havle ve lâ kuvvete illâ billâhi’l-aliyyi’l-azîm.',
+    anlam: 'Günahlardan kaçacak güç de ibadet edecek kuvvet de ancak yüce ve azamet sahibi Allah’ın yardımıyladır.',
+    fazilet: 'Peygamber Efendimiz (s.a.v.) bu zikri "Cennet hazinelerinden bir hazine" olarak müjdelemiştir.',
+    gorselIndex: 2,
+    kaynaklar: [
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Meğâzî, 38; Daavât, 50 (Hadis No: 6384)' },
+      { eser: 'Sahîh-i Müslim', yazar: 'İmam Müslim', detay: 'Zikir, 44 (Hadis No: 2704)' }
+    ]
+  },
+  {
+    id: 'z4',
+    baslik: 'Seyyidü’l-İstiğfar (Bağışlanma Zikri)',
+    arapca: 'أَسْتَغْفِرُ اللّٰهَ الْعَظِيمَ الَّذِي لَا إِلٰهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ',
+    okunus: 'Estağfirullâhe’l-azîm ellezî lâ ilâhe illâ hüve’l-Hayye’l-Kayyûme ve etûbü ileyh.',
+    anlam: 'Kendisinden başka ilah bulunmayan, daima diri ve her şeyin varlığını sürdüren yüce Allah’tan bağışlanma diler ve O’na tövbe ederim.',
+    fazilet: 'Kalpten inanarak okuyan kimsenin günahlarının affedileceği rivayet edilmiştir.',
+    gorselIndex: 3,
+    kaynaklar: [
+      { eser: 'Sünen-i Ebû Dâvûd', yazar: 'Ebû Dâvûd es-Sicistânî', detay: 'Vitir, 26 (Hadis No: 1517)' },
+      { eser: 'Sünen-i Tirmizî', yazar: 'İmam Tirmizî', detay: 'Daavât, 118 (Hadis No: 3577)' }
+    ]
+  },
+  {
+    id: 'z5',
+    baslik: 'Dört Büyük Tesbih (Bâkıyât-ı Sâlihât)',
+    arapca: 'سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ',
+    okunus: 'Sübhânallâhi ve’l-hamdü lillâhi ve lâ ilâhe illallâhu vallâhu ekber.',
+    anlam: 'Allah her türlü noksandan uzaktır, tüm hamd O’na aittir, Allah’tan başka ilah yoktur ve Allah en büyüktür.',
+    fazilet: 'Peygamber Efendimiz (s.a.v.), bu sözleri söylemenin üzerine güneş doğan her şeyden daha sevimli olduğunu bildirmiştir.',
+    gorselIndex: 4,
+    kaynaklar: [
+      { eser: 'Sahîh-i Müslim', yazar: 'İmam Müslim', detay: 'Zikir, 32 (Hadis No: 2695)' }
+    ]
+  },
+  {
+    id: 'z6',
+    baslik: 'Salât-ı Şerîfe',
+    arapca: 'اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ',
+    okunus: 'Allâhümme salli alâ Seyyidinâ Muhammedin ve alâ âli Seyyidinâ Muhammed.',
+    anlam: 'Allah’ım! Efendimiz Muhammed’e ve Efendimiz Muhammed’in ailesine salat ve rahmet eyle.',
+    fazilet: 'Kim Peygamber Efendimize bir defa salat getirirse, Allah ona on rahmet eder ve on derecesini yükseltir.',
+    gorselIndex: 5,
+    kaynaklar: [
+      { eser: 'Sahîh-i Müslim', yazar: 'İmam Müslim', detay: 'Salât, 70 (Hadis No: 408)' }
+    ]
+  },
+  {
+    id: 'z7',
+    baslik: 'Rıza ve Teslimiyet Zikri',
+    arapca: 'رَضِيتُ بِاللّٰهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ نَبِيًّا',
+    okunus: 'Radîtü billâhi Rabben, ve bi’l-İslâmi dînen, ve bi-Muhammedin nebiyyâ.',
+    anlam: 'Rab olarak Allah’tan, din olarak İslam’dan, peygamber olarak Hz. Muhammed’den (s.a.v.) razı oldum.',
+    fazilet: 'Sabah ve akşam üçer defa okuyanı kıyamet gününde razı etmek Allah üzerine bir hak olur.',
+    gorselIndex: 6,
+    kaynaklar: [
+      { eser: 'Sünen-i Ebû Dâvûd', yazar: 'Ebû Dâvûd es-Sicistânî', detay: 'Edeb, 101 (Hadis No: 5072)' },
+      { eser: 'Sünen-i Tirmizî', yazar: 'İmam Tirmizî', detay: 'Daavât, 13 (Hadis No: 3389)' }
+    ]
+  }
+];
+
+export const DUALAR = [
+  {
+    id: 'd1',
+    peygamber: 'Hz. Muhammed (s.a.v.)',
+    baslik: 'Dünya ve Ahiret İyiliği Duası',
+    arapca: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+    okunus: 'Rabbenâ âtinâ fi’d-dünyâ haseneten ve fi’l-âhirati haseneten ve kınâ azâbe’n-nâr.',
+    anlam: 'Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.',
+    gorselIndex: 0,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'Bakara Suresi, 201. Ayet' },
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Daavât, 55 (Efendimizin en sık okuduğu dua)' }
+    ]
+  },
+  {
+    id: 'd2',
+    peygamber: 'Hz. Muhammed (s.a.v.)',
+    baslik: 'Kalpleri Sabit Kılma Duası',
+    arapca: 'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',
+    okunus: 'Yâ Mukallibe’l-kulûb, sebbit kalbî alâ dînik.',
+    anlam: 'Ey kalpleri halden hale çeviren Allah’ım! Kalbimi dinin üzere sabit kıl.',
+    gorselIndex: 1,
+    kaynaklar: [
+      { eser: 'Sünen-i Tirmizî', yazar: 'İmam Tirmizî', detay: 'Kader, 7 (Hadis No: 2140)' }
+    ]
+  },
+  {
+    id: 'd3',
+    peygamber: 'Hz. Muhammed (s.a.v.)',
+    baslik: 'Hidayet, Takva ve Gönül Zenginliği Duası',
+    arapca: 'اَللّٰهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى',
+    okunus: 'Allâhümme innî es’elüke’l-hüdâ ve’t-tükâ ve’l-afâfe ve’l-ğınâ.',
+    anlam: 'Allah’ım! Senden hidayet, takva, iffet ve gönül zenginliği isterim.',
+    gorselIndex: 2,
+    kaynaklar: [
+      { eser: 'Sahîh-i Müslim', yazar: 'İmam Müslim', detay: 'Zikir ve Dua, 72 (Hadis No: 2721)' }
+    ]
+  },
+  {
+    id: 'd4',
+    peygamber: 'Hz. Muhammed (s.a.v.)',
+    baslik: 'Sıkıntı ve Kederden Sığınma Duası',
+    arapca: 'اَللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ',
+    okunus: 'Allâhümme innî eûzü bike mine’l-hemmi ve’l-hazen, ve’l-aczi ve’l-kesel.',
+    anlam: 'Allah’ım! Kederden ve üzüntüden, acizlikten ve tembellikten sana sığınırım.',
+    gorselIndex: 3,
+    kaynaklar: [
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Daavât, 36 (Hadis No: 6369)' }
+    ]
+  },
+  {
+    id: 'd5',
+    peygamber: 'Hz. Muhammed (s.a.v.)',
+    baslik: 'Faydalı İlim ve Helal Rızık Duası',
+    arapca: 'اَللّٰهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا',
+    okunus: 'Allâhümme innî es’elüke ilmen nâfian ve rızkan tayyiben ve amelen mütekabbelâ.',
+    anlam: 'Allah’ım! Senden faydalı ilim, temiz ve helal rızık, kabul olunmuş salih amel isterim.',
+    gorselIndex: 4,
+    kaynaklar: [
+      { eser: 'Sünen-i İbn Mâce', yazar: 'İbn Mâce', detay: 'İkâmetü’s-Salât, 32 (Hadis No: 925)' }
+    ]
+  },
+  {
+    id: 'd6',
+    peygamber: 'Hz. Yunus (a.s.)',
+    baslik: 'Darlıktan Kurtuluş Tesbihi',
+    arapca: 'لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',
+    okunus: 'Lâ ilâhe illâ ente sübhâneke innî küntü mine’z-zâlimîn.',
+    anlam: 'Senden başka hiçbir ilah yoktur. Seni tüm noksanlıklardan tenzih ederim. Gerçekten ben kendine zulmedenlerden oldum.',
+    gorselIndex: 5,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'Enbiyâ Suresi, 87. Ayet' }
+    ]
+  },
+  {
+    id: 'd7',
+    peygamber: 'Hz. Musa (a.s.)',
+    baslik: 'Gönül Ferahlığı ve İş Kolaylığı Duası',
+    arapca: 'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي',
+    okunus: 'Rabbi’şrah lî sadrî ve yessir lî emrî vahlül ukdeten min lisânî yefkahû kavlî.',
+    anlam: 'Rabbim! Göğsüme genişlik ver, işimi kolaylaştır, dilimdeki düğümü çöz ki sözümü iyi anlasınlar.',
+    gorselIndex: 6,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'Tâhâ Suresi, 25-28. Ayetler' }
+    ]
+  },
+  {
+    id: 'd8',
+    peygamber: 'Hz. İbrahim (a.s.)',
+    baslik: 'Nesil ve Namaz İstikameti Duası',
+    arapca: 'رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ',
+    okunus: 'Rabbi’calnî mukîme’s-salâti ve min zürriyyetî rabbenâ ve tekabbel duâ.',
+    anlam: 'Rabbim! Beni ve soyumdan gelecekleri namazı dosdoğru kılanlardan eyle. Rabbimiz, duamı kabul buyur.',
+    gorselIndex: 0,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'İbrâhîm Suresi, 40. Ayet' }
+    ]
+  }
+];
+
+export const KAHRAMANLAR = [
+  {
+    id: 'k1',
+    isim: 'Hz. Ebû Bekir es-Sıddîk (r.a.)',
+    unvan: 'Sadakat Timsali ve İlk Halife',
+    donem: '573 – 634',
+    ozet: 'Hicret yolculuğunda Sevr Mağarası’nda Peygamberimizin yol arkadaşı; tereddütsüz imanın ve cömertliğin zirvesi.',
+    hikaye: 'Hz. Ebû Bekir (r.a.), İslam’ın ilk günlerinden itibaren malını ve canını hak davaya adamış, en zor anlarda dahi zerre kadar şüpheye düşmediği için "es-Sıddîk" (özü sözü doğru, tereddütsüz tasdik eden) unvanını almıştır.\n\nTebük Seferi öncesinde tüm mal varlığını infak için getirdiğinde Peygamber Efendimizin "Ailene ne bıraktın?" sorusuna verdiği "Onlara Allah ve Resulünü bıraktım" cevabı, teslimiyet tarihinin en parlak hatıralarındandır. Vefatının ardından ortaya çıkan dinden dönme hareketlerini kararlılıkla bastırmış ve Kur’an-ı Kerim’in iki kapak arasında toplanmasını sağlayarak İslam medeniyetinin temelini korumuştur.',
+    gorselIndex: 0,
+    kaynaklar: [
+      { eser: 'el-Bidâye ve’n-Nihâye', yazar: 'İbn Kesîr', detay: 'Cilt 7, Halife Hz. Ebû Bekir Bölümü' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Mustafa Fayda', detay: 'Ebû Bekir Maddesi, Cilt 10, s. 101-108' }
+    ]
+  },
+  {
+    id: 'k2',
+    isim: 'Hz. Ömer el-Fârûk (r.a.)',
+    unvan: 'Adaletin ve Devlet Nizamının Öncüsü',
+    donem: '584 – 644',
+    ozet: 'Hak ile batılı kesin çizgilerle ayıran adalet anlayışı ve Kudüs’ü barışla teslim alan devlet adamlığı.',
+    hikaye: 'Müslüman oluşuyla Mekke’de Kâbe’de açıktan namaz kılınmasına vesile olan Hz. Ömer (r.a.), hilafeti döneminde adaleti devlet yönetiminin merkezine yerleştirmiştir.\n\nKudüs’ün fethi sırasında şehri bizzat teslim almaya giderken hizmetkârıyla deveye sırayla binmesi ve şehre yürüyerek girmesi, mütevazı liderliğin sembolü olmuştur. "Fırat kenarında bir kuzuyu kurt kapsa ilahi adalet onu Ömer’den sorar" sözü, yönetimde sorumluluk bilincinin asırlar boyu süren ölçüsüdür.',
+    gorselIndex: 1,
+    kaynaklar: [
+      { eser: 'Târîhu’l-Ümem ve’l-Mülûk', yazar: 'İmam Taberî', detay: 'Cilt 4, Hz. Ömer Dönemi Olayları' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Mustafa Fayda', detay: 'Ömer Maddesi, Cilt 34, s. 44-51' }
+    ]
+  },
+  {
+    id: 'k3',
+    isim: 'Hz. Hatice bint Huveylid (r.a.)',
+    unvan: 'Müminlerin İlk Annesi ve Vefa Abidesi',
+    donem: '555 – 619',
+    ozet: 'İlk vahyin heyecanında Peygamberimize sığınak olan, tüm varlığıyla ilk Müslümanları ayakta tutan büyük şahsiyet.',
+    hikaye: 'Hira Mağarası’nda ilk vahiy indiğinde büyük bir heyecan ve ürpertiyle evine dönen Peygamber Efendimizi "Allah seni asla utandırmaz; çünkü sen akrabayı gözetir, doğru konuşur, güçsüzün yükünü taşırsın" sözleriyle teselli eden ilk insandır.\n\nMekke’deki boykot yıllarında bütün servetini Müslümanların geçimi için harcamış, vefat ettiği yıl İslam tarihinde "Hüzün Yılı" olarak anılmıştır.',
+    gorselIndex: 2,
+    kaynaklar: [
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Bed’ü’l-Vahy, 3 (Hadis No: 3)' },
+      { eser: 'es-Sîretü’n-Nebeviyye', yazar: 'İbn Hişâm', detay: 'Cilt 1, İlk Vahiy ve Hz. Hatice Bölümü' }
+    ]
+  },
+  {
+    id: 'k4',
+    isim: 'Hâlid bin Velîd (r.a.)',
+    unvan: 'Seyfullah (Allah’ın Kılıcı)',
+    donem: '592 – 642',
+    ozet: 'Katıldığı hiçbir meydan savaşını kaybetmeyen askeri deha ve emre itaatin eşsiz örneği.',
+    hikaye: 'Mute Savaşı’nda üç komutanın şehit düşmesinin ardından sancağı devralarak sayıca katbekat üstün orduya karşı İslam birliğini düzenli biçimde geri çekmeyi başarmış ve Peygamber Efendimiz tarafından "Seyfullah" unvanıyla onurlandırılmıştır.\n\nYermük Meydan Muharebesi’nin en kritik anında başkomutanlık görevinden alındığı emri aldığında dahi hiçbir kırgınlık göstermeden sıradan bir nefer gibi savaşmaya devam etmesi, onun makam için değil Allah rızası için mücadele ettiğini göstermiştir.',
+    gorselIndex: 3,
+    kaynaklar: [
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Meğâzî, 44 (Mute Savaşı)' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Ali Aksu', detay: 'Hâlid b. Velîd Maddesi, Cilt 15, s. 289-292' }
+    ]
+  },
+  {
+    id: 'k5',
+    isim: 'Selâhaddîn-i Eyyûbî',
+    unvan: 'Kudüs Fatihi ve Merhamet Sultanı',
+    donem: '1138 – 1193',
+    ozet: '88 yıllık işgalin ardından Kudüs’ü yeniden özgürlüğüne kavuşturan ve zafer günü bile merhameti elden bırakmayan komutan.',
+    hikaye: 'Haçlı seferleriyle parçalanan İslam coğrafyasını sabır ve hikmetle birleştiren Selâhaddîn-i Eyyûbî, 1187 yılında Hıttîn Zaferi’nin ardından Kudüs’ü fethetmiştir.\n\nŞehre girdiğinde, 88 yıl önce yaşanan katliamların aksine tek bir sivilin dahi kılına dokunulmaması emrini vermiş; fidyesini ödeyemeyen yoksul halkın bile özgürce şehirden çıkmasına izin vererek düşmanlarının dahi saygısını kazanmıştır. Vefat ettiğinde şahsi hazinesinden cenaze masraflarını bile karşılamayacak kadar az mal çıkmıştır.',
+    gorselIndex: 4,
+    kaynaklar: [
+      { eser: 'en-Nevâdirü’s-Sultâniyye', yazar: 'Bahâeddin İbn Şeddâd', detay: 'Kudüs’ün Fethi Bölümü' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Ramazan Şeşen', detay: 'Selâhaddîn-i Eyyûbî Maddesi, Cilt 36, s. 337-340' }
+    ]
+  },
+  {
+    id: 'k6',
+    isim: 'Fatih Sultan Mehmed',
+    unvan: 'Çağ Açıp Çağ Kapatan Sultan',
+    donem: '1432 – 1481',
+    ozet: 'Henüz 21 yaşında İstanbul’u fethederek Peygamber müjdesine nail olan ilim, strateji ve hoşgörü hükümdarı.',
+    hikaye: 'Yedi dil bilen, matematik ve mühendislik hesaplarıyla bizzat şahi toplarının çizimlerine katılan Sultan II. Mehmed, gemileri karadan Haliç’e indirerek tarihin akışını değiştiren bir stratejiye imza atmıştır.\n\n29 Mayıs 1453’te İstanbul’u fethettikten sonra şehrin tüm sakinlerine inanç ve ibadet özgürlüğü tanımış, Ayasofya’yı camiye dönüştürürken tarihi dokusunu korumuş ve İstanbul’u dönemin en büyük ilim ve sanat merkezlerinden biri haline getirmiştir.',
+    gorselIndex: 5,
+    kaynaklar: [
+      { eser: 'Târîh-i Ebü’l-Feth', yazar: 'Tursun Bey', detay: 'İstanbul’un Fethi Bölümü' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Halil İnalcık', detay: 'Mehmed II Maddesi, Cilt 28, s. 395-407' }
+    ]
+  }
+];
