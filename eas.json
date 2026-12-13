@@ -5,6 +5,9 @@
   },
   "build": {
     "preview": {
+      "cache": {
+        "disabled": true
+      },
       "android": {
         "buildType": "apk",
         "image": "ubuntu-22.04-jdk-17-ndk-r26b"
