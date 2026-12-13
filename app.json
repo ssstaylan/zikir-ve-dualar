@@ -9,7 +9,8 @@
       "**/*"
     ],
     "android": {
-      "package": "com.islamiyasam.zikirduakahramanlar",
+            "package": "com.ssstaylan.zikirdualar",
+
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#1B4332"
