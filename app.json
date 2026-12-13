@@ -27,7 +27,12 @@
           "color": "#1B4332"
         }
       ]
-    ]
+    ],
+    "owner": "ssstaylan",
+    "extra": {
+      "eas": {
+        "projectId": "3ffad1ec-44f2-424e-ab82-cb9a245313b3"
+      }
+    }
   }
 }
-
