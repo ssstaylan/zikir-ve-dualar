@@ -19,6 +19,7 @@
     },
     "plugins": [
       "expo-notifications",
+      "./withFixAndroid.js",
       [
         "expo-build-properties",
         {
