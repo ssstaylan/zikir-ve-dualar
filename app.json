@@ -9,12 +9,8 @@
       "**/*"
     ],
     "android": {
-            "package": "com.ssstaylan.zikirdualar",
-
+      "package": "com.ssstaylan.zikirdualar",
       "versionCode": 1,
-      "adaptiveIcon": {
-        "backgroundColor": "#1B4332"
-      },
       "permissions": [
         "RECEIVE_BOOT_COMPLETED",
         "SCHEDULE_EXACT_ALARM",
@@ -22,12 +18,7 @@
       ]
     },
     "plugins": [
-      [
-        "expo-notifications",
-        {
-          "color": "#1B4332"
-        }
-      ]
+      "expo-notifications"
     ],
     "owner": "ssstaylan",
     "extra": {
