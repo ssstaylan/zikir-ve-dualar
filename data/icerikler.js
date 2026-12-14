@@ -569,6 +569,192 @@ export const KAHRAMANLAR = [
       { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Halil İnalcık', detay: 'Mehmed II Maddesi, Cilt 28, s. 395-407' }
     ]
   }
+    ,
+  {
+    id: 'k7',
+    isim: 'Hz. Ali el-Murtazâ (r.a.)',
+    unvan: 'İlim Şehrinin Kapısı ve Haydar-ı Kerrâr',
+    donem: '600 – 661',
+    ozet: 'Hicret gecesi Peygamberimizin yatağına yatarak canını feda etmeye hazır olduğunu gösteren cesaret ve hikmet timsali.',
+    hikaye: 'Henüz çocuk yaşta İslam’ı kabul eden Hz. Ali (r.a.), Hicret gecesi müşriklerin suikast planına rağmen Peygamber Efendimizin emanetlerini sahiplerine teslim etmek üzere onun yatağında yatmayı tereddütsüz kabul etmiştir.\n\nHayber Kalesi’nin fethindeki kahramanlığı ve derin fıkıh bilgisiyle tanınan Hz. Ali, "Ben ilmin şehriyim, Ali de onun kapısıdır" iltifatına mazhar olmuş; adalet, hitabet ve hikmet dolu sözleriyle İslam düşünce tarihine derin izler bırakmıştır.',
+    gorselIndex: 0,
+    kaynaklar: [
+      { eser: 'es-Sîretü’n-Nebeviyye', yazar: 'İbn Hişâm', detay: 'Cilt 2, Hicret Gecesi Bölümü' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Ethem Ruhi Fığlalı', detay: 'Ali Maddesi, Cilt 2, s. 371-374' }
+    ]
+  },
+  {
+    id: 'k8',
+    isim: 'Hz. Bilâl-i Habeşî (r.a.)',
+    unvan: 'İslam’ın İlk Müezzini ve Sabır Abidesi',
+    donem: '581 – 641',
+    ozet: 'Kızgın kumlar üzerinde ağır kayalar altında dahi "Ehad! Ehad!" diyerek imanından taviz vermeyen sadakat örneği.',
+    hikaye: 'Mekke’nin en çetin işkencelerine maruz kalmasına rağmen tevhid inancından dönmeyen Hz. Bilâl (r.a.), Hz. Ebû Bekir tarafından azat edilerek özgürlüğüne kavuşmuştur.\n\nMedine’de Mescid-i Nebevî inşa edildiğinde İslam’ın ilk ezanını okumuş, Mekke’nin fethi günü Kâbe’nin damına çıkarak okuduğu ezanla İslam’da ırk ve sınıf üstünlüğünün olmadığını tüm dünyaya ilan etmiştir.',
+    gorselIndex: 1,
+    kaynaklar: [
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Ezân, 1 (Ezanın Meşruiyeti)' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Mustafa Fayda', detay: 'Bilâl-i Habeşî Maddesi, Cilt 6, s. 152-153' }
+    ]
+  },
+  {
+    id: 'k9',
+    isim: 'Mus’ab bin Umeyr (r.a.)',
+    unvan: 'İslam’ın İlk Öğretmeni ve Medine Elçisi',
+    donem: '585 – 625',
+    ozet: 'Mekke’nin en varlıklı hayatını hakikat uğruna terk edip Medine’yi İslam’a hazırlayan genç davetçi.',
+    hikaye: 'Mekke’nin en seçkin ailesinin evladı olan Mus’ab bin Umeyr (r.a.), Müslüman olduktan sonra ailesinin tüm imkânlarından mahrum bırakılmayı göze almıştır.\n\nBirinci Akabe Biatı’nın ardından Peygamber Efendimiz tarafından Medine’ye öğretmen olarak gönderilmiş; hikmetli ve yumuşak üslubuyla bir yıl içinde Medine’de İslam’ın girmediği neredeyse tek bir ev bırakmamıştır. Uhud Savaşı’nda sancaktar olarak şehit düştüğünde kefenlenecek tek bir tam elbisesi dahi bulunamamıştır.',
+    gorselIndex: 2,
+    kaynaklar: [
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Cenâiz, 27 (Hadis No: 1276)' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Ahmet Önkal', detay: 'Mus’ab b. Umeyr Maddesi, Cilt 31, s. 226-227' }
+    ]
+  },
+  {
+    id: 'k10',
+    isim: 'Selmân-ı Fârisî (r.a.)',
+    unvan: 'Hakikat Arayıcısı ve Hendek Stratejisti',
+    donem: '568 – 656',
+    ozet: 'Yıllar süren hakikat yolculuğunun ardından Medine’ye ulaşan ve Hendek fikriyle İslam ordusunu zafere taşıyan sahabi.',
+    hikaye: 'İsfahan’dan yola çıkarak yıllarca şehir şehir dolaşıp son peygamberin izini süren Selmân-ı Fârisî (r.a.), Medine’de Peygamber Efendimize kavuşarak "Selmân bizdendir, Ehl-i Beyt’tendir" iltifatına nail olmuştur.\n\nHendek Savaşı öncesinde şehrin etrafına hendek kazılması fikrini sunarak müşrik ordusunun kuşatmasını sonuçsuz bırakmış; vali olduğu Medâin şehrinde dahi hurma lifinden ördüğü sepetlerin geliriyle geçinecek kadar zühd içinde yaşamıştır.',
+    gorselIndex: 3,
+    kaynaklar: [
+      { eser: 'Müsned', yazar: 'İmam Ahmed bin Hanbel', detay: 'Cilt 5, s. 441 (Selmân’ın İslam’a Girişi)' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Cengiz Kallek', detay: 'Selmân-ı Fârisî Maddesi, Cilt 36, s. 441-443' }
+    ]
+  },
+  {
+    id: 'k11',
+    isim: 'Ömer bin Abdülazîz',
+    unvan: 'Beşinci Râşid Halife ve Adalet Müceddidi',
+    donem: '682 – 720',
+    ozet: 'Kısa süren hilafetinde adaleti öylesine ihya etti ki ülkesinde zekât verilecek tek bir fakir dahi kalmadı.',
+    hikaye: 'Halife seçildiği gün saraydaki lüks eşyaları devlet hazinesine devredip sade bir hayata geçen Ömer bin Abdülazîz, devlet imkânlarının şahsi işlerde kullanılmasına kesinlikle izin vermemiştir.\n\nİki buçuk yıllık hilafeti boyunca zulmü ortadan kaldırmış, ilim meclislerini desteklemiş ve adaletli yönetimi sayesinde toplumda refahı öylesine yükseltmiştir ki zekât memurları dağıtacak muhtaç bulamadıkları için hazineye geri dönmüştür.',
+    gorselIndex: 4,
+    kaynaklar: [
+      { eser: 'Sîretü Ömer bin Abdülazîz', yazar: 'İbn Abdülhakem', detay: 'Hilafet ve Adalet Bölümü' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'M. Yaşar Kandemir', detay: 'Ömer b. Abdülazîz Maddesi, Cilt 34, s. 53-55' }
+    ]
+  }
+  ,
+  {
+    id: 'k12',
+    isim: 'Hz. Âişe bint Ebû Bekir (r.anhâ)',
+    unvan: 'İlim ve Fıkıh Âbidesi, Müminlerin Annesi',
+    donem: '614 – 678',
+    ozet: 'Peygamberimizin hane-i saadetindeki sünnetini ve iki binden fazla hadisi ümmete aktaran büyük âlime.',
+    hikaye: 'Üstün zekâsı, güçlü hafızası ve derin kavrayışıyla sahabenin en büyük fakihleri arasında yer alan Hz. Âişe (r.anhâ), Peygamber Efendimizin (s.a.v.) aile hayatını, ibadet inceliklerini ve ahlakını ümmete en berrak haliyle ulaştırmıştır.\n\nVefatının ardından Medine’deki odası adeta bir ilim medresesine dönüşmüş; büyük sahabiler dahi çözmekte zorlandıkları fıkhî meseleleri gelip kendisine danışmıştır.',
+    gorselIndex: 5,
+    kaynaklar: [
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Fezâilü Ashâbi’n-Nebî, 30' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Mustafa Fayda', detay: 'Âişe Maddesi, Cilt 2, s. 201-205' }
+    ]
+  },
+  {
+    id: 'k13',
+    isim: 'Hz. Osman Zinnûreyn (r.a.)',
+    unvan: 'Hayâ Timsali ve Kur’an’ı Çoğaltan Halife',
+    donem: '574 – 656',
+    ozet: 'Cömertliğiyle Rûme Kuyusu’nu Müslümanlara vakfeden, Kur’an nüshalarını çoğaltarak İslam beldelerine gönderen halife.',
+    hikaye: 'Peygamber Efendimizin iki kızıyla evlendiği için "Zinnûreyn" (İki Nur Sahibi) unvanını alan Hz. Osman (r.a.), Medine’de susuzluk baş gösterdiğinde Rûme Kuyusu’nu satın alarak Müslümanların ücretsiz kullanımına vakfetmiş ve Tebük Ordusu’nu bizzat donatmıştır.\n\nHilafeti döneminde farklı kıraat ihtilaflarının önüne geçmek amacıyla Hz. Ebû Bekir zamanında toplanan Mushaf’ı çoğaltarak Mekke, Şam, Kûfe ve Basra gibi merkezlere göndermiş ve Kur’an metninin kıyamete dek korunmasını sağlamıştır.',
+    gorselIndex: 0,
+    kaynaklar: [
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Fezâilü’l-Kur’ân, 3 (Kur’an’ın İstinsahı)' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'İsmail Yiğit', detay: 'Osman Maddesi, Cilt 33, s. 438-443' }
+    ]
+  },
+  {
+    id: 'k14',
+    isim: 'Târık bin Ziyâd',
+    unvan: 'Endülüs Fatihi ve Azim Komutanı',
+    donem: '670 – 720',
+    ozet: 'Cebelitarık Boğazı’nı aşarak İspanya topraklarında asırlar sürecek Endülüs medeniyetinin kapısını açan komutan.',
+    hikaye: '711 yılında ordusuyla birlikte bugün kendi adıyla anılan Cebelitarık (Cebel-i Târık) Boğazı’nı geçerek İber Yarımadası’na ayak basan Târık bin Ziyâd, geri dönüş ihtimalini ortadan kaldırıp ordusuna sarsılmaz bir kararlılık aşılamıştır.\n\nKendilerinden katbekat kalabalık Vizigot ordusunu Lekke Vadisi’nde mağlup ederek Kurtuba ve Tuleytula gibi merkezleri fethetmiş; ilim, sanat ve hoşgörünün parlayacağı Endülüs İslam medeniyetinin temelini atmıştır.',
+    gorselIndex: 1,
+    kaynaklar: [
+      { eser: 'el-Kâmil fi’t-Târîh', yazar: 'İbnü’l-Esîr', detay: 'Cilt 4, Endülüs’ün Fethi Bölümü' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Mehmet Özdemir', detay: 'Târık b. Ziyâd Maddesi, Cilt 40, s. 24-25' }
+    ]
+  },
+  {
+    id: 'k15',
+    isim: 'Sultan Alparslan',
+    unvan: 'Malazgirt Fatihi ve Anadolu’nun Kapısını Açan Hükümdar',
+    donem: '1029 – 1072',
+    ozet: '26 Ağustos 1071 Malazgirt Zaferi ile Anadolu’yu ebedi İslam yurdu haline getiren Selçuklu sultanı.',
+    hikaye: 'Büyük Selçuklu Devleti’nin ikinci hükümdarı olan Sultan Alparslan, 26 Ağustos 1071 Cuma günü kendisinden dört kat büyük Bizans ordusu karşısında beyaz kefenini giyerek ordusunun en önünde savaşa katılmıştır.\n\nMalazgirt Meydan Muharebesi’nde kazandığı zaferin ardından esir düşen Bizans İmparatoru Romen Diyojen’e gösterdiği asil ve merhametli muameleyle hem İslam savaş ahlakının zirvesini sergilemiş hem de Anadolu’nun kapılarını Türklere ve İslam’a açmıştır.',
+    gorselIndex: 2,
+    kaynaklar: [
+      { eser: 'Ahbârü’d-Devleti’s-Selçûkıyye', yazar: 'Sadrüddîn el-Hüseynî', detay: 'Malazgirt Meydan Muharebesi Bölümü' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'İbrahim Kafesoğlu', detay: 'Alparslan Maddesi, Cilt 2, s. 526-530' }
+    ]
+  },
+  {
+    id: 'k16',
+    isim: 'Nûreddin Mahmûd Zengî',
+    unvan: 'Âdil Hükümdar ve Kudüs’ün Manevi Hazırlayıcısı',
+    donem: '1118 – 1174',
+    ozet: 'Kudüs’teki Mescid-i Aksâ için minber yaptıran, adaleti ve zühdüyle Selâhaddîn-i Eyyûbî’yi yetiştiren komutan.',
+    hikaye: 'Haçlı işgali altındaki toprakları birleştirerek İslam birliğini yeniden tesis eden Nûreddin Mahmûd Zengî, devlet hazinesinden tek kuruş şahsi harcama yapmayıp eşinin geçimini dahi kendi el emeğiyle sağladığı gelirle karşılamıştır.\n\nHenüz Kudüs fethedilmeden yıllar önce Halep’te ahşap sanatının şaheseri olan oymalı minberi yaptırmış ve vefatından sonra öğrencisi Selâhaddîn-i Eyyûbî bu minberi Kudüs’e götürerek Mescid-i Aksâ’ya yerleştirmiştir.',
+    gorselIndex: 3,
+    kaynaklar: [
+      { eser: 'er-Ravzateyn fî Ahbâri’d-Devleteyn', yazar: 'Ebû Şâme el-Makdisî', detay: 'Nûreddin Zengî Bölümü' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Bahattin Kök', detay: 'Nûreddin Mahmûd Zengî Maddesi, Cilt 33, s. 259-262' }
+    ]
+  }
+  ,
+  {
+    id: 'k17',
+    isim: 'İmam Mâlik bin Enes',
+    unvan: 'Medine Âlimi ve Dâru’l-Hicre İmamı',
+    donem: '711 – 795',
+    ozet: 'Hayatı boyunca Peygamberimizin kabrinin bulunduğu Medine’ye duyduğu derin hürmetle yaşayan büyük fıkıh ve hadis imamı.',
+    hikaye: 'Mâlikî mezhebinin kurucusu olan İmam Mâlik, Peygamber Efendimizin mübarek kabrinin bulunduğu Medine sokaklarında binek üzerinde dolaşmayı edebe aykırı görerek ömrü boyunca şehir içinde yaya yürümüştür.\n\nHadis rivayet etmeden önce abdest alıp güzel kokular sürünmesi ve en temiz elbiselerini giymesi, ilme ve sünnete duyduğu saygının asırlar boyu anlatılan nişanesi olmuş; "el-Muvatta" adlı eseri İslam ilim geleneğinin temel taşlarından biri sayılmıştır.',
+    gorselIndex: 4,
+    kaynaklar: [
+      { eser: 'Tertîbü’l-Medârik', yazar: 'Kâdî İyâz', detay: 'Cilt 1, İmam Mâlik’in Hayatı ve Sünnete Hürmeti' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Ahmet Özel', detay: 'Mâlik b. Enes Maddesi, Cilt 27, s. 506-513' }
+    ]
+  },
+  {
+    id: 'k18',
+    isim: 'Barbaros Hayreddin Paşa',
+    unvan: 'Akdeniz’i Türk Gölü Yapan Kaptan-ı Derya',
+    donem: '1478 – 1546',
+    ozet: 'Preveze Deniz Zaferi ile Akdeniz hâkimiyetini sağlayan ve Endülüs’te zulüm gören on binlerce mazlumu kurtaran denizci.',
+    hikaye: 'Kardeşi Oruç Reis ile birlikte Akdeniz’de eşsiz bir deniz gücü kuran Barbaros Hayreddin Paşa, 28 Eylül 1538’de Haçlı donanmasına karşı kazandığı Preveze Deniz Zaferi ile Akdeniz’de kesin üstünlük sağlamıştır.\n\nYalnızca askeri zaferleriyle değil, İspanya’da engizisyon zulmü altında kalan on binlerce Müslüman ve Yahudi mazlumu gemileriyle Kuzey Afrika ve Osmanlı topraklarına taşıyarak insanlık tarihine geçen bir merhamet seferberliğine imza atmıştır.',
+    gorselIndex: 5,
+    kaynaklar: [
+      { eser: 'Gazavât-ı Hayreddin Paşa', yazar: 'Seyyid Murâdî', detay: 'Preveze Zaferi ve Endülüs Seferleri' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'İdris Bostan', detay: 'Barbaros Hayreddin Paşa Maddesi, Cilt 5, s. 65-67' }
+    ]
+  },
+  {
+    id: 'k19',
+    isim: 'Pîrî Reis',
+    unvan: 'Dünya Haritacılığının Öncüsü ve Deniz Bilgini',
+    donem: '1465 – 1553',
+    ozet: '1513 yılında çizdiği dünya haritası ve "Kitâb-ı Bahriyye" eseriyle denizcilik bilimine yön veren Osmanlı amirali.',
+    hikaye: 'Akdeniz ve Hint Okyanusu seferlerinde edindiği gözlemleri bilimsel ölçümlerle birleştiren Pîrî Reis, 1513 yılında ceylan derisi üzerine çizdiği dünya haritasında Amerika kıtasının kıyılarını ve okyanus akıntılarını döneminin çok ötesinde bir hassasiyetle göstermiştir.\n\nDenizciler için hazırladığı "Kitâb-ı Bahriyye" adlı eserinde limanları, rüzgârları ve sığlıkları ayrıntılı haritalarla anlatarak İslam dünyasının coğrafya ve denizcilik ilmindeki zirvesini temsil etmiştir.',
+    gorselIndex: 0,
+    kaynaklar: [
+      { eser: 'Kitâb-ı Bahriyye', yazar: 'Pîrî Reis', detay: 'Mukaddime ve Akdeniz Haritaları Bölümü' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'İdris Bostan', detay: 'Pîrî Reis Maddesi, Cilt 34, s. 283-285' }
+    ]
+  },
+  {
+    id: 'k20',
+    isim: 'Ömer Muhtar',
+    unvan: 'Çöl Aslanı ve İstiklal Mücahidi',
+    donem: '1858 – 1931',
+    ozet: 'Yetmişli yaşlarında dahi işgale boyun eğmeyerek "Biz asla teslim olmayız; ya kazanırız ya ölürüz" diyen direniş önderi.',
+    hikaye: 'Asıl mesleği Kur’an ve ilim hocalığı olan Ömer Muhtar, Libya’nın işgal edilmesi üzerine ilerlemiş yaşına rağmen Cebel-i Ahdar dağlarında yirmi yıl boyunca sömürgeci ordulara karşı destansı bir direniş yönetmiştir.\n\n1931 yılında yaralı olarak esir düştüğünde kendisine sunulan tüm teklifleri reddetmiş; mahkemede sergilediği vakur duruş ve şehadetiyle tüm İslam dünyasında hürriyet ve izzetin sembolü haline gelmiştir.',
+    gorselIndex: 1,
+    kaynaklar: [
+      { eser: 'Ömer el-Muhtâr: Şehîdü’l-Vatan ve’l-İslâm', yazar: 'Muhammed et-Tayyib el-Eşheb', detay: 'Cebel-i Ahdar Direnişi Bölümü' },
+      { eser: 'TDV İslâm Ansiklopedisi', yazar: 'Zekeriya Kurşun', detay: 'Ömer Muhtar Maddesi, Cilt 34, s. 72-73' }
+    ]
+  }
+
 ];
 
 export const HAC_UMRE_GORSELLERI = [
