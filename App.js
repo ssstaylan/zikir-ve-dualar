@@ -19,7 +19,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import * as FileSystem from 'expo-file-system';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { ZIKIRLER, DUALAR, KAHRAMANLAR, GORSEL_HAVUZU } from './data/icerikler';
+import {
+  ZIKIRLER,
+  DUALAR,
+  KAHRAMANLAR,
+  GORSEL_HAVUZU,
+  HAC_UMRE_DUALARI,
+  HAC_UMRE_GORSELLERI
+} from './data/icerikler';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -63,10 +70,12 @@ export default function App() {
   const [aktifSekme, setAktifSekme] = useState('bugun');
   const [favoriler, setFavoriler] = useState([]);
   const [aramaMetni, setAramaMetni] = useState('');
+  const [duaBolumu, setDuaBolumu] = useState('peygamber'); // 'peygamber' | 'hac_umre'
   const [duaFiltre, setDuaFiltre] = useState('tumu');
+  const [hacUmreFiltre, setHacUmreFiltre] = useState('tumu'); // 'tumu' | 'Hac Duaları' | 'Umre Duaları' | 'favoriler'
   const [seciliKahraman, setSeciliKahraman] = useState(null);
   const [kaynakModalVeri, setKaynakModalVeri] = useState(null);
-  const [yerelGorseller, setYerelGorseller] = useState({ cennet: {}, tarihi: {} });
+  const [yerelGorseller, setYerelGorseller] = useState({ cennet: {}, tarihi: {}, hacUmre: {} });
 
   // Bildirim durumları
   const [bildirimAyarlari, setBildirimAyarlari] = useState({
@@ -126,7 +135,16 @@ export default function App() {
         if (res.status === 200) yeniTarihi[i] = res.uri;
       }
 
-      const guncel = { cennet: yeniCennet, tarihi: yeniTarihi };
+      const yeniHacUmre = {};
+      if (Array.isArray(HAC_UMRE_GORSELLERI)) {
+        for (let i = 0; i < HAC_UMRE_GORSELLERI.length; i++) {
+          const hedef = `${klasor}hacumre_${i}.jpg`;
+          const res = await FileSystem.downloadAsync(HAC_UMRE_GORSELLERI[i], hedef);
+          if (res.status === 200) yeniHacUmre[i] = res.uri;
+        }
+      }
+
+      const guncel = { cennet: yeniCennet, tarihi: yeniTarihi, hacUmre: yeniHacUmre };
       setYerelGorseller(guncel);
       await AsyncStorage.setItem('yerelGorseller', JSON.stringify(guncel));
       await AsyncStorage.setItem('sonGorselGuncelleme', bugunStr);
@@ -223,12 +241,20 @@ export default function App() {
 
   const cennetGorseliAl = (idx) => {
     const gercekIdx = (idx + gunIndex) % GORSEL_HAVUZU.cennetManzaralari.length;
-    return yerelGorseller.cennet[gercekIdx] || GORSEL_HAVUZU.cennetManzaralari[gercekIdx];
+    return yerelGorseller.cennet?.[gercekIdx] || GORSEL_HAVUZU.cennetManzaralari[gercekIdx];
   };
 
   const tarihiGorselAl = (idx) => {
     const gercekIdx = idx % GORSEL_HAVUZU.tarihiSahneler.length;
-    return yerelGorseller.tarihi[gercekIdx] || GORSEL_HAVUZU.tarihiSahneler[gercekIdx];
+    return yerelGorseller.tarihi?.[gercekIdx] || GORSEL_HAVUZU.tarihiSahneler[gercekIdx];
+  };
+
+  const hacUmreGorseliAl = (idx) => {
+    if (!Array.isArray(HAC_UMRE_GORSELLERI) || HAC_UMRE_GORSELLERI.length === 0) {
+      return cennetGorseliAl(idx);
+    }
+    const gercekIdx = idx % HAC_UMRE_GORSELLERI.length;
+    return yerelGorseller.hacUmre?.[gercekIdx] || HAC_UMRE_GORSELLERI[gercekIdx];
   };
 
   const KaynakYapragiButonu = ({ kaynaklar, baslik }) => (
@@ -289,7 +315,7 @@ export default function App() {
       {/* Günün Peygamber Duası */}
       <TouchableOpacity
         activeOpacity={0.9}
-        onPress={() => setAktifSekme('dualar')}
+        onPress={() => { setDuaBolumu('peygamber'); setAktifSekme('dualar'); }}
         style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}
       >
         <View style={styles.kartIcerik}>
@@ -398,9 +424,9 @@ export default function App() {
     </ScrollView>
   );
 
-  // 3. DUALAR SEKMESİ
+  // 3. DUALAR SEKMESİ (Peygamber Duaları + Hac & Umre)
   const renderDualar = () => {
-    const filtrelenmis = DUALAR.filter((d) => {
+    const peygamberFiltreli = DUALAR.filter((d) => {
       const aramaUyumu =
         d.baslik.toLowerCase().includes(aramaMetni.toLowerCase()) ||
         d.peygamber.toLowerCase().includes(aramaMetni.toLowerCase()) ||
@@ -409,62 +435,176 @@ export default function App() {
       return aramaUyumu && favUyumu;
     });
 
+    const hacUmreListe = Array.isArray(HAC_UMRE_DUALARI) ? HAC_UMRE_DUALARI : [];
+    const hacUmreFiltreli = hacUmreListe.filter((d) => {
+      const aramaUyumu =
+        d.baslik.toLowerCase().includes(aramaMetni.toLowerCase()) ||
+        d.altBaslik.toLowerCase().includes(aramaMetni.toLowerCase()) ||
+        d.anlam.toLowerCase().includes(aramaMetni.toLowerCase());
+
+      if (!aramaUyumu) return false;
+      if (hacUmreFiltre === 'tumu') return true;
+      if (hacUmreFiltre === 'favoriler') return favoriler.includes(d.id);
+      return d.anaBaslik === hacUmreFiltre;
+    });
+
     return (
       <ScrollView contentContainerStyle={styles.icerikBosluk}>
-        <Text style={[styles.anaBaslik, { color: renkler.metin, marginBottom: 12 }]}>Peygamber Duaları</Text>
+        <Text style={[styles.anaBaslik, { color: renkler.metin, marginBottom: 12 }]}>
+          {duaBolumu === 'peygamber' ? 'Peygamber Duaları' : 'Hac & Umre Duaları'}
+        </Text>
+
+        {/* Üst Ana Kategori Geçişi: Peygamber Duaları / Hac & Umre */}
+        <View style={[styles.bolumSeciciKutu, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
+          <TouchableOpacity
+            onPress={() => { setDuaBolumu('peygamber'); setAramaMetni(''); }}
+            style={[
+              styles.bolumSeciciButon,
+              duaBolumu === 'peygamber' && { backgroundColor: renkler.anaRenk }
+            ]}
+          >
+            <Text style={[styles.bolumSeciciYazi, { color: duaBolumu === 'peygamber' ? '#FFFFFF' : renkler.metin }]}>
+              Peygamber Duaları
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => { setDuaBolumu('hac_umre'); setAramaMetni(''); }}
+            style={[
+              styles.bolumSeciciButon,
+              duaBolumu === 'hac_umre' && { backgroundColor: renkler.anaRenk }
+            ]}
+          >
+            <Text style={[styles.bolumSeciciYazi, { color: duaBolumu === 'hac_umre' ? '#FFFFFF' : renkler.metin }]}>
+              Hac & Umre
+            </Text>
+          </TouchableOpacity>
+        </View>
+
         <TextInput
-          placeholder="Peygamber veya dua ara..."
+          placeholder={duaBolumu === 'peygamber' ? 'Peygamber veya dua ara...' : 'Mekan veya hac/umre duası ara...'}
           placeholderTextColor={renkler.ikincilMetin}
           value={aramaMetni}
           onChangeText={setAramaMetni}
           style={[styles.aramaKutusu, { backgroundColor: renkler.kart, color: renkler.metin, borderColor: renkler.sinir }]}
         />
-        <View style={styles.filtreSatiri}>
-          {['tumu', 'favoriler'].map((tip) => (
-            <TouchableOpacity
-              key={tip}
-              onPress={() => setDuaFiltre(tip)}
-              style={[
-                styles.filtreButon,
-                {
-                  backgroundColor: duaFiltre === tip ? renkler.anaRenk : renkler.kart,
-                  borderColor: renkler.sinir,
-                }
-              ]}
-            >
-              <Text style={{ color: duaFiltre === tip ? '#FFFFFF' : renkler.metin, fontWeight: '600' }}>
-                {tip === 'tumu' ? 'Tümü' : 'Favoriler'}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
 
-        {filtrelenmis.map((dua) => {
-          const fav = favoriler.includes(dua.id);
-          return (
-            <View key={dua.id} style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
-              <Image source={{ uri: cennetGorseliAl(dua.gorselIndex) }} style={styles.kartKapakKucuk} />
-              <View style={styles.kartIcerik}>
-                <View style={styles.etiketSatir}>
-                  <Text style={[styles.etiket, { color: renkler.altin }]}>{dua.peygamber}</Text>
-                  <TouchableOpacity onPress={() => favoriToggle(dua.id)}>
-                    <Ionicons name={fav ? 'heart' : 'heart-outline'} size={22} color={fav ? '#DC2626' : renkler.ikincilMetin} />
-                  </TouchableOpacity>
-                </View>
-                <Text style={[styles.kartBaslik, { color: renkler.metin }]}>{dua.baslik}</Text>
-                <Text style={[styles.arapcaMetin, { color: renkler.metin }]}>{dua.arapca}</Text>
-                <Text style={[styles.okunusMetin, { color: renkler.anaRenk }]}>{dua.okunus}</Text>
-                <Text style={[styles.anlamMetin, { color: renkler.ikincilMetin }]}>{dua.anlam}</Text>
-                <View style={styles.kartAltSatir}>
-                  <TouchableOpacity onPress={() => paylas(dua.baslik, `${dua.arapca}\n${dua.okunus}\n${dua.anlam}`)}>
-                    <Text style={{ color: renkler.anaRenk, fontSize: 13, fontWeight: '600' }}>Paylaş</Text>
-                  </TouchableOpacity>
-                  <KaynakYapragiButonu kaynaklar={dua.kaynaklar} baslik={dua.baslik} />
-                </View>
-              </View>
+        {duaBolumu === 'peygamber' ? (
+          <>
+            <View style={styles.filtreSatiri}>
+              {['tumu', 'favoriler'].map((tip) => (
+                <TouchableOpacity
+                  key={tip}
+                  onPress={() => setDuaFiltre(tip)}
+                  style={[
+                    styles.filtreButon,
+                    {
+                      backgroundColor: duaFiltre === tip ? renkler.anaRenk : renkler.kart,
+                      borderColor: renkler.sinir,
+                    }
+                  ]}
+                >
+                  <Text style={{ color: duaFiltre === tip ? '#FFFFFF' : renkler.metin, fontWeight: '600' }}>
+                    {tip === 'tumu' ? 'Tümü' : 'Favoriler'}
+                  </Text>
+                </TouchableOpacity>
+              ))}
             </View>
-          );
-        })}
+
+            {peygamberFiltreli.map((dua) => {
+              const fav = favoriler.includes(dua.id);
+              return (
+                <View key={dua.id} style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
+                  <Image source={{ uri: cennetGorseliAl(dua.gorselIndex) }} style={styles.kartKapakKucuk} />
+                  <View style={styles.kartIcerik}>
+                    <View style={styles.etiketSatir}>
+                      <Text style={[styles.etiket, { color: renkler.altin }]}>{dua.peygamber}</Text>
+                      <TouchableOpacity onPress={() => favoriToggle(dua.id)}>
+                        <Ionicons name={fav ? 'heart' : 'heart-outline'} size={22} color={fav ? '#DC2626' : renkler.ikincilMetin} />
+                      </TouchableOpacity>
+                    </View>
+                    <Text style={[styles.kartBaslik, { color: renkler.metin }]}>{dua.baslik}</Text>
+                    <Text style={[styles.arapcaMetin, { color: renkler.metin }]}>{dua.arapca}</Text>
+                    <Text style={[styles.okunusMetin, { color: renkler.anaRenk }]}>{dua.okunus}</Text>
+                    <Text style={[styles.anlamMetin, { color: renkler.ikincilMetin }]}>{dua.anlam}</Text>
+                    <View style={styles.kartAltSatir}>
+                      <TouchableOpacity onPress={() => paylas(dua.baslik, `${dua.arapca}\n${dua.okunus}\n${dua.anlam}`)}>
+                        <Text style={{ color: renkler.anaRenk, fontSize: 13, fontWeight: '600' }}>Paylaş</Text>
+                      </TouchableOpacity>
+                      <KaynakYapragiButonu kaynaklar={dua.kaynaklar} baslik={dua.baslik} />
+                    </View>
+                  </View>
+                </View>
+              );
+            })}
+          </>
+        ) : (
+          <>
+            {/* Hac & Umre Alt Filtreleri: Tümü | Hac Duaları | Umre Duaları | Favoriler */}
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 14 }}>
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                {[
+                  { id: 'tumu', ad: 'Tümü' },
+                  { id: 'Hac Duaları', ad: 'Hac Duaları' },
+                  { id: 'Umre Duaları', ad: 'Umre Duaları' },
+                  { id: 'favoriler', ad: 'Favoriler' },
+                ].map((tip) => (
+                  <TouchableOpacity
+                    key={tip.id}
+                    onPress={() => setHacUmreFiltre(tip.id)}
+                    style={[
+                      styles.filtreButon,
+                      {
+                        backgroundColor: hacUmreFiltre === tip.id ? renkler.anaRenk : renkler.kart,
+                        borderColor: renkler.sinir,
+                      }
+                    ]}
+                  >
+                    <Text style={{ color: hacUmreFiltre === tip.id ? '#FFFFFF' : renkler.metin, fontWeight: '600' }}>
+                      {tip.ad}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </ScrollView>
+
+            {hacUmreFiltreli.map((dua) => {
+              const fav = favoriler.includes(dua.id);
+              const paylasMetni = [dua.arapca, dua.okunus, dua.anlam].filter(Boolean).join('\n');
+              return (
+                <View key={dua.id} style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
+                  <Image source={{ uri: hacUmreGorseliAl(dua.gorselIndex) }} style={styles.kartKapakKucuk} />
+                  <View style={styles.kartIcerik}>
+                    <View style={styles.etiketSatir}>
+                      <Text style={[styles.etiket, { color: renkler.altin }]}>
+                        {dua.anaBaslik.toUpperCase()} • {dua.altBaslik.toUpperCase()}
+                      </Text>
+                      <TouchableOpacity onPress={() => favoriToggle(dua.id)}>
+                        <Ionicons name={fav ? 'heart' : 'heart-outline'} size={22} color={fav ? '#DC2626' : renkler.ikincilMetin} />
+                      </TouchableOpacity>
+                    </View>
+                    <Text style={[styles.kartBaslik, { color: renkler.metin }]}>{dua.baslik}</Text>
+                    {dua.arapca ? (
+                      <Text style={[styles.arapcaMetin, { color: renkler.metin }]}>{dua.arapca}</Text>
+                    ) : null}
+                    <Text style={[styles.okunusMetin, { color: renkler.anaRenk }]}>{dua.okunus}</Text>
+                    <Text style={[styles.anlamMetin, { color: renkler.ikincilMetin }]}>{dua.anlam}</Text>
+                    {dua.fazilet ? (
+                      <View style={[styles.faziletKutu, { backgroundColor: renkler.rozetArkaPlan }]}>
+                        <Text style={[styles.faziletMetin, { color: renkler.metin }]}>{dua.fazilet}</Text>
+                      </View>
+                    ) : null}
+                    <View style={styles.kartAltSatir}>
+                      <TouchableOpacity onPress={() => paylas(dua.baslik, paylasMetni)}>
+                        <Text style={{ color: renkler.anaRenk, fontSize: 13, fontWeight: '600' }}>Paylaş</Text>
+                      </TouchableOpacity>
+                      <KaynakYapragiButonu kaynaklar={dua.kaynaklar} baslik={dua.baslik} />
+                    </View>
+                  </View>
+                </View>
+              );
+            })}
+          </>
+        )}
       </ScrollView>
     );
   };
@@ -563,7 +703,7 @@ export default function App() {
               <View key={idx} style={[styles.kaynakSatir, { borderColor: renkler.sinir }]}>
                 <Text style={[styles.kaynakEser, { color: renkler.metin }]}>{k.eser}</Text>
                 <Text style={[styles.anlamMetin, { color: renkler.ikincilMetin }]}>Müellif / Yazar: {k.yazar}</Text>
-                <Text style={[styles.anlamMetin, { color: renkler.anaRenk }]}>{k.detay}</Text>
+                {k.detay ? <Text style={[styles.anlamMetin, { color: renkler.anaRenk }]}>{k.detay}</Text> : null}
               </View>
             ))}
           </View>
@@ -633,6 +773,9 @@ const styles = StyleSheet.create({
   bildirimKontrol: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   saatKutu: { paddingVertical: 5, paddingHorizontal: 10, borderRadius: 8 },
   saatYazi: { fontSize: 13, fontWeight: '700' },
+  bolumSeciciKutu: { flexDirection: 'row', borderRadius: 14, borderWidth: 1, padding: 4, marginBottom: 12 },
+  bolumSeciciButon: { flex: 1, paddingVertical: 9, borderRadius: 10, alignItems: 'center' },
+  bolumSeciciYazi: { fontSize: 13, fontWeight: '700' },
   aramaKutusu: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, fontSize: 14, marginBottom: 10 },
   filtreSatiri: { flexDirection: 'row', gap: 10, marginBottom: 14 },
   filtreButon: { paddingVertical: 7, paddingHorizontal: 16, borderRadius: 20, borderWidth: 1 },
