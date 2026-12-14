@@ -354,6 +354,140 @@ export const DUALAR = [
       { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'İbrâhîm Suresi, 40. Ayet' }
     ]
   }
+    ,
+  {
+    id: 'd9',
+    peygamber: 'Hz. Âdem (a.s.)',
+    baslik: 'Tövbe ve Bağışlanma Duası',
+    okunus: 'Rabbenâ zalemnâ enfüsenâ ve in lem tağfir lenâ ve terhamnâ le-nekûnenne mine’l-hâsirîn.',
+    anlam: 'Rabbimiz! Biz kendimize zulmettik. Eğer bizi bağışlamaz ve bize acımazsan mutlaka ziyana uğrayanlardan oluruz.',
+    gorselIndex: 1,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'A’râf Suresi, 23. Ayet' }
+    ]
+  },
+  {
+    id: 'd10',
+    peygamber: 'Hz. Nûh (a.s.)',
+    baslik: 'Mağfiret ve Rahmet Duası',
+    okunus: 'Rabbiğfir lî ve li-vâlideyye ve li-men dehale beytiye mü’minen ve li’l-mü’minîne ve’l-mü’minât.',
+    anlam: 'Rabbim! Beni, ana-babamı, iman etmiş olarak evime girenleri, bütün mümin erkekleri ve mümin kadınları bağışla.',
+    gorselIndex: 2,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'Nûh Suresi, 28. Ayet' }
+    ]
+  },
+  {
+    id: 'd11',
+    peygamber: 'Hz. Eyyûb (a.s.)',
+    baslik: 'Hastalık ve Şifa Niyazı',
+    okunus: 'Rabbî ennî messeniyed-durru ve ente erhamü’r-râhimîn.',
+    anlam: 'Rabbim! Şüphesiz bana zarar ve hastalık dokundu; Sen ise merhametlilerin en merhametlisisin.',
+    gorselIndex: 3,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'Enbiyâ Suresi, 83. Ayet' }
+    ]
+  },
+  {
+    id: 'd12',
+    peygamber: 'Hz. Yûsuf (a.s.)',
+    baslik: 'İffet ve Salihlerle Haşrolma Duası',
+    okunus: 'Fâtıra’s-semâvâti ve’l-ardı ente veliyyî fi’d-dünyâ ve’l-âhirah, teveffenî müslimen ve elhıknî bi’s-sâlihîn.',
+    anlam: 'Ey gökleri ve yeri yaratan! Dünyada da ahirette de benim dostum ve yardımcım Sensin. Benim canımı Müslüman olarak al ve beni salih kullarının arasına kat.',
+    gorselIndex: 4,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'Yûsuf Suresi, 101. Ayet' }
+    ]
+  },
+  {
+    id: 'd13',
+    peygamber: 'Hz. Süleyman (a.s.)',
+    baslik: 'Şükür ve Salih Amel Duası',
+    okunus: 'Rabbi evzi’nî en eşküra ni’metekelletî en’amte aleyye ve alâ vâlideyye ve en a’mele sâlihan terdâhü ve edhılnî bi-rahmetike fî ibâdike’s-sâlihîn.',
+    anlam: 'Rabbim! Bana ve ana-babama verdiğin nimete şükretmemi, hoşnut olacağın salih ameller işlememi bana ilham et ve rahmetinle beni salih kullarının arasına kat.',
+    gorselIndex: 5,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'Neml Suresi, 19. Ayet' }
+    ]
+  },
+  {
+    id: 'd14',
+    peygamber: 'Hz. Zekeriyyâ (a.s.)',
+    baslik: 'Hayırlı Evlat ve Nesil Duası',
+    okunus: 'Rabbi heb lî min ledünke zürriyyeten tayyibeh, inneke semîu’d-duâ.',
+    anlam: 'Rabbim! Bana katından tertemiz ve hayırlı bir nesil ihsan eyle. Şüphesiz Sen duayı hakkıyla işitensin.',
+    gorselIndex: 6,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'Âl-i İmrân Suresi, 38. Ayet' }
+    ]
+  },
+  {
+    id: 'd15',
+    peygamber: 'Hz. Îsâ (a.s.)',
+    baslik: 'Rızık ve Bereket Duası',
+    okunus: 'Allâhümme Rabbenâ enzil aleynâ mâideten mine’s-semâi tekûnü lenâ îden li-evvelinâ ve âhirinâ ve âyeten minke verzuknâ ve ente hayru’r-râzikîn.',
+    anlam: 'Allah’ım, ey Rabbimiz! Bize gökten öyle bir sofra indir ki, ilk gelenimiz ve son gelenimiz için bir bayram ve Senden bir nişane olsun. Bizi rızıklandır; Sen rızık verenlerin en hayırlısısın.',
+    gorselIndex: 0,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'Mâide Suresi, 114. Ayet' }
+    ]
+  },
+  {
+    id: 'd16',
+    peygamber: 'Hz. Lût (a.s.)',
+    baslik: 'Kötülükten Korunma ve Kurtuluş Duası',
+    okunus: 'Rabbi neccinî ve ehlî mimmâ ya’melûn.',
+    anlam: 'Rabbim! Beni ve ailemi bunların yapmakta olduğu kötü işlerin vebalinden ve azabından kurtar.',
+    gorselIndex: 1,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'Şuarâ Suresi, 169. Ayet' }
+    ]
+  },
+  {
+    id: 'd17',
+    peygamber: 'Hz. Şuayb (a.s.)',
+    baslik: 'Hak ile Hüküm ve Tevekkül Duası',
+    okunus: 'Alallâhi tevekkelnâ. Rabbenâftah beynenâ ve beyne kavminâ bi’l-hakkı ve ente hayru’l-fâtihîn.',
+    anlam: 'Biz yalnız Allah’a tevekkül ettik. Rabbimiz! Bizimle kavmimiz arasında hak ile hükmet; Sen hükmedenlerin en hayırlısısın.',
+    gorselIndex: 2,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'A’râf Suresi, 89. Ayet' }
+    ]
+  },
+  {
+    id: 'd18',
+    peygamber: 'Hz. Muhammed (s.a.v.)',
+    baslik: 'Kabir Azabından ve Fitneden Sığınma Duası',
+    okunus: 'Allâhümme innî eûzü bike min azâbi cehenneme ve min azâbi’l-kabri ve min fitneti’l-mahyâ ve’l-memât.',
+    anlam: 'Allah’ım! Cehennem azabından, kabir azabından, hayatın ve ölümün fitnelerinden Sana sığınırım.',
+    gorselIndex: 3,
+    kaynaklar: [
+      { eser: 'Sahîh-i Müslim', yazar: 'İmam Müslim', detay: 'Mesâcid, 128 (Hadis No: 588)' }
+    ]
+  },
+  {
+    id: 'd19',
+    peygamber: 'Hz. Muhammed (s.a.v.)',
+    baslik: 'Borçtan ve Kaygıdan Kurtuluş Duası',
+    okunus: 'Allâhümmekfinî bi-halâlike an harâmike ve ağninî bi-fadlike ammen sivâk.',
+    anlam: 'Allah’ım! Helal kıldıklarınla beni haramlarından müstağni kıl ve lütfunla beni Senden başkasına muhtaç etme.',
+    gorselIndex: 4,
+    kaynaklar: [
+      { eser: 'Sünen-i Tirmizî', yazar: 'İmam Tirmizî', detay: 'Daavât, 110 (Hadis No: 3563)' }
+    ]
+  },
+  {
+    id: 'd20',
+    peygamber: 'Hz. Muhammed (s.a.v.)',
+    baslik: 'Sevgi ve Rıza Duası',
+    okunus: 'Allâhümme innî es’elüke hubbeke ve hubbe men yuhibbüke ve’l-amelellezî yübelliğunî hubbek.',
+    anlam: 'Allah’ım! Senden Senin sevgini, Seni sevenlerin sevgisini ve beni Senin sevgine ulaştıracak amelleri isterim.',
+    gorselIndex: 5,
+    kaynaklar: [
+      { eser: 'Sünen-i Tirmizî', yazar: 'İmam Tirmizî', detay: 'Daavât, 72 (Hadis No: 3490)' }
+    ]
+  }
+
 ];
 
 export const KAHRAMANLAR = [
