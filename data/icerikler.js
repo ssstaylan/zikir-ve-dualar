@@ -290,7 +290,17 @@ export const KAHRAMANLAR = [
     ]
   }
 ];
+
+export const HAC_UMRE_GORSELLERI = [
+  'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80', // 0: Kabe ve Harem-i Serif
+  'https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=800&q=80', // 1: Kabe Gece / Tavaf
+  'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=800&q=80', // 2: Mescid-i Haram / Safa-Merve
+  'https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=800&q=80', // 3: Arafat Vakfesi
+  'https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?auto=format&fit=crop&w=800&q=80'  // 4: Mescid-i Nebevi / Ravza
+];
+
 export const HAC_UMRE_DUALARI = [
+  // --- 1. ANA BAŞLIK: HAC DUALARI ---
   {
     id: 'hu1',
     anaBaslik: 'Hac Duaları',
@@ -334,5 +344,40 @@ export const HAC_UMRE_DUALARI = [
     fazilet: 'Hz. Peygamber (s.a.v.) Arafat’ta yapılan en hayırlı duanın bu zikir olduğunu bildirmiştir.',
     gorselIndex: 3,
     kaynaklar: [{ eser: 'Sünen-i Tirmizî', yazar: 'Daavât, 122' }]
+  },
+
+  // --- 2. ANA BAŞLIK: UMRE DUALARI ---
+  {
+    id: 'hu5',
+    anaBaslik: 'Umre Duaları',
+    altBaslik: 'Mescid-i Harâm Girişi',
+    baslik: 'Kâbe-i Muazzama’yı İlk Görüş Duası',
+    okunus: 'Allâhümme zid hâze’l-beyte teşrîfen ve ta’zîmen ve tekrîmen ve mehâbeten ve zid men şerrefehû ve kerremehû mimmen haccehû evi’temerehû teşrîfen ve tekrîmen ve ta’zîmen ve birrâ.',
+    anlam: 'Allah’ım! Bu Beyt’in şerefini, yüceliğini, saygınlığını ve heybetini artır. O’nu hac veya umre yaparak yücelten kimsenin de şerefini, iyiliğini ve saygınlığını artır.',
+    fazilet: 'Kâbe ilk görüldüğünde eller açılarak yapılan makbul dualardandır.',
+    gorselIndex: 0,
+    kaynaklar: [{ eser: 'Sünen-i Beyhakî', yazar: 'es-Sünenü’l-Kübrâ, 5/73' }]
+  },
+  {
+    id: 'hu6',
+    anaBaslik: 'Umre Duaları',
+    altBaslik: 'Tavaf ve Zemzem',
+    baslik: 'Zemzem İçerken Okunacak Dua',
+    okunus: 'Allâhümme innî es’elüke ilmen nâfian ve rızkan vâsian ve şifâen min külli dâin.',
+    anlam: 'Allah’ım! Senden faydalı ilim, bol rızık ve her türlü hastalıktan şifa niyaz ediyorum.',
+    fazilet: 'Tavaf namazından sonra Kâbe’ye yönelerek zemzem içerken okunur.',
+    gorselIndex: 1,
+    kaynaklar: [{ eser: 'Sünen-i İbn Mâce', yazar: 'Menâsik, 78' }]
+  },
+  {
+    id: 'hu7',
+    anaBaslik: 'Umre Duaları',
+    altBaslik: 'Medine ve Ravza Ziyareti',
+    baslik: 'Mescid-i Nebevî ve Selamlama Duası',
+    okunus: 'Es-selâmü aleyke yâ Resûlallâh, es-selâmü aleyke yâ Nebiyyallâh, es-selâmü aleyke yâ Habîballâh.',
+    anlam: 'Selam sana olsun ey Allah’ın Resulü! Selam sana olsun ey Allah’ın Nebisi! Selam sana olsun ey Allah’ın Sevgilisi!',
+    fazilet: 'Ravza-i Mutahhara ziyaretinde edeb ve sükûnetle okunan selamlamadır.',
+    gorselIndex: 4,
+    kaynaklar: [{ eser: 'Sünen-i Ebû Dâvûd', yazar: 'Menâsik, 96' }]
   }
 ];
