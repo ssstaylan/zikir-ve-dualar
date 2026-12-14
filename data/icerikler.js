@@ -290,3 +290,49 @@ export const KAHRAMANLAR = [
     ]
   }
 ];
+export const HAC_UMRE_DUALARI = [
+  {
+    id: 'hu1',
+    anaBaslik: 'Hac Duaları',
+    altBaslik: 'İhram ve Telbiye',
+    baslik: 'Telbiye Duası',
+    okunus: 'Lebbeyk Allâhümme lebbeyk, lebbeyke lâ şerîke leke lebbeyk, inne’l-hamde ve’n-ni’mete leke ve’l-mülk, lâ şerîke lek.',
+    anlam: 'Buyur Allah’ım buyur! Emrine amadeyim, Senin hiçbir ortağın yoktur. Hamd Sana, nimet Sana ve mülk Sana aittir; Senin ortağın yoktur.',
+    fazilet: 'İhrama girildikten sonra yolculuk boyunca sıkça tekrarlanan temel zikirdir.',
+    gorselIndex: 0,
+    kaynaklar: [{ eser: 'Sahîh-i Buhârî', yazar: 'Hac, 26' }]
+  },
+  {
+    id: 'hu2',
+    anaBaslik: 'Hac Duaları',
+    altBaslik: 'Kâbe ve Tavaf',
+    baslik: 'Rükn-i Yemânî ile Hacerü’l-Esved Arası Duası',
+    okunus: 'Rabbenâ âtinâ fi’d-dünyâ haseneten ve fi’l-âhirati haseneten ve kınâ azâbe’n-nâr.',
+    anlam: 'Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateş azabından koru.',
+    fazilet: 'Hz. Peygamber’in (s.a.v.) her tavaf şavtında bu iki köşe arasında okuduğu duadır.',
+    gorselIndex: 1,
+    kaynaklar: [{ eser: 'Sünen-i Ebû Dâvûd', yazar: 'Menâsik, 51' }]
+  },
+  {
+    id: 'hu3',
+    anaBaslik: 'Hac Duaları',
+    altBaslik: 'Safâ ile Merve (Sa’y)',
+    baslik: 'Safâ Tepesi Başlangıç Duası',
+    okunus: 'İnne’s-Safâ ve’l-Mervete min şeâirillâh. Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü’l-mülkü ve lehü’l-hamdü ve hüve alâ külli şey’in kadîr.',
+    anlam: 'Şüphesiz Safâ ile Merve Allah’ın nişanelerindendir. Allah’tan başka ilah yoktur, O tektir, ortağı yoktur; mülk ve hamd O’nundur.',
+    fazilet: 'Sa’y ibadetine başlarken Kâbe’ye yönelerek okunur.',
+    gorselIndex: 2,
+    kaynaklar: [{ eser: 'Sahîh-i Müslim', yazar: 'Hac, 147' }]
+  },
+  {
+    id: 'hu4',
+    anaBaslik: 'Hac Duaları',
+    altBaslik: 'Arafat Vakfesi',
+    baslik: 'Arafat Günü En Faziletli Dua',
+    okunus: 'Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü’l-mülkü ve lehü’l-hamdü yuhyî ve yümît ve hüve alâ külli şey’in kadîr.',
+    anlam: 'Allah’tan başka ilah yoktur, O tektir ve ortağı yoktur. Mülk O’nundur, hamd O’nadır; diriltir ve öldürür, O her şeye kadirdir.',
+    fazilet: 'Hz. Peygamber (s.a.v.) Arafat’ta yapılan en hayırlı duanın bu zikir olduğunu bildirmiştir.',
+    gorselIndex: 3,
+    kaynaklar: [{ eser: 'Sünen-i Tirmizî', yazar: 'Daavât, 122' }]
+  }
+];
