@@ -262,7 +262,7 @@ export default function App() {
       style={styles.kaynakButon}
       onPress={() => setKaynakModalVeri({ baslik, kaynaklar })}
     >
-      <MaterialCommunityIcons name="file-document-outline" size={18} color={renkler.altin} />
+      <MaterialCommunityIcons name="feather" size={16} color={renkler.altin} />
       <Text style={[styles.kaynakButonYazi, { color: renkler.altin }]}>Kaynakça</Text>
     </TouchableOpacity>
   );
@@ -689,7 +689,7 @@ export default function App() {
           <View style={[styles.modalKutu, { backgroundColor: renkler.kart, borderColor: renkler.altin }]}>
             <View style={styles.modalBaslikSatir}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                <MaterialCommunityIcons name="file-document-outline" size={22} color={renkler.altin} />
+                <MaterialCommunityIcons name="feather" size={20} color={renkler.altin} />
                 <Text style={[styles.kartBaslik, { color: renkler.metin, marginBottom: 0 }]}>Kaynakça</Text>
               </View>
               <TouchableOpacity onPress={() => setKaynakModalVeri(null)}>
