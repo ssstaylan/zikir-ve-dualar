@@ -1,6 +1,14 @@
-const { withAppBuildGradle } = require('@expo/config-plugins');
+const { withAppBuildGradle, withGradleProperties } = require('@expo/config-plugins');
 
 module.exports = function withFixAndroid(config) {
+  config = withGradleProperties(config, (config) => {
+    config.modResults.push(
+      { type: 'property', key: 'android.defaults.buildfeatures.buildconfig', value: 'true' },
+      { type: 'property', key: 'android.nonTransitiveRClass', value: 'false' }
+    );
+    return config;
+  });
+
   return withAppBuildGradle(config, (config) => {
     if (!config.modResults.contents.includes('buildConfig true')) {
       config.modResults.contents += `
