@@ -12,6 +12,7 @@ import {
   Image,
   Alert,
   Vibration,
+  ActivityIndicator,
   useColorScheme,
   Platform,
   SafeAreaView,
@@ -70,90 +71,106 @@ const YAZI_OLCEKLERI = {
 };
 
 const SEHIRLER = [
-  { ad: 'Şanlıurfa', lat: 37.1674, lng: 38.7955, tz: 3 },
-  { ad: 'İstanbul', lat: 41.0082, lng: 28.9784, tz: 3 },
-  { ad: 'Ankara', lat: 39.9334, lng: 32.8597, tz: 3 },
-  { ad: 'İzmir', lat: 38.4237, lng: 27.1428, tz: 3 },
-  { ad: 'Malatya', lat: 38.3552, lng: 38.3095, tz: 3 },
-  { ad: 'Adıyaman', lat: 37.7648, lng: 38.2786, tz: 3 },
-  { ad: 'Gaziantep', lat: 37.0662, lng: 37.3833, tz: 3 },
-  { ad: 'Konya', lat: 37.8746, lng: 32.4932, tz: 3 },
-  { ad: 'Bursa', lat: 40.1885, lng: 29.0610, tz: 3 },
-  { ad: 'Diyarbakır', lat: 37.9144, lng: 40.2306, tz: 3 },
-  { ad: 'Erzurum', lat: 39.9000, lng: 41.2700, tz: 3 },
-  { ad: 'Trabzon', lat: 41.0027, lng: 39.7168, tz: 3 },
-  { ad: 'Antalya', lat: 36.8969, lng: 30.7133, tz: 3 },
-  { ad: 'Adana', lat: 37.0000, lng: 35.3213, tz: 3 },
-  { ad: 'Kayseri', lat: 38.7312, lng: 35.4787, tz: 3 },
-  { ad: 'Mekke-i Mükerreme', lat: 21.4225, lng: 39.8262, tz: 3 },
-  { ad: 'Medine-i Münevvere', lat: 24.4672, lng: 39.6111, tz: 3 },
+  { ad: 'Şanlıurfa', apiCity: 'Sanliurfa', country: 'Turkey', lat: 37.1674, lng: 38.7955 },
+  { ad: 'İstanbul', apiCity: 'Istanbul', country: 'Turkey', lat: 41.0082, lng: 28.9784 },
+  { ad: 'Ankara', apiCity: 'Ankara', country: 'Turkey', lat: 39.9334, lng: 32.8597 },
+  { ad: 'İzmir', apiCity: 'Izmir', country: 'Turkey', lat: 38.4237, lng: 27.1428 },
+  { ad: 'Malatya', apiCity: 'Malatya', country: 'Turkey', lat: 38.3552, lng: 38.3095 },
+  { ad: 'Adıyaman', apiCity: 'Adiyaman', country: 'Turkey', lat: 37.7648, lng: 38.2786 },
+  { ad: 'Adana', apiCity: 'Adana', country: 'Turkey', lat: 37.0000, lng: 35.3213 },
+  { ad: 'Afyonkarahisar', apiCity: 'Afyonkarahisar', country: 'Turkey', lat: 38.7507, lng: 30.5567 },
+  { ad: 'Ağrı', apiCity: 'Agri', country: 'Turkey', lat: 39.7191, lng: 43.0503 },
+  { ad: 'Aksaray', apiCity: 'Aksaray', country: 'Turkey', lat: 38.3687, lng: 34.0370 },
+  { ad: 'Amasya', apiCity: 'Amasya', country: 'Turkey', lat: 40.6499, lng: 35.8353 },
+  { ad: 'Antalya', apiCity: 'Antalya', country: 'Turkey', lat: 36.8969, lng: 30.7133 },
+  { ad: 'Ardahan', apiCity: 'Ardahan', country: 'Turkey', lat: 41.1105, lng: 42.7022 },
+  { ad: 'Artvin', apiCity: 'Artvin', country: 'Turkey', lat: 41.1828, lng: 41.8183 },
+  { ad: 'Aydın', apiCity: 'Aydin', country: 'Turkey', lat: 37.8560, lng: 27.8416 },
+  { ad: 'Balıkesir', apiCity: 'Balikesir', country: 'Turkey', lat: 39.6484, lng: 27.8826 },
+  { ad: 'Bartın', apiCity: 'Bartin', country: 'Turkey', lat: 41.6344, lng: 32.3375 },
+  { ad: 'Batman', apiCity: 'Batman', country: 'Turkey', lat: 37.8812, lng: 41.1351 },
+  { ad: 'Bayburt', apiCity: 'Bayburt', country: 'Turkey', lat: 40.2552, lng: 40.2249 },
+  { ad: 'Bilecik', apiCity: 'Bilecik', country: 'Turkey', lat: 40.0567, lng: 30.0665 },
+  { ad: 'Bingöl', apiCity: 'Bingol', country: 'Turkey', lat: 38.8855, lng: 40.4966 },
+  { ad: 'Bitlis', apiCity: 'Bitlis', country: 'Turkey', lat: 38.4006, lng: 42.1095 },
+  { ad: 'Bolu', apiCity: 'Bolu', country: 'Turkey', lat: 40.7392, lng: 31.6089 },
+  { ad: 'Burdur', apiCity: 'Burdur', country: 'Turkey', lat: 37.7203, lng: 30.2908 },
+  { ad: 'Bursa', apiCity: 'Bursa', country: 'Turkey', lat: 40.1885, lng: 29.0610 },
+  { ad: 'Çanakkale', apiCity: 'Canakkale', country: 'Turkey', lat: 40.1553, lng: 26.4142 },
+  { ad: 'Çankırı', apiCity: 'Cankiri', country: 'Turkey', lat: 40.6013, lng: 33.6134 },
+  { ad: 'Çorum', apiCity: 'Corum', country: 'Turkey', lat: 40.5506, lng: 34.9556 },
+  { ad: 'Denizli', apiCity: 'Denizli', country: 'Turkey', lat: 37.7765, lng: 29.0864 },
+  { ad: 'Diyarbakır', apiCity: 'Diyarbakir', country: 'Turkey', lat: 37.9144, lng: 40.2306 },
+  { ad: 'Düzce', apiCity: 'Duzce', country: 'Turkey', lat: 40.8438, lng: 31.1565 },
+  { ad: 'Edirne', apiCity: 'Edirne', country: 'Turkey', lat: 41.6818, lng: 26.5623 },
+  { ad: 'Elazığ', apiCity: 'Elazig', country: 'Turkey', lat: 38.6810, lng: 39.2264 },
+  { ad: 'Erzincan', apiCity: 'Erzincan', country: 'Turkey', lat: 39.7500, lng: 39.5000 },
+  { ad: 'Erzurum', apiCity: 'Erzurum', country: 'Turkey', lat: 39.9000, lng: 41.2700 },
+  { ad: 'Eskişehir', apiCity: 'Eskisehir', country: 'Turkey', lat: 39.7767, lng: 30.5206 },
+  { ad: 'Gaziantep', apiCity: 'Gaziantep', country: 'Turkey', lat: 37.0662, lng: 37.3833 },
+  { ad: 'Giresun', apiCity: 'Giresun', country: 'Turkey', lat: 40.9128, lng: 38.3895 },
+  { ad: 'Gümüşhane', apiCity: 'Gumushane', country: 'Turkey', lat: 40.4386, lng: 39.5086 },
+  { ad: 'Hakkâri', apiCity: 'Hakkari', country: 'Turkey', lat: 37.5833, lng: 43.7333 },
+  { ad: 'Hatay', apiCity: 'Antakya', country: 'Turkey', lat: 36.2021, lng: 36.1605 },
+  { ad: 'Iğdır', apiCity: 'Igdir', country: 'Turkey', lat: 39.9167, lng: 44.0333 },
+  { ad: 'Isparta', apiCity: 'Isparta', country: 'Turkey', lat: 37.7648, lng: 30.5566 },
+  { ad: 'Kahramanmaraş', apiCity: 'Kahramanmaras', country: 'Turkey', lat: 37.5858, lng: 36.9371 },
+  { ad: 'Karabük', apiCity: 'Karabuk', country: 'Turkey', lat: 41.2061, lng: 32.6204 },
+  { ad: 'Karaman', apiCity: 'Karaman', country: 'Turkey', lat: 37.1759, lng: 33.2287 },
+  { ad: 'Kars', apiCity: 'Kars', country: 'Turkey', lat: 40.6167, lng: 43.1000 },
+  { ad: 'Kastamonu', apiCity: 'Kastamonu', country: 'Turkey', lat: 41.3887, lng: 33.7827 },
+  { ad: 'Kayseri', apiCity: 'Kayseri', country: 'Turkey', lat: 38.7312, lng: 35.4787 },
+  { ad: 'Kırıkkale', apiCity: 'Kirikkale', country: 'Turkey', lat: 39.8468, lng: 33.5153 },
+  { ad: 'Kırklareli', apiCity: 'Kirklareli', country: 'Turkey', lat: 41.7333, lng: 27.2167 },
+  { ad: 'Kırşehir', apiCity: 'Kirsehir', country: 'Turkey', lat: 39.1425, lng: 34.1709 },
+  { ad: 'Kilis', apiCity: 'Kilis', country: 'Turkey', lat: 36.7184, lng: 37.1212 },
+  { ad: 'Kocaeli', apiCity: 'Izmit', country: 'Turkey', lat: 40.8533, lng: 29.8815 },
+  { ad: 'Konya', apiCity: 'Konya', country: 'Turkey', lat: 37.8746, lng: 32.4932 },
+  { ad: 'Kütahya', apiCity: 'Kutahya', country: 'Turkey', lat: 39.4167, lng: 29.9833 },
+  { ad: 'Manisa', apiCity: 'Manisa', country: 'Turkey', lat: 38.6191, lng: 27.4289 },
+  { ad: 'Mardin', apiCity: 'Mardin', country: 'Turkey', lat: 37.3212, lng: 40.7245 },
+  { ad: 'Mersin', apiCity: 'Mersin', country: 'Turkey', lat: 36.8000, lng: 34.6333 },
+  { ad: 'Muğla', apiCity: 'Mugla', country: 'Turkey', lat: 37.2153, lng: 28.3636 },
+  { ad: 'Muş', apiCity: 'Mus', country: 'Turkey', lat: 38.9462, lng: 41.7539 },
+  { ad: 'Nevşehir', apiCity: 'Nevsehir', country: 'Turkey', lat: 38.6939, lng: 34.6857 },
+  { ad: 'Niğde', apiCity: 'Nigde', country: 'Turkey', lat: 37.9667, lng: 34.6833 },
+  { ad: 'Ordu', apiCity: 'Ordu', country: 'Turkey', lat: 40.9839, lng: 37.8764 },
+  { ad: 'Osmaniye', apiCity: 'Osmaniye', country: 'Turkey', lat: 37.0742, lng: 36.2478 },
+  { ad: 'Rize', apiCity: 'Rize', country: 'Turkey', lat: 41.0201, lng: 40.5234 },
+  { ad: 'Sakarya', apiCity: 'Adapazari', country: 'Turkey', lat: 40.7569, lng: 30.3783 },
+  { ad: 'Samsun', apiCity: 'Samsun', country: 'Turkey', lat: 41.2928, lng: 36.3313 },
+  { ad: 'Siirt', apiCity: 'Siirt', country: 'Turkey', lat: 37.9333, lng: 41.9500 },
+  { ad: 'Sinop', apiCity: 'Sinop', country: 'Turkey', lat: 42.0231, lng: 35.1531 },
+  { ad: 'Sivas', apiCity: 'Sivas', country: 'Turkey', lat: 39.7477, lng: 37.0179 },
+  { ad: 'Tekirdağ', apiCity: 'Tekirdag', country: 'Turkey', lat: 40.9833, lng: 27.5167 },
+  { ad: 'Tokat', apiCity: 'Tokat', country: 'Turkey', lat: 40.3167, lng: 36.5500 },
+  { ad: 'Trabzon', apiCity: 'Trabzon', country: 'Turkey', lat: 41.0027, lng: 39.7168 },
+  { ad: 'Tunceli', apiCity: 'Tunceli', country: 'Turkey', lat: 39.1079, lng: 39.5401 },
+  { ad: 'Uşak', apiCity: 'Usak', country: 'Turkey', lat: 38.6823, lng: 29.4082 },
+  { ad: 'Van', apiCity: 'Van', country: 'Turkey', lat: 38.4891, lng: 43.4089 },
+  { ad: 'Yalova', apiCity: 'Yalova', country: 'Turkey', lat: 40.6500, lng: 29.2667 },
+  { ad: 'Yozgat', apiCity: 'Yozgat', country: 'Turkey', lat: 39.8181, lng: 34.8147 },
+  { ad: 'Zonguldak', apiCity: 'Zonguldak', country: 'Turkey', lat: 41.4564, lng: 31.7987 },
+  { ad: 'Mekke-i Mükerreme', apiCity: 'Makkah', country: 'Saudi Arabia', lat: 21.4225, lng: 39.8262 },
+  { ad: 'Medine-i Münevvere', apiCity: 'Madinah', country: 'Saudi Arabia', lat: 24.4672, lng: 39.6111 },
 ];
 
-function namazVakitleriVeKibleHesapla(date, lat, lng, tz) {
+function kibleAcisiHesapla(lat, lng) {
   const rad = Math.PI / 180;
   const deg = 180 / Math.PI;
-  const start = new Date(date.getFullYear(), 0, 0);
-  const gunNo = Math.floor((date - start) / 86400000);
-  const g = (2 * Math.PI / 365.25) * (gunNo - 1);
-
-  const decl =
-    0.006918 -
-    0.399912 * Math.cos(g) +
-    0.070257 * Math.sin(g) -
-    0.006758 * Math.cos(2 * g) +
-    0.000907 * Math.sin(2 * g);
-
-  const eot =
-    229.18 *
-    (0.000075 +
-      0.001868 * Math.cos(g) -
-      0.032077 * Math.sin(g) -
-      0.014615 * Math.cos(2 * g) -
-      0.040849 * Math.sin(2 * g));
-
-  const ogle = 12 + tz - lng / 15 - eot / 60;
-
-  const saatAcisi = (aci) => {
-    const cosH =
-      (Math.sin(aci * rad) - Math.sin(lat * rad) * Math.sin(decl)) /
-      (Math.cos(lat * rad) * Math.cos(decl));
-    if (cosH > 1 || cosH < -1) return 0;
-    return (Math.acos(cosH) * deg) / 15;
-  };
-
-  const ikindiAcisi = Math.atan(1 / (1 + Math.tan(Math.abs(lat * rad - decl)))) * deg;
-
-  const imsak = ogle - saatAcisi(-18);
-  const gunes = ogle - saatAcisi(-0.833);
-  const ikindi = ogle + saatAcisi(ikindiAcisi);
-  const aksam = ogle + saatAcisi(-0.833);
-  const yatsi = ogle + saatAcisi(-17);
-
-  const formatSaat = (saatOndalik) => {
-    const toplamDk = Math.round(saatOndalik * 60);
-    const s = Math.floor(((toplamDk / 60) % 24 + 24) % 24);
-    const d = ((toplamDk % 60) + 60) % 60;
-    return `${String(s).padStart(2, '0')}:${String(d).padStart(2, '0')}`;
-  };
-
   const kabeLat = 21.4225 * rad;
   const kabeLng = 39.8262 * rad;
   const dLng = kabeLng - lng * rad;
   const y = Math.sin(dLng);
   const x = Math.cos(lat * rad) * Math.tan(kabeLat) - Math.sin(lat * rad) * Math.cos(dLng);
-  const kibleAci = Math.round(((Math.atan2(y, x) * deg) + 360) % 360);
+  return Math.round(((Math.atan2(y, x) * deg) + 360) % 360);
+}
 
-  return {
-    vakitler: [
-      { ad: 'İmsak', saat: formatSaat(imsak) },
-      { ad: 'Güneş', saat: formatSaat(gunes) },
-      { ad: 'Öğle', saat: formatSaat(ogle + 0.05) },
-      { ad: 'İkindi', saat: formatSaat(ikindi) },
-      { ad: 'Akşam', saat: formatSaat(aksam + 0.05) },
-      { ad: 'Yatsı', saat: formatSaat(yatsi) },
-    ],
-    kibleAci,
-  };
+function bugunTarihAnahtari(date = new Date()) {
+  const d = String(date.getDate()).padStart(2, '0');
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const y = date.getFullYear();
+  return `${d}-${m}-${y}`;
 }
 
 function hicriBilgiAl() {
@@ -221,7 +238,14 @@ export default function App() {
   const [yeniKisi, setYeniKisi] = useState('');
   const [yeniDuaNotu, setYeniDuaNotu] = useState('');
 
-  const [seciliSehirIndex, setSeciliSehirIndex] = useState(0);
+  const [seciliSehir, setSeciliSehir] = useState(SEHIRLER[0]);
+  const [sehirModalAcik, setSehirModalAcik] = useState(false);
+  const [sehirArama, setSehirArama] = useState('');
+  const [aylikVakitHaritasi, setAylikVakitHaritasi] = useState({});
+  const [vakitDurumNotu, setVakitDurumNotu] = useState('Diyanet Vakitleri Yükleniyor...');
+  const [vakitYukleniyor, setVakitYukleniyor] = useState(false);
+  const [otomatikKonumAktif, setOtomatikKonumAktif] = useState(true);
+
   const [paylasKartVeri, setPaylasKartVeri] = useState(null);
 
   const [bildirimAyarlari, setBildirimAyarlari] = useState({
@@ -236,21 +260,27 @@ export default function App() {
   const gununKahramani = KAHRAMANLAR[gunIndex % KAHRAMANLAR.length];
   const { hicriMetin, ozelGun } = hicriBilgiAl();
 
-  const aktifSehir = SEHIRLER[seciliSehirIndex] || SEHIRLER[0];
-  const { vakitler, kibleAci } = namazVakitleriVeKibleHesapla(
-    new Date(),
-    aktifSehir.lat,
-    aktifSehir.lng,
-    aktifSehir.tz
-  );
+  const bugunKey = bugunTarihAnahtari();
+  const bugunVakitObj = aylikVakitHaritasi[bugunKey];
+  const gosterilenVakitler = [
+    { ad: 'İmsak', saat: bugunVakitObj?.Imsak || '--:--' },
+    { ad: 'Güneş', saat: bugunVakitObj?.Sunrise || '--:--' },
+    { ad: 'Öğle', saat: bugunVakitObj?.Dhuhr || '--:--' },
+    { ad: 'İkindi', saat: bugunVakitObj?.Asr || '--:--' },
+    { ad: 'Akşam', saat: bugunVakitObj?.Maghrib || '--:--' },
+    { ad: 'Yatsı', saat: bugunVakitObj?.Isha || '--:--' },
+  ];
+  const kibleAci = kibleAcisiHesapla(seciliSehir.lat, seciliSehir.lng);
 
   useEffect(() => {
-    verileriYukle();
+    baslangicYuklemesi();
     gorselOnbelleginiGuncelle(false);
     bildirimIzniVeDinleyici();
   }, []);
 
-  const verileriYukle = async () => {
+  const baslangicYuklemesi = async () => {
+    let aktifSehirObj = SEHIRLER[0];
+    let otoKonum = true;
     try {
       const kayitliTema = await AsyncStorage.getItem('temaModu');
       if (kayitliTema) setTemaModu(kayitliTema);
@@ -270,9 +300,149 @@ export default function App() {
       const kayitliNotlar = await AsyncStorage.getItem('duaNotlari');
       if (kayitliNotlar) setDuaNotlari(JSON.parse(kayitliNotlar));
 
-      const kayitliSehir = await AsyncStorage.getItem('seciliSehirIndex');
-      if (kayitliSehir !== null) setSeciliSehirIndex(Number(kayitliSehir));
+      const kayitliOto = await AsyncStorage.getItem('otomatikKonumAktif');
+      if (kayitliOto !== null) {
+        otoKonum = JSON.parse(kayitliOto);
+        setOtomatikKonumAktif(otoKonum);
+      }
+
+      const kayitliSehirStr = await AsyncStorage.getItem('seciliSehirObj');
+      if (kayitliSehirStr) {
+        aktifSehirObj = JSON.parse(kayitliSehirStr);
+        setSeciliSehir(aktifSehirObj);
+      }
+
+      const kayitliVakitlerStr = await AsyncStorage.getItem(`diyanet_aylik_${aktifSehirObj.apiCity}`);
+      if (kayitliVakitlerStr) {
+        const parsed = JSON.parse(kayitliVakitlerStr);
+        setAylikVakitHaritasi(parsed);
+        setVakitDurumNotu(`Diyanet 1 Aylık Önbellek (${Object.keys(parsed).length} gün)`);
+      }
     } catch (e) {}
+
+    if (otoKonum) {
+      konumdanSehirBulVeVakitIndir(aktifSehirObj, false);
+    } else {
+      diyanetAylikVakitIndir(aktifSehirObj, false);
+    }
+  };
+
+  const konumdanSehirBulVeVakitIndir = async (yedekSehir = seciliSehir, kullaniciIstegi = true) => {
+    setVakitYukleniyor(true);
+    try {
+      const geoRes = await fetch('https://ipwho.is/');
+      const geoData = await geoRes.json();
+
+      if (geoData && geoData.success && geoData.latitude && geoData.longitude) {
+        let enYakin = SEHIRLER[0];
+        let minMesafe = Infinity;
+        for (const s of SEHIRLER) {
+          const dLat = s.lat - geoData.latitude;
+          const dLng = s.lng - geoData.longitude;
+          const mesafe = dLat * dLat + dLng * dLng;
+          if (mesafe < minMesafe) {
+            minMesafe = mesafe;
+            enYakin = s;
+          }
+        }
+
+        setSeciliSehir(enYakin);
+        await AsyncStorage.setItem('seciliSehirObj', JSON.stringify(enYakin));
+        await diyanetAylikVakitIndir(enYakin, kullaniciIstegi);
+        if (kullaniciIstegi) {
+          Alert.alert('Konum Güncellendi', `${enYakin.ad} için Diyanet 1 aylık namaz vakitleri indirildi.`);
+        }
+        setVakitYukleniyor(false);
+        return;
+      }
+    } catch (e) {}
+
+    await diyanetAylikVakitIndir(yedekSehir, kullaniciIstegi);
+    setVakitYukleniyor(false);
+  };
+
+  const diyanetAylikVakitIndir = async (sehirObj, uyariGoster = false) => {
+    setVakitYukleniyor(true);
+    try {
+      const simdi = new Date();
+      const yil = simdi.getFullYear();
+      const ay = simdi.getMonth() + 1;
+      const sonrakiAy = ay === 12 ? 1 : ay + 1;
+      const sonrakiYil = ay === 12 ? yil + 1 : yil;
+
+      const [resBuAy, resGelecekAy] = await Promise.all([
+        fetch(`https://api.aladhan.com/v1/calendarByCity/${yil}/${ay}?city=${encodeURIComponent(sehirObj.apiCity)}&country=${encodeURIComponent(sehirObj.country)}&method=13`),
+        fetch(`https://api.aladhan.com/v1/calendarByCity/${sonrakiYil}/${sonrakiAy}?city=${encodeURIComponent(sehirObj.apiCity)}&country=${encodeURIComponent(sehirObj.country)}&method=13`)
+      ]);
+
+      const jsonBuAy = await resBuAy.json();
+      const jsonGelecekAy = await resGelecekAy.json();
+
+      const tumGunler = [
+        ...(Array.isArray(jsonBuAy?.data) ? jsonBuAy.data : []),
+        ...(Array.isArray(jsonGelecekAy?.data) ? jsonGelecekAy.data : [])
+      ];
+
+      if (tumGunler.length > 0) {
+        const yeniHarita = {};
+        for (const gunItem of tumGunler) {
+          const tarihStr = gunItem?.date?.gregorian?.date;
+          const t = gunItem?.timings;
+          if (tarihStr && t) {
+            const temizSaat = (s) => (s ? s.split(' ')[0] : '--:--');
+            yeniHarita[tarihStr] = {
+              Imsak: temizSaat(t.Imsak),
+              Sunrise: temizSaat(t.Sunrise),
+              Dhuhr: temizSaat(t.Dhuhr),
+              Asr: temizSaat(t.Asr),
+              Maghrib: temizSaat(t.Maghrib),
+              Isha: temizSaat(t.Isha),
+            };
+          }
+        }
+
+        setAylikVakitHaritasi(yeniHarita);
+        await AsyncStorage.setItem(`diyanet_aylik_${sehirObj.apiCity}`, JSON.stringify(yeniHarita));
+        setVakitDurumNotu(`Diyanet Resmi • 1 Aylık Vakitler Güncel`);
+      } else {
+        throw new Error('Veri boş');
+      }
+    } catch (e) {
+      const kayitliStr = await AsyncStorage.getItem(`diyanet_aylik_${sehirObj.apiCity}`);
+      if (kayitliStr) {
+        const parsed = JSON.parse(kayitliStr);
+        setAylikVakitHaritasi(parsed);
+        setVakitDurumNotu(`Diyanet Çevrimdışı Önbellek Aktif`);
+      } else {
+        setVakitDurumNotu(`İnternete bağlanınca Diyanet vakitleri inecek`);
+      }
+      if (uyariGoster) {
+        Alert.alert('Çevrimdışı Mod', 'İnternet bağlantısı bulunamadı. Telefonda kayıtlı 1 aylık Diyanet vakitleri gösteriliyor.');
+      }
+    } finally {
+      setVakitYukleniyor(false);
+    }
+  };
+
+  const sehirSec = async (sehirObj) => {
+    setSeciliSehir(sehirObj);
+    setSehirModalAcik(false);
+    setSehirArama('');
+    await AsyncStorage.setItem('seciliSehirObj', JSON.stringify(sehirObj));
+
+    const kayitliStr = await AsyncStorage.getItem(`diyanet_aylik_${sehirObj.apiCity}`);
+    if (kayitliStr) {
+      setAylikVakitHaritasi(JSON.parse(kayitliStr));
+    }
+    await diyanetAylikVakitIndir(sehirObj, false);
+  };
+
+  const otomatikKonumToggle = async (val) => {
+    setOtomatikKonumAktif(val);
+    await AsyncStorage.setItem('otomatikKonumAktif', JSON.stringify(val));
+    if (val) {
+      konumdanSehirBulVeVakitIndir(seciliSehir, true);
+    }
   };
 
   const gorselOnbelleginiGuncelle = async (zorla = false) => {
@@ -408,12 +578,6 @@ export default function App() {
     await AsyncStorage.setItem('yaziBoyutu', boyut);
   };
 
-  const sehirDegistir = async () => {
-    const sonraki = (seciliSehirIndex + 1) % SEHIRLER.length;
-    setSeciliSehirIndex(sonraki);
-    await AsyncStorage.setItem('seciliSehirIndex', String(sonraki));
-  };
-
   const zikirmatikAc = (zikirObj) => {
     setAktifZikir(zikirObj);
     setSayac(0);
@@ -528,13 +692,14 @@ export default function App() {
     return yerelGorseller.hacUmre?.[gercekIdx] || HAC_UMRE_GORSELLERI[gercekIdx];
   };
 
+  // Sadece Altın Tüy İkonu (Yazısız Zarif Kaynakça Butonu)
   const KaynakYapragiButonu = ({ kaynaklar, baslik }) => (
     <TouchableOpacity
       style={styles.kaynakButon}
       onPress={() => setKaynakModalVeri({ baslik, kaynaklar })}
+      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
     >
-      <MaterialCommunityIcons name="feather" size={16} color={renkler.altin} />
-      <Text style={[styles.kaynakButonYazi, { color: renkler.altin }]}>Kaynakça</Text>
+      <MaterialCommunityIcons name="feather" size={18} color={renkler.altin} />
     </TouchableOpacity>
   );
 
@@ -543,10 +708,14 @@ export default function App() {
     <ScrollView contentContainerStyle={styles.icerikBosluk}>
       <View style={styles.ustBar}>
         <View style={{ flex: 1 }}>
+          <View style={styles.sanatliMarkaSatir}>
+            <Text style={[styles.sanatliSus, { color: renkler.altin }]}>✦</Text>
+            <Text style={[styles.sanatliMarkaBaslik, { color: renkler.anaRenk }]}>Maneviyat</Text>
+            <Text style={[styles.sanatliSus, { color: renkler.altin }]}>✦</Text>
+          </View>
           <Text style={[styles.ustAltBaslik, { color: renkler.altin }]}>
             Esselâmü Aleyküm • {hicriMetin}
           </Text>
-          <Text style={[styles.anaBaslik, { color: renkler.metin }]}>Günün Manevi Akışı</Text>
         </View>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <TouchableOpacity
@@ -575,27 +744,53 @@ export default function App() {
         </View>
       ) : null}
 
+      {/* Diyanet Resmi 1 Aylık Namaz Vakitleri Kartı */}
       <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir, padding: 14 }]}>
         <View style={styles.etiketSatir}>
-          <TouchableOpacity onPress={sehirDegistir} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+          <TouchableOpacity
+            onPress={() => setSehirModalAcik(true)}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}
+          >
             <Ionicons name="location" size={15} color={renkler.altin} />
-            <Text style={[styles.etiket, { color: renkler.altin }]}>{aktifSehir.ad.toUpperCase()} (DEĞİŞTİR)</Text>
+            <Text style={[styles.etiket, { color: renkler.altin }]}>
+              {seciliSehir.ad.toUpperCase()} ▼
+            </Text>
           </TouchableOpacity>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            <Ionicons name="compass-outline" size={15} color={renkler.anaRenk} />
-            <Text style={{ fontSize: 12, fontWeight: '700', color: renkler.anaRenk }}>Kıble: {kibleAci}°</Text>
+
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <TouchableOpacity
+              onPress={() => konumdanSehirBulVeVakitIndir(seciliSehir, true)}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}
+            >
+              {vakitYukleniyor ? (
+                <ActivityIndicator size="small" color={renkler.altin} />
+              ) : (
+                <Ionicons name="navigate-circle-outline" size={16} color={renkler.anaRenk} />
+              )}
+              <Text style={{ fontSize: 11, fontWeight: '700', color: renkler.anaRenk }}>Konumdan Bul</Text>
+            </TouchableOpacity>
+            <Text style={{ fontSize: 11, fontWeight: '700', color: renkler.ikincilMetin }}>Kıble: {kibleAci}°</Text>
           </View>
         </View>
+
         <View style={styles.vakitGrid}>
-          {vakitler.map((v) => (
+          {gosterilenVakitler.map((v) => (
             <View key={v.ad} style={[styles.vakitKutu, { backgroundColor: renkler.rozetArkaPlan }]}>
               <Text style={{ fontSize: 11, color: renkler.ikincilMetin, fontWeight: '600' }}>{v.ad}</Text>
               <Text style={{ fontSize: 13, color: renkler.anaRenk, fontWeight: '800', marginTop: 2 }}>{v.saat}</Text>
             </View>
           ))}
         </View>
+
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
+          <Text style={{ fontSize: 11, color: renkler.ikincilMetin }}>{vakitDurumNotu}</Text>
+          <TouchableOpacity onPress={() => diyanetAylikVakitIndir(seciliSehir, true)}>
+            <Text style={{ fontSize: 11, fontWeight: '700', color: renkler.altin }}>Yenile ↻</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
+      {/* Günün Zikir Sözü */}
       <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
         <Image source={{ uri: cennetGorseliAl(0) }} style={styles.kartKapak} />
         <View style={styles.kartIcerik}>
@@ -629,6 +824,7 @@ export default function App() {
         </View>
       </View>
 
+      {/* Günün Peygamber Duası */}
       <TouchableOpacity
         activeOpacity={0.9}
         onPress={() => { setDuaBolumu('peygamber'); setAktifSekme('dualar'); }}
@@ -652,6 +848,7 @@ export default function App() {
         </View>
       </TouchableOpacity>
 
+      {/* Günün Kahramanı */}
       <TouchableOpacity
         activeOpacity={0.9}
         onPress={() => { setSeciliKahraman(gununKahramani); setAktifSekme('kahramanlar'); }}
@@ -1072,18 +1269,47 @@ export default function App() {
       <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir, padding: 16 }]}>
         <View style={styles.ayarBaslikSatir}>
           <Ionicons name="compass-outline" size={20} color={renkler.altin} />
-          <Text style={[styles.kartBaslik, { color: renkler.metin, marginBottom: 0 }]}>Şehir ve Kıble Konumu</Text>
+          <Text style={[styles.kartBaslik, { color: renkler.metin, marginBottom: 0 }]}>Diyanet Namaz Vakitleri</Text>
         </View>
+
         <View style={[styles.bildirimSatir, { borderColor: renkler.sinir }]}>
           <View>
-            <Text style={[styles.bildirimAd, { color: renkler.metin }]}>{aktifSehir.ad}</Text>
+            <Text style={[styles.bildirimAd, { color: renkler.metin }]}>{seciliSehir.ad}</Text>
             <Text style={{ fontSize: 12, color: renkler.ikincilMetin }}>Kıble Açısı: Kuzeyden {kibleAci}°</Text>
           </View>
           <TouchableOpacity
-            onPress={sehirDegistir}
+            onPress={() => setSehirModalAcik(true)}
             style={[styles.saatKutu, { backgroundColor: renkler.rozetArkaPlan }]}
           >
-            <Text style={[styles.saatYazi, { color: renkler.anaRenk }]}>Şehir Değiştir</Text>
+            <Text style={[styles.saatYazi, { color: renkler.anaRenk }]}>Şehir Seç</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={[styles.bildirimSatir, { borderColor: renkler.sinir }]}>
+          <View style={{ flex: 1, marginRight: 8 }}>
+            <Text style={[styles.bildirimAd, { color: renkler.metin }]}>Otomatik Konum Güncellemesi</Text>
+            <Text style={{ fontSize: 12, color: renkler.ikincilMetin }}>
+              İnternet açıldığında konumu algılayıp 1 aylık Diyanet vakitlerini indirir.
+            </Text>
+          </View>
+          <Switch
+            value={otomatikKonumAktif}
+            onValueChange={otomatikKonumToggle}
+            trackColor={{ false: '#9CA3AF', true: renkler.anaRenk }}
+            thumbColor="#FFFFFF"
+          />
+        </View>
+
+        <View style={[styles.bildirimSatir, { borderColor: renkler.sinir }]}>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.bildirimAd, { color: renkler.metin }]}>1 Aylık Vakit Tablosu</Text>
+            <Text style={{ fontSize: 12, color: renkler.ikincilMetin }}>{vakitDurumNotu}</Text>
+          </View>
+          <TouchableOpacity
+            onPress={() => diyanetAylikVakitIndir(seciliSehir, true)}
+            style={[styles.saatKutu, { backgroundColor: renkler.rozetArkaPlan }]}
+          >
+            <Text style={[styles.saatYazi, { color: renkler.anaRenk }]}>Şimdi İndir</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -1219,20 +1445,11 @@ export default function App() {
           </TouchableOpacity>
         </View>
       </View>
-
-      <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir, padding: 16 }]}>
-        <View style={styles.ayarBaslikSatir}>
-          <MaterialCommunityIcons name="feather" size={20} color={renkler.altin} />
-          <Text style={[styles.kartBaslik, { color: renkler.metin, marginBottom: 0 }]}>Uygulama Bilgisi</Text>
-        </View>
-        <Text style={[styles.anlamMetin, { color: renkler.ikincilMetin }]}>
-          Hicrî takvim, çevrimdışı namaz vakitleri, kıble açısı, titreşimli Zikirmatik, kişisel dua defteri ve 80 kaynaklı içerik cihazınızda tamamen çevrimdışı çalışır.
-        </Text>
-        <Text style={[styles.etiket, { color: renkler.altin, marginTop: 10 }]}>
-          SÜRÜM 2.5 • TAM ÇEVRİMDIŞI KÜLLİYAT
-        </Text>
-      </View>
     </ScrollView>
+  );
+
+  const filtrelenmisSehirler = SEHIRLER.filter((s) =>
+    s.ad.toLowerCase().includes(sehirArama.toLowerCase())
   );
 
   return (
@@ -1246,6 +1463,61 @@ export default function App() {
         {aktifSekme === 'kahramanlar' && renderKahramanlar()}
         {aktifSekme === 'ayarlar' && renderAyarlar()}
       </View>
+
+      {/* ŞEHİR SEÇİM PENCERESİ */}
+      <Modal
+        visible={sehirModalAcik}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setSehirModalAcik(false)}
+      >
+        <View style={styles.modalArkaPlan}>
+          <View style={[styles.modalKutu, { backgroundColor: renkler.kart, borderColor: renkler.altin, maxHeight: '80%' }]}>
+            <View style={styles.modalBaslikSatir}>
+              <Text style={[styles.kartBaslik, { color: renkler.metin, marginBottom: 0 }]}>Şehir Seçin</Text>
+              <TouchableOpacity onPress={() => setSehirModalAcik(false)}>
+                <Ionicons name="close" size={24} color={renkler.ikincilMetin} />
+              </TouchableOpacity>
+            </View>
+
+            <TouchableOpacity
+              onPress={() => {
+                setSehirModalAcik(false);
+                konumdanSehirBulVeVakitIndir(seciliSehir, true);
+              }}
+              style={[styles.tamButon, { backgroundColor: renkler.anaRenk, marginVertical: 10, flexDirection: 'row', gap: 8 }]}
+            >
+              <Ionicons name="navigate" size={16} color="#FFFFFF" />
+              <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 13 }}>Konumumu Otomatik Bul</Text>
+            </TouchableOpacity>
+
+            <TextInput
+              placeholder="İl veya kutsal belde adı yazın..."
+              placeholderTextColor={renkler.ikincilMetin}
+              value={sehirArama}
+              onChangeText={setSehirArama}
+              style={[styles.aramaKutusu, { backgroundColor: renkler.arkaPlan, color: renkler.metin, borderColor: renkler.sinir }]}
+            />
+
+            <ScrollView>
+              {filtrelenmisSehirler.map((s) => (
+                <TouchableOpacity
+                  key={s.ad}
+                  onPress={() => sehirSec(s)}
+                  style={[styles.kaynakSatir, { borderColor: renkler.sinir, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }]}
+                >
+                  <Text style={{ fontSize: 15, fontWeight: seciliSehir.ad === s.ad ? '800' : '500', color: seciliSehir.ad === s.ad ? renkler.altin : renkler.metin }}>
+                    {s.ad}
+                  </Text>
+                  {seciliSehir.ad === s.ad ? (
+                    <Ionicons name="checkmark-circle" size={20} color={renkler.altin} />
+                  ) : null}
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
 
       {/* ZİKİRMATİK MODAL PENCERESİ */}
       <Modal
@@ -1312,7 +1584,7 @@ export default function App() {
         </View>
       </Modal>
 
-      {/* PAYLAŞIM KARTI ÖNİZLEME MODALI (ALTIN TÜY ROZETLİ) */}
+      {/* PAYLAŞIM KARTI ÖNİZLEME MODALI */}
       <Modal
         visible={!!paylasKartVeri}
         transparent
@@ -1359,8 +1631,8 @@ export default function App() {
                     borderColor: '#C59B27'
                   }}>
                     <MaterialCommunityIcons name="feather" size={14} color="#E0B43C" />
-                    <Text style={{ color: '#E0B43C', fontSize: 11, fontWeight: '800', letterSpacing: 0.6 }}>
-                      MANEVİYAT
+                    <Text style={{ color: '#E0B43C', fontSize: 11, fontWeight: '800', letterSpacing: 0.6, fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif' }}>
+                      Maneviyat
                     </Text>
                   </View>
                 </View>
@@ -1452,6 +1724,15 @@ const styles = StyleSheet.create({
   ekran: { flex: 1, paddingTop: Platform.OS === 'android' ? 28 : 0 },
   icerikBosluk: { padding: 16, paddingBottom: 32 },
   ustBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
+  sanatliMarkaSatir: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 2 },
+  sanatliSus: { fontSize: 15, fontWeight: '700' },
+  sanatliMarkaBaslik: {
+    fontSize: 27,
+    fontWeight: '700',
+    fontStyle: 'italic',
+    fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
+    letterSpacing: 1.2,
+  },
   ustAltBaslik: { fontSize: 12, fontWeight: '700', letterSpacing: 0.4 },
   anaBaslik: { fontSize: 22, fontWeight: '800' },
   temaButonu: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
@@ -1474,8 +1755,7 @@ const styles = StyleSheet.create({
   faziletKutu: { padding: 10, borderRadius: 10, marginTop: 10 },
   faziletMetin: { fontSize: 13, lineHeight: 19 },
   kartAltSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 12 },
-  kaynakButon: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 4, paddingHorizontal: 8 },
-  kaynakButonYazi: { fontSize: 12, fontWeight: '700' },
+  kaynakButon: { padding: 6, alignItems: 'center', justifyContent: 'center' },
   tesbihRozetButon: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 7, paddingHorizontal: 12, borderRadius: 20 },
   tesbihMiniButon: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 5, paddingHorizontal: 10, borderRadius: 8 },
   zikirDaire: { width: 175, height: 175, borderRadius: 88, borderWidth: 4, alignItems: 'center', justifyContent: 'center', marginVertical: 8 },
