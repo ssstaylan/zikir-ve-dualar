@@ -41,33 +41,33 @@ Notifications.setNotificationHandler({
 
 const TEMALAR = {
   light: {
-    arkaPlan: '#FAF8F5',
+    arkaPlan: '#FBF9F6',
     kart: '#FFFFFF',
     anaRenk: '#1B4332',
-    altin: '#C59B27',
-    metin: '#1F2937',
-    ikincilMetin: '#4B5563',
-    sinir: '#E5E0D8',
+    altin: '#B8891E',
+    metin: '#1C1917',
+    ikincilMetin: '#57534E',
+    sinir: '#EAE5DC',
     altMenu: '#FFFFFF',
-    rozetArkaPlan: '#ECFDF5',
+    rozetArkaPlan: '#F2F7F4',
   },
   dark: {
-    arkaPlan: '#0B1612',
-    kart: '#12241E',
-    anaRenk: '#2D6A4F',
-    altin: '#E0B43C',
-    metin: '#F3F4F6',
-    ikincilMetin: '#9CA3AF',
-    sinir: '#1F3A30',
-    altMenu: '#0F1F19',
-    rozetArkaPlan: '#183329',
+    arkaPlan: '#0A120F',
+    kart: '#111E19',
+    anaRenk: '#347A5B',
+    altin: '#D9AF43',
+    metin: '#F5F5F4',
+    ikincilMetin: '#A8A29E',
+    sinir: '#1D332A',
+    altMenu: '#0D1713',
+    rozetArkaPlan: '#162922',
   }
 };
 
 const YAZI_OLCEKLERI = {
-  kucuk: { arapca: 18, metin: 13, satir: 19 },
-  normal: { arapca: 21, metin: 14, satir: 21 },
-  buyuk: { arapca: 25, metin: 16, satir: 25 },
+  kucuk: { arapca: 18, metin: 13, satir: 20 },
+  normal: { arapca: 21, metin: 14, satir: 22 },
+  buyuk: { arapca: 25, metin: 16, satir: 26 },
 };
 
 const SEHIRLER = [
@@ -196,7 +196,7 @@ function hicriBilgiAl() {
     else if (ay === 7 && gun <= 7) ozelGun = 'Üç Aylar Başlangıcı & Regâib Haftası';
     else if (ay === 7 && gun === 27) ozelGun = 'Mi’rac Kandili';
     else if (ay === 8 && gun === 15) ozelGun = 'Berat Kandili';
-    else if (ay === 9) ozelGun = gun === 27 ? 'Kadir Gecesi' : `Mübarek Ramazan-ı Şerîf (${gun}. Gün)`;
+    else if (ay === 9) ozelGun = gun === 27 ? 'Kadir Gecesi' : `Ramazan-ı Şerîf • ${gun}. Gün`;
     else if (ay === 10 && gun <= 3) ozelGun = 'Ramazan Bayramı';
     else if (ay === 12 && gun === 9) ozelGun = 'Arefe Günü';
     else if (ay === 12 && gun >= 10 && gun <= 13) ozelGun = 'Kurban Bayramı';
@@ -228,6 +228,8 @@ export default function App() {
   const [yerelGorseller, setYerelGorseller] = useState({ cennet: {}, tarihi: {}, hacUmre: {} });
   const [onbellekDurumu, setOnbellekDurumu] = useState('Hazır');
 
+  const [vakitlerAcik, setVakitlerAcik] = useState(false);
+
   const [zikirmatikAcik, setZikirmatikAcik] = useState(false);
   const [aktifZikir, setAktifZikir] = useState({ baslik: 'Serbest Tesbih', okunus: 'Sübhânallâh' });
   const [sayac, setSayac] = useState(0);
@@ -242,7 +244,7 @@ export default function App() {
   const [sehirModalAcik, setSehirModalAcik] = useState(false);
   const [sehirArama, setSehirArama] = useState('');
   const [aylikVakitHaritasi, setAylikVakitHaritasi] = useState({});
-  const [vakitDurumNotu, setVakitDurumNotu] = useState('Diyanet Vakitleri Yükleniyor...');
+  const [vakitDurumNotu, setVakitDurumNotu] = useState('Diyanet Vakitleri');
   const [vakitYukleniyor, setVakitYukleniyor] = useState(false);
   const [otomatikKonumAktif, setOtomatikKonumAktif] = useState(true);
 
@@ -271,6 +273,19 @@ export default function App() {
     { ad: 'Yatsı', saat: bugunVakitObj?.Isha || '--:--' },
   ];
   const kibleAci = kibleAcisiHesapla(seciliSehir.lat, seciliSehir.lng);
+
+  const siradakiVakitBul = () => {
+    const simdi = new Date();
+    const simdiDk = simdi.getHours() * 60 + simdi.getMinutes();
+    for (const v of gosterilenVakitler) {
+      if (v.saat && v.saat.includes(':')) {
+        const [s, d] = v.saat.split(':').map(Number);
+        if (s * 60 + d > simdiDk) return v;
+      }
+    }
+    return gosterilenVakitler[0];
+  };
+  const siradakiVakit = siradakiVakitBul();
 
   useEffect(() => {
     baslangicYuklemesi();
@@ -316,7 +331,7 @@ export default function App() {
       if (kayitliVakitlerStr) {
         const parsed = JSON.parse(kayitliVakitlerStr);
         setAylikVakitHaritasi(parsed);
-        setVakitDurumNotu(`Diyanet 1 Aylık Önbellek (${Object.keys(parsed).length} gün)`);
+        setVakitDurumNotu(`Diyanet 1 Aylık Önbellek`);
       }
     } catch (e) {}
 
@@ -403,7 +418,7 @@ export default function App() {
 
         setAylikVakitHaritasi(yeniHarita);
         await AsyncStorage.setItem(`diyanet_aylik_${sehirObj.apiCity}`, JSON.stringify(yeniHarita));
-        setVakitDurumNotu(`Diyanet Resmi • 1 Aylık Vakitler Güncel`);
+        setVakitDurumNotu(`Diyanet Resmi • Güncel`);
       } else {
         throw new Error('Veri boş');
       }
@@ -412,12 +427,12 @@ export default function App() {
       if (kayitliStr) {
         const parsed = JSON.parse(kayitliStr);
         setAylikVakitHaritasi(parsed);
-        setVakitDurumNotu(`Diyanet Çevrimdışı Önbellek Aktif`);
+        setVakitDurumNotu(`Diyanet Çevrimdışı Önbellek`);
       } else {
-        setVakitDurumNotu(`İnternete bağlanınca Diyanet vakitleri inecek`);
+        setVakitDurumNotu(`İnternet bekleniyor`);
       }
       if (uyariGoster) {
-        Alert.alert('Çevrimdışı Mod', 'İnternet bağlantısı bulunamadı. Telefonda kayıtlı 1 aylık Diyanet vakitleri gösteriliyor.');
+        Alert.alert('Çevrimdışı Mod', 'İnternet bağlantısı bulunamadı. Kayıtlı Diyanet vakitleri gösteriliyor.');
       }
     } finally {
       setVakitYukleniyor(false);
@@ -568,11 +583,6 @@ export default function App() {
     await AsyncStorage.setItem('temaModu', yeniTema);
   };
 
-  const temaDegistir = async () => {
-    const siradaki = aktifTemaAdi === 'light' ? 'dark' : 'light';
-    temaSec(siradaki);
-  };
-
   const yaziBoyutuSec = async (boyut) => {
     setYaziBoyutu(boyut);
     await AsyncStorage.setItem('yaziBoyutu', boyut);
@@ -666,7 +676,7 @@ export default function App() {
         `${veri.okunus}\n\n` +
         `"${veri.anlam}"\n` +
         `━━━━━━━━━━━━━━━━━━\n` +
-        `🪶 *Maneviyat* • Günlük Zikir, Dua & İslam Tarihi`;
+        `🪶 *Maneviyat*`;
       await Share.share({
         title: `Maneviyat — ${veri.baslik}`,
         message: cerceveliMesaj,
@@ -692,179 +702,169 @@ export default function App() {
     return yerelGorseller.hacUmre?.[gercekIdx] || HAC_UMRE_GORSELLERI[gercekIdx];
   };
 
-  // Sadece Altın Tüy İkonu (Yazısız Zarif Kaynakça Butonu)
   const KaynakYapragiButonu = ({ kaynaklar, baslik }) => (
     <TouchableOpacity
       style={styles.kaynakButon}
       onPress={() => setKaynakModalVeri({ baslik, kaynaklar })}
       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
     >
-      <MaterialCommunityIcons name="feather" size={18} color={renkler.altin} />
+      <MaterialCommunityIcons name="feather" size={17} color={renkler.altin} />
     </TouchableOpacity>
   );
 
-  // 1. BUGÜN SEKMESİ
+  // 1. SADE & İNCE GÖRSEL ŞERİTLİ BUGÜN SEKMESİ
   const renderBugun = () => (
-    <ScrollView contentContainerStyle={styles.icerikBosluk}>
-      <View style={styles.ustBar}>
-        <View style={{ flex: 1 }}>
+    <ScrollView contentContainerStyle={styles.sadeIcerikBosluk} showsVerticalScrollIndicator={false}>
+      {/* Minimalist Üst Başlık */}
+      <View style={styles.sadeUstBar}>
+        <View>
           <View style={styles.sanatliMarkaSatir}>
             <Text style={[styles.sanatliSus, { color: renkler.altin }]}>✦</Text>
             <Text style={[styles.sanatliMarkaBaslik, { color: renkler.anaRenk }]}>Maneviyat</Text>
             <Text style={[styles.sanatliSus, { color: renkler.altin }]}>✦</Text>
           </View>
-          <Text style={[styles.ustAltBaslik, { color: renkler.altin }]}>
-            Esselâmü Aleyküm • {hicriMetin}
+          <Text style={[styles.sadeTarihMetni, { color: renkler.ikincilMetin }]}>
+            {hicriMetin}{ozelGun ? `  •  ${ozelGun}` : ''}
           </Text>
         </View>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          <TouchableOpacity
-            style={[styles.temaButonu, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}
-            onPress={() => zikirmatikAc(gununZikri)}
-          >
-            <MaterialCommunityIcons name="counter" size={20} color={renkler.altin} />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.temaButonu, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}
-            onPress={temaDegistir}
-          >
-            <Ionicons
-              name={aktifTemaAdi === 'light' ? 'moon' : 'sunny'}
-              size={20}
-              color={renkler.altin}
-            />
-          </TouchableOpacity>
-        </View>
+
+        <TouchableOpacity
+          style={[styles.sadeZikirButon, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}
+          onPress={() => zikirmatikAc(gununZikri)}
+        >
+          <MaterialCommunityIcons name="counter" size={19} color={renkler.altin} />
+        </TouchableOpacity>
       </View>
 
-      {ozelGun ? (
-        <View style={[styles.ozelGunKart, { backgroundColor: renkler.anaRenk, borderColor: renkler.altin }]}>
-          <MaterialCommunityIcons name="crescent-moon" size={18} color="#E0B43C" />
-          <Text style={styles.ozelGunYazi}>{ozelGun} Mübarek Olsun</Text>
-        </View>
-      ) : null}
-
-      {/* Diyanet Resmi 1 Aylık Namaz Vakitleri Kartı */}
-      <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir, padding: 14 }]}>
-        <View style={styles.etiketSatir}>
+      {/* Tek Satırlık Zarif Vakit Şeridi (Dokununca Açılır/Kapanır) */}
+      <View style={[styles.sadeVakitKapsayici, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
+        <TouchableOpacity
+          activeOpacity={0.8}
+          onPress={() => setVakitlerAcik(!vakitlerAcik)}
+          style={styles.sadeVakitOzetSatir}
+        >
           <TouchableOpacity
             onPress={() => setSehirModalAcik(true)}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}
           >
-            <Ionicons name="location" size={15} color={renkler.altin} />
-            <Text style={[styles.etiket, { color: renkler.altin }]}>
-              {seciliSehir.ad.toUpperCase()} ▼
+            <Ionicons name="location-outline" size={15} color={renkler.altin} />
+            <Text style={{ fontSize: 13, fontWeight: '700', color: renkler.metin }}>
+              {seciliSehir.ad}
             </Text>
           </TouchableOpacity>
 
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <TouchableOpacity
-              onPress={() => konumdanSehirBulVeVakitIndir(seciliSehir, true)}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}
-            >
-              {vakitYukleniyor ? (
-                <ActivityIndicator size="small" color={renkler.altin} />
-              ) : (
-                <Ionicons name="navigate-circle-outline" size={16} color={renkler.anaRenk} />
-              )}
-              <Text style={{ fontSize: 11, fontWeight: '700', color: renkler.anaRenk }}>Konumdan Bul</Text>
-            </TouchableOpacity>
-            <Text style={{ fontSize: 11, fontWeight: '700', color: renkler.ikincilMetin }}>Kıble: {kibleAci}°</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Text style={{ fontSize: 13, fontWeight: '700', color: renkler.anaRenk }}>
+              {siradakiVakit.ad} {siradakiVakit.saat}
+            </Text>
+            <Ionicons
+              name={vakitlerAcik ? 'chevron-up' : 'chevron-down'}
+              size={16}
+              color={renkler.ikincilMetin}
+            />
           </View>
-        </View>
+        </TouchableOpacity>
 
-        <View style={styles.vakitGrid}>
-          {gosterilenVakitler.map((v) => (
-            <View key={v.ad} style={[styles.vakitKutu, { backgroundColor: renkler.rozetArkaPlan }]}>
-              <Text style={{ fontSize: 11, color: renkler.ikincilMetin, fontWeight: '600' }}>{v.ad}</Text>
-              <Text style={{ fontSize: 13, color: renkler.anaRenk, fontWeight: '800', marginTop: 2 }}>{v.saat}</Text>
+        {vakitlerAcik ? (
+          <View style={{ marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderColor: renkler.sinir }}>
+            <View style={styles.vakitGrid}>
+              {gosterilenVakitler.map((v) => (
+                <View key={v.ad} style={[styles.vakitKutu, { backgroundColor: renkler.rozetArkaPlan }]}>
+                  <Text style={{ fontSize: 10, color: renkler.ikincilMetin, fontWeight: '600' }}>{v.ad}</Text>
+                  <Text style={{ fontSize: 12, color: renkler.anaRenk, fontWeight: '800', marginTop: 2 }}>{v.saat}</Text>
+                </View>
+              ))}
             </View>
-          ))}
-        </View>
-
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
-          <Text style={{ fontSize: 11, color: renkler.ikincilMetin }}>{vakitDurumNotu}</Text>
-          <TouchableOpacity onPress={() => diyanetAylikVakitIndir(seciliSehir, true)}>
-            <Text style={{ fontSize: 11, fontWeight: '700', color: renkler.altin }}>Yenile ↻</Text>
-          </TouchableOpacity>
-        </View>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+              <Text style={{ fontSize: 11, color: renkler.ikincilMetin }}>
+                Kıble: {kibleAci}° • {vakitDurumNotu}
+              </Text>
+              <TouchableOpacity onPress={() => konumdanSehirBulVeVakitIndir(seciliSehir, true)}>
+                {vakitYukleniyor ? (
+                  <ActivityIndicator size="small" color={renkler.altin} />
+                ) : (
+                  <Text style={{ fontSize: 11, fontWeight: '700', color: renkler.altin }}>Konum Güncelle</Text>
+                )}
+              </TouchableOpacity>
+            </View>
+          </View>
+        ) : null}
       </View>
 
-      {/* Günün Zikir Sözü */}
-      <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
-        <Image source={{ uri: cennetGorseliAl(0) }} style={styles.kartKapak} />
-        <View style={styles.kartIcerik}>
+      {/* 1. İnce Görsel Şeritli Günün Zikri Kartı */}
+      <View style={[styles.sadeKart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
+        <Image source={{ uri: cennetGorseliAl(0) }} style={styles.inceGorselSerit} />
+        <View style={styles.sadeKartIcerik}>
           <View style={styles.etiketSatir}>
-            <Text style={[styles.etiket, { color: renkler.altin }]}>GÜNÜN ZİKİR SÖZÜ</Text>
-            <View style={{ flexDirection: 'row', gap: 12 }}>
+            <Text style={[styles.sadeEtiket, { color: renkler.altin }]}>GÜNÜN ZİKRİ</Text>
+            <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
               <TouchableOpacity onPress={() => zikirmatikAc(gununZikri)}>
-                <MaterialCommunityIcons name="counter" size={20} color={renkler.altin} />
+                <MaterialCommunityIcons name="counter" size={18} color={renkler.anaRenk} />
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => paylasKartiAc(gununZikri.baslik, 'Günün Zikri', gununZikri.okunus, gununZikri.anlam, cennetGorseliAl(0))}
               >
-                <Ionicons name="share-social-outline" size={20} color={renkler.anaRenk} />
+                <Ionicons name="share-social-outline" size={18} color={renkler.ikincilMetin} />
               </TouchableOpacity>
+              <KaynakYapragiButonu kaynaklar={gununZikri.kaynaklar} baslik={gununZikri.baslik} />
             </View>
           </View>
-          <Text style={[styles.kartBaslik, { color: renkler.metin }]}>{gununZikri.baslik}</Text>
-          {gununZikri.arapca ? (
-            <Text style={[styles.arapcaMetin, { color: renkler.metin, fontSize: olcek.arapca }]}>{gununZikri.arapca}</Text>
-          ) : null}
-          <Text style={[styles.okunusMetin, { color: renkler.anaRenk, fontSize: olcek.metin }]}>{gununZikri.okunus}</Text>
-          <Text style={[styles.anlamMetin, { color: renkler.ikincilMetin, fontSize: olcek.metin, lineHeight: olcek.satir }]}>
+
+          <Text style={[styles.sadeKartBaslik, { color: renkler.metin }]}>{gununZikri.baslik}</Text>
+          <Text style={[styles.sadeOkunus, { color: renkler.anaRenk, fontSize: olcek.metin }]}>
+            {gununZikri.okunus}
+          </Text>
+          <Text style={[styles.sadeAnlam, { color: renkler.ikincilMetin, fontSize: olcek.metin, lineHeight: olcek.satir }]}>
             {gununZikri.anlam}
           </Text>
-          <View style={styles.kartAltSatir}>
-            <Text style={[styles.faziletKisa, { color: renkler.ikincilMetin }]} numberOfLines={2}>
-              {gununZikri.fazilet}
-            </Text>
-            <KaynakYapragiButonu kaynaklar={gununZikri.kaynaklar} baslik={gununZikri.baslik} />
-          </View>
         </View>
       </View>
 
-      {/* Günün Peygamber Duası */}
+      {/* 2. İnce Görsel Şeritli Günün Duası Kartı */}
       <TouchableOpacity
-        activeOpacity={0.9}
+        activeOpacity={0.85}
         onPress={() => { setDuaBolumu('peygamber'); setAktifSekme('dualar'); }}
-        style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}
+        style={[styles.sadeKart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}
       >
-        <View style={styles.kartIcerik}>
-          <Text style={[styles.etiket, { color: renkler.altin }]}>GÜNÜN PEYGAMBER DUASI</Text>
-          <Text style={[styles.kartBaslik, { color: renkler.metin }]}>
-            {gununDuasi.peygamber} — {gununDuasi.baslik}
-          </Text>
-          {gununDuasi.arapca ? (
-            <Text style={[styles.arapcaMetin, { color: renkler.metin, fontSize: olcek.arapca }]}>{gununDuasi.arapca}</Text>
-          ) : null}
-          <Text style={[styles.anlamMetin, { color: renkler.ikincilMetin, fontSize: olcek.metin, lineHeight: olcek.satir }]}>
-            {gununDuasi.anlam}
-          </Text>
-          <View style={styles.kartAltSatir}>
-            <Text style={{ color: renkler.anaRenk, fontWeight: '600', fontSize: 13 }}>Tüm Dualara Git →</Text>
+        <Image source={{ uri: cennetGorseliAl(gununDuasi.gorselIndex || 1) }} style={styles.inceGorselSerit} />
+        <View style={styles.sadeKartIcerik}>
+          <View style={styles.etiketSatir}>
+            <Text style={[styles.sadeEtiket, { color: renkler.altin }]}>
+              GÜNÜN DUASI • {gununDuasi.peygamber.toUpperCase()}
+            </Text>
             <KaynakYapragiButonu kaynaklar={gununDuasi.kaynaklar} baslik={gununDuasi.baslik} />
           </View>
+
+          <Text style={[styles.sadeKartBaslik, { color: renkler.metin }]}>{gununDuasi.baslik}</Text>
+          <Text
+            style={[styles.sadeAnlam, { color: renkler.ikincilMetin, fontSize: olcek.metin, lineHeight: olcek.satir }]}
+            numberOfLines={3}
+          >
+            "{gununDuasi.anlam}"
+          </Text>
         </View>
       </TouchableOpacity>
 
-      {/* Günün Kahramanı */}
+      {/* 3. İnce Görsel Şeritli Günün Şahsiyeti Kartı */}
       <TouchableOpacity
-        activeOpacity={0.9}
+        activeOpacity={0.85}
         onPress={() => { setSeciliKahraman(gununKahramani); setAktifSekme('kahramanlar'); }}
-        style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}
+        style={[styles.sadeKart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}
       >
-        <Image source={{ uri: tarihiGorselAl(gununKahramani.gorselIndex) }} style={styles.kartKapakKucuk} />
-        <View style={styles.kartIcerik}>
-          <Text style={[styles.etiket, { color: renkler.altin }]}>GÜNÜN İSLAM KAHRAMANI</Text>
-          <Text style={[styles.kartBaslik, { color: renkler.metin }]}>{gununKahramani.isim}</Text>
-          <Text style={[styles.anlamMetin, { color: renkler.ikincilMetin, fontSize: olcek.metin, lineHeight: olcek.satir }]}>
-            {gununKahramani.ozet}
-          </Text>
-          <View style={styles.kartAltSatir}>
-            <Text style={{ color: renkler.anaRenk, fontWeight: '600', fontSize: 13 }}>Hayatını Oku →</Text>
+        <Image source={{ uri: tarihiGorselAl(gununKahramani.gorselIndex) }} style={styles.inceGorselSerit} />
+        <View style={styles.sadeKartIcerik}>
+          <View style={styles.etiketSatir}>
+            <Text style={[styles.sadeEtiket, { color: renkler.altin }]}>GÜNÜN ŞAHSİYETİ</Text>
             <KaynakYapragiButonu kaynaklar={gununKahramani.kaynaklar} baslik={gununKahramani.isim} />
           </View>
+
+          <Text style={[styles.sadeKartBaslik, { color: renkler.metin }]}>{gununKahramani.isim}</Text>
+          <Text
+            style={[styles.sadeAnlam, { color: renkler.ikincilMetin, fontSize: olcek.metin, lineHeight: olcek.satir }]}
+            numberOfLines={2}
+          >
+            {gununKahramani.ozet}
+          </Text>
         </View>
       </TouchableOpacity>
     </ScrollView>
@@ -874,7 +874,7 @@ export default function App() {
   const renderZikirler = () => (
     <ScrollView contentContainerStyle={styles.icerikBosluk}>
       <View style={styles.ustBar}>
-        <Text style={[styles.anaBaslik, { color: renkler.metin }]}>Günlük Zikir Sözleri</Text>
+        <Text style={[styles.anaBaslik, { color: renkler.metin }]}>Günlük Zikirler</Text>
         <TouchableOpacity
           onPress={() => zikirmatikAc({ baslik: 'Serbest Tesbih', okunus: 'Sübhânallâhi ve bi-hamdihî' })}
           style={[styles.tesbihRozetButon, { backgroundColor: renkler.anaRenk }]}
@@ -961,7 +961,7 @@ export default function App() {
             ? 'Peygamber Duaları'
             : duaBolumu === 'hac_umre'
             ? 'Hac & Umre Duaları'
-            : 'Dua Defterim & Emanetler'}
+            : 'Dua Defterim'}
         </Text>
 
         <View style={[styles.bolumSeciciKutu, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
@@ -1017,7 +1017,7 @@ export default function App() {
 
             {duaNotlari.length === 0 ? (
               <Text style={[styles.anlamMetin, { color: renkler.ikincilMetin, textAlign: 'center', marginTop: 20 }]}>
-                Henüz kayıtlı bir dua emanetiniz yok. Hac, umre veya günlük niyazlarınız için yukarıdan ekleyebilirsiniz.
+                Henüz kayıtlı bir dua emanetiniz yok.
               </Text>
             ) : (
               duaNotlari.map((item) => (
@@ -1723,39 +1723,49 @@ export default function App() {
 const styles = StyleSheet.create({
   ekran: { flex: 1, paddingTop: Platform.OS === 'android' ? 28 : 0 },
   icerikBosluk: { padding: 16, paddingBottom: 32 },
+  // Sade & İnce Görsel Şeritli Bugün Ekranı Stilleri
+  sadeIcerikBosluk: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 32 },
+  sadeUstBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 },
+  sadeTarihMetni: { fontSize: 12, fontWeight: '500', marginTop: 2, letterSpacing: 0.3 },
+  sadeZikirButon: { width: 42, height: 42, borderRadius: 21, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  sadeVakitKapsayici: { borderRadius: 14, borderWidth: 1, paddingVertical: 11, paddingHorizontal: 14, marginBottom: 18 },
+  sadeVakitOzetSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  sadeKart: { borderRadius: 18, borderWidth: 1, overflow: 'hidden', marginBottom: 16 },
+  inceGorselSerit: { width: '100%', height: 75 },
+  sadeKartIcerik: { padding: 18 },
+  sadeEtiket: { fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
+  sadeKartBaslik: { fontSize: 18, fontWeight: '700', marginTop: 6, marginBottom: 8 },
+  sadeOkunus: { fontStyle: 'italic', marginBottom: 8, lineHeight: 21 },
+  sadeAnlam: { lineHeight: 22 },
+  // Ortak Stiller
   ustBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
-  sanatliMarkaSatir: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 2 },
-  sanatliSus: { fontSize: 15, fontWeight: '700' },
+  sanatliMarkaSatir: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  sanatliSus: { fontSize: 14, fontWeight: '700' },
   sanatliMarkaBaslik: {
-    fontSize: 27,
+    fontSize: 28,
     fontWeight: '700',
     fontStyle: 'italic',
     fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
     letterSpacing: 1.2,
   },
-  ustAltBaslik: { fontSize: 12, fontWeight: '700', letterSpacing: 0.4 },
   anaBaslik: { fontSize: 22, fontWeight: '800' },
-  temaButonu: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  ozelGunKart: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 12, borderWidth: 1, marginBottom: 14 },
-  ozelGunYazi: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
-  vakitGrid: { flexDirection: 'row', justifyContent: 'space-between', gap: 4, marginTop: 6 },
-  vakitKutu: { flex: 1, alignItems: 'center', paddingVertical: 7, borderRadius: 10 },
+  vakitGrid: { flexDirection: 'row', justifyContent: 'space-between', gap: 4 },
+  vakitKutu: { flex: 1, alignItems: 'center', paddingVertical: 6, borderRadius: 8 },
   kart: { borderRadius: 16, borderWidth: 1, marginBottom: 16, overflow: 'hidden' },
   kartKapak: { width: '100%', height: 155 },
   kartKapakKucuk: { width: '100%', height: 115 },
   kartIcerik: { padding: 16 },
-  etiketSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
+  etiketSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
   etiket: { fontSize: 11, fontWeight: '800', letterSpacing: 0.8 },
   kartBaslik: { fontSize: 17, fontWeight: '700', marginBottom: 8 },
   arapcaMetin: { fontSize: 21, textAlign: 'right', lineHeight: 34, marginVertical: 8, fontWeight: '600' },
   okunusMetin: { fontSize: 14, fontStyle: 'italic', marginBottom: 6, lineHeight: 20 },
   anlamMetin: { fontSize: 14, lineHeight: 21 },
   hikayeMetin: { fontSize: 15, lineHeight: 24 },
-  faziletKisa: { fontSize: 12, flex: 1, marginRight: 8 },
   faziletKutu: { padding: 10, borderRadius: 10, marginTop: 10 },
   faziletMetin: { fontSize: 13, lineHeight: 19 },
   kartAltSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 12 },
-  kaynakButon: { padding: 6, alignItems: 'center', justifyContent: 'center' },
+  kaynakButon: { padding: 4, alignItems: 'center', justifyContent: 'center' },
   tesbihRozetButon: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 7, paddingHorizontal: 12, borderRadius: 20 },
   tesbihMiniButon: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 5, paddingHorizontal: 10, borderRadius: 8 },
   zikirDaire: { width: 175, height: 175, borderRadius: 88, borderWidth: 4, alignItems: 'center', justifyContent: 'center', marginVertical: 8 },
