@@ -1,16 +1,26 @@
 {
   "expo": {
-    "name": "Zikir, Dua ve İslam Kahramanları",
+    "name": "Zikir & Dualar",
     "slug": "zikir-dua-kahramanlar",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
+    "icon": "./icon.png",
+    "splash": {
+      "image": "./icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#031E15"
+    },
     "assetBundlePatterns": [
       "**/*"
     ],
     "android": {
       "package": "com.ssstaylan.zikirdualar",
       "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./icon.png",
+        "backgroundColor": "#031E15"
+      },
       "permissions": [
         "RECEIVE_BOOT_COMPLETED",
         "SCHEDULE_EXACT_ALARM",
