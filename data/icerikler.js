@@ -108,6 +108,152 @@ export const ZIKIRLER = [
       { eser: 'Sünen-i Tirmizî', yazar: 'İmam Tirmizî', detay: 'Daavât, 13 (Hadis No: 3389)' }
     ]
   }
+    ,
+  {
+    id: 'z8',
+    baslik: 'Sabah ve Akşam Korunma Zikri',
+    okunus: 'Bismillâhillezî lâ yedurru ma’asmihî şey’ün fi’l-ardı ve lâ fi’s-semâi ve hüve’s-Semîu’l-Alîm.',
+    anlam: 'İsmi sayesinde yerde ve gökte hiçbir şeyin zarar veremeyeceği Allah’ın adıyla. O, her şeyi işiten ve her şeyi bilendir.',
+    fazilet: 'Sabah ve akşam üçer defa okuyan kimseye hiçbir şeyin zarar vermeyeceği rivayet edilmiştir.',
+    gorselIndex: 0,
+    kaynaklar: [
+      { eser: 'Sünen-i Ebû Dâvûd', yazar: 'Ebû Dâvûd es-Sicistânî', detay: 'Edeb, 101 (Hadis No: 5088)' },
+      { eser: 'Sünen-i Tirmizî', yazar: 'İmam Tirmizî', detay: 'Daavât, 13 (Hadis No: 3388)' }
+    ]
+  },
+  {
+    id: 'z9',
+    baslik: 'Tevekkül ve Yetinme Zikri',
+    okunus: 'Hasbiyallâhu lâ ilâhe illâ hû, aleyhi tevekkeltü ve hüve Rabbü’l-Arşi’l-Azîm.',
+    anlam: 'Allah bana yeter; O’ndan başka ilah yoktur. Ben yalnız O’na tevekkül ettim; O, yüce Arş’ın Rabbidir.',
+    fazilet: 'Sıkıntı anlarında kalbe güven ve huzur veren Kur’ânî tevekkül zikridir.',
+    gorselIndex: 1,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'Tevbe Suresi, 129. Ayet' }
+    ]
+  },
+  {
+    id: 'z10',
+    baslik: 'Kelime-i Temcîd',
+    okunus: 'Sübhânallâhi ve’l-hamdü lillâhi ve lâ ilâhe illallâhu vallâhu ekber, ve lâ havle ve lâ kuvvete illâ billâhi’l-Aliyyi’l-Azîm.',
+    anlam: 'Allah’ı tüm noksanlıklardan tenzih ederim, hamd Allah’adır, Allah’tan başka ilah yoktur, Allah en büyüktür; güç ve kuvvet yalnızca yüce Allah’ındır.',
+    fazilet: 'Dört büyük tesbihi ve havkaleyi birleştiren kapsamlı zikirdir.',
+    gorselIndex: 2,
+    kaynaklar: [
+      { eser: 'Sünen-i İbn Mâce', yazar: 'İbn Mâce', detay: 'Edeb, 56 (Hadis No: 3809)' }
+    ]
+  },
+  {
+    id: 'z11',
+    baslik: 'Şükür ve Nimet İtirafı Zikri',
+    okunus: 'Allâhümme mâ esbaha bî min ni’metin ev bi-ehadin min halkıke fe-minke vahdeke lâ şerîke lek, fe-leke’l-hamdü ve leke’ş-şükr.',
+    anlam: 'Allah’ım! Benimle veya yarattıklarından herhangi biriyle sabahlayan her nimet yalnız Sendendir, Senin ortağın yoktur. Hamd Sana, şükür Sanadır.',
+    fazilet: 'Sabah okunduğunda o günün şükrünü eda etmeye vesile olan zikirdir.',
+    gorselIndex: 3,
+    kaynaklar: [
+      { eser: 'Sünen-i Ebû Dâvûd', yazar: 'Ebû Dâvûd es-Sicistânî', detay: 'Edeb, 101 (Hadis No: 5073)' }
+    ]
+  },
+  {
+    id: 'z12',
+    baslik: 'İstiğfar ve Tövbe Tesbihi',
+    okunus: 'Estağfirullâhe’l-Azîm ellezî lâ ilâhe illâ hüve’l-Hayye’l-Kayyûme ve etûbü ileyh.',
+    anlam: 'Kendisinden başka ilah bulunmayan, daima diri ve her şeyi ayakta tutan yüce Allah’tan bağışlanma diler ve O’na tövbe ederim.',
+    fazilet: 'Günahların bağışlanmasına ve gönül arınmasına vesile olan istiğfar lafzıdır.',
+    gorselIndex: 4,
+    kaynaklar: [
+      { eser: 'Sünen-i Tirmizî', yazar: 'İmam Tirmizî', detay: 'Daavât, 118 (Hadis No: 3577)' }
+    ]
+  },
+  {
+    id: 'z13',
+    baslik: 'Tevhîd ve Hakîkat Zikri',
+    okunus: 'Lâ ilâhe illallâhü’l-Melikü’l-Hakku’l-Mübîn.',
+    anlam: 'Mülkün gerçek sahibi, hak ve apaçık olan Allah’tan başka hiçbir ilah yoktur.',
+    fazilet: 'Kalbe sekinet ve rızka bereket kapılarının açılması niyetiyle okunan zikirdir.',
+    gorselIndex: 5,
+    kaynaklar: [
+      { eser: 'Kenzü’l-Ummâl', yazar: 'Alî el-Müttakî', detay: 'Zikir ve Tesbihler Bölümü' }
+    ]
+  },
+  {
+    id: 'z14',
+    baslik: 'Zorluk Anında Teslimiyet (İstircâ)',
+    okunus: 'İnnâ lillâhi ve innâ ileyhi râciûn. Allâhümme’curnî fî musîbetî vahluf lî hayran minhâ.',
+    anlam: 'Şüphesiz biz Allah’a aidiz ve sonunda O’na döneceğiz. Allah’ım! Bu musibetten dolayı bana ecir ver ve bana bundan daha hayırlısını nasip eyle.',
+    fazilet: 'Kayıp ve imtihan anlarında sabrı ve daha hayırlı bir karşılığı celbeden zikirdir.',
+    gorselIndex: 6,
+    kaynaklar: [
+      { eser: 'Sahîh-i Müslim', yazar: 'İmam Müslim', detay: 'Cenâiz, 3 (Hadis No: 918)' }
+    ]
+  },
+  {
+    id: 'z15',
+    baslik: 'Sübbûh ve Kuddûs Tesbihi',
+    okunus: 'Sübbûhun Kuddûsün Rabbü’l-melâiketi ve’r-Rûh.',
+    anlam: 'Bütün noksanlıklardan münezzeh, tertemiz ve yüce; meleklerin ve Cebrâil’in Rabbidir.',
+    fazilet: 'Namaz sonrasında ve tefekkür anlarında okunan tazim tesbihidir.',
+    gorselIndex: 0,
+    kaynaklar: [
+      { eser: 'Sahîh-i Müslim', yazar: 'İmam Müslim', detay: 'Salât, 223 (Hadis No: 487)' }
+    ]
+  },
+  {
+    id: 'z16',
+    baslik: 'Rahmet ve Yardım Niyazı',
+    okunus: 'Yâ Hayyü yâ Kayyûm, bi-rahmetike esteğîs, aslih lî şe’nî küllehû ve lâ tekilnî ilâ nefsî tarfete ayn.',
+    anlam: 'Ey daima diri olan Hayy ve her şeyi ayakta tutan Kayyûm! Rahmetinle Senden yardım diliyorum; bütün işlerimi düzelt ve beni göz açıp kapayıncaya kadar bile nefsimle baş başa bırakma.',
+    fazilet: 'Karar ve darlık anlarında kulu nefsinin zafiyetinden koruyan niyazdır.',
+    gorselIndex: 1,
+    kaynaklar: [
+      { eser: 'Sünen-i Nesâî', yazar: 'İmam Nesâî', detay: 'Amelü’l-Yevm ve’l-Leyle (Hadis No: 575)' }
+    ]
+  },
+  {
+    id: 'z17',
+    baslik: 'Ağır Mizan Tesbihi',
+    okunus: 'Sübhânallâhi ve bi-hamdihî adede halkıhî ve rıdâ nefsihî ve zinete arşihî ve midâde kelimâtih.',
+    anlam: 'Yarattıkları sayısınca, zatının hoşnut olacağı kadar, Arş’ının ağırlığınca ve kelimelerinin mürekkebi adedince Allah’ı hamd ile tesbih ederim.',
+    fazilet: 'Hz. Cüveyriye’ye (r.anhâ) öğretilen, ecri kat kat yüksek kuşluk zikridir.',
+    gorselIndex: 2,
+    kaynaklar: [
+      { eser: 'Sahîh-i Müslim', yazar: 'İmam Müslim', detay: 'Zikir, 79 (Hadis No: 2726)' }
+    ]
+  },
+  {
+    id: 'z18',
+    baslik: 'Hz. Yûnus’un Tesbihi',
+    okunus: 'Lâ ilâhe illâ ente sübhâneke innî küntü mine’z-zâlimîn.',
+    anlam: 'Senden başka hiçbir ilah yoktur. Seni bütün noksanlıklardan tenzih ederim. Gerçekten ben kendine zulmedenlerden oldum.',
+    fazilet: 'Darlık ve kederden kurtuluş vesilesi olan Kur’ânî tesbihtir.',
+    gorselIndex: 3,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'İlahi Kelam', detay: 'Enbiyâ Suresi, 87. Ayet' }
+    ]
+  },
+  {
+    id: 'z19',
+    baslik: 'Her Hâlde Hamd Zikri',
+    okunus: 'Elhamdülillâhi alâ külli hâl, ve neûzü billâhi min hâli ehli’n-nâr.',
+    anlam: 'Her hâlükârda Allah’a hamdolsun; cehennem ehlinin hâlinden de Allah’a sığınırız.',
+    fazilet: 'Sevinçte ve kederde rıza makamında kalmayı sağlayan hamd zikridir.',
+    gorselIndex: 4,
+    kaynaklar: [
+      { eser: 'Sünen-i İbn Mâce', yazar: 'İbn Mâce', detay: 'Edeb, 55 (Hadis No: 3803)' }
+    ]
+  },
+  {
+    id: 'z20',
+    baslik: 'Gece ve Sabah Zikri',
+    okunus: 'Bismikellâhümme emûtü ve ahyâ. Elhamdülillâhillezî ahyânâ ba’de mâ emâtenâ ve ileyhi’n-nüşûr.',
+    anlam: 'Allah’ım! Senin isminle uyur ve Senin isminle uyanırım. Bizi öldürdükten sonra dirilten Allah’a hamdolsun; dönüş yalnız O’nadır.',
+    fazilet: 'Günü zikirle kapatıp yeni güne şükürle başlamanın sünnet olan anahtarıdır.',
+    gorselIndex: 5,
+    kaynaklar: [
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Daavât, 7 (Hadis No: 6312)' }
+    ]
+  }
+
 ];
 
 export const DUALAR = [
