@@ -846,4 +846,153 @@ export const HAC_UMRE_DUALARI = [
     gorselIndex: 4,
     kaynaklar: [{ eser: 'Sünen-i Ebû Dâvûd', yazar: 'Menâsik, 96' }]
   }
+    ,
+  {
+    id: 'hu8',
+    anaBaslik: 'Hac Duaları',
+    altBaslik: 'Yolculuk ve Niyet',
+    baslik: 'Hac ve Umre Yolculuğuna Çıkış Duası',
+    okunus: 'Sübhânellezî sehhara lenâ hâzâ ve mâ künnâ lehû mukrinîn, ve innâ ilâ Rabbinâ le-münkalibûn. Allâhümme innâ nes’elüke fî seferinâ hâze’l-birra ve’t-takvâ ve mine’l-ameli mâ terdâ.',
+    anlam: 'Bunu bizim hizmetimize veren Allah’ı her türlü noksanlıktan tenzih ederiz; yoksa biz buna güç yetiremezdik. Şüphesiz biz Rabbimize döneceğiz. Allah’ım! Bu yolculuğumuzda Senden iyilik, takva ve razı olacağın ameller dileriz.',
+    fazilet: 'Kutsal topraklara doğru yola çıkarken binek üzerinde okunması sünnet olan yolculuk duasıdır.',
+    gorselIndex: 0,
+    kaynaklar: [{ eser: 'Sahîh-i Müslim', yazar: 'Hac, 425' }]
+  },
+  {
+    id: 'hu9',
+    anaBaslik: 'Hac Duaları',
+    altBaslik: 'Mekke-i Mükerreme Girişi',
+    baslik: 'Mekke Harem Sınırına Girerken Okunacak Dua',
+    okunus: 'Allâhümme hâzâ haremüke ve emnüke fe-harrimnî ale’n-nâri ve emminnî min azâbike yevme teb’asü ibâdek.',
+    anlam: 'Allah’ım! Burası Senin Harem’in ve güven beldendir; beni cehennem ateşine haram kıl ve kullarını dirilteceğin gün beni azabından emin eyle.',
+    fazilet: 'Mekke şehrine ve Harem sınırlarına girerken huşû ile okunan teslimiyet duasıdır.',
+    gorselIndex: 0,
+    kaynaklar: [{ eser: 'el-Ezkâr', yazar: 'İmam Nevevî, Menâsik Bölümü' }]
+  },
+  {
+    id: 'hu10',
+    anaBaslik: 'Hac Duaları',
+    altBaslik: 'Mültezem ve Hicr-i İsmâil',
+    baslik: 'Mültezem’de (Kâbe Kapısı ile Hacerü’l-Esved Arası) Dua',
+    okunus: 'Allâhümme yâ Rabbe’l-Beyti’l-Atîk, a’tık rıkâbenâ ve rıkâbe âbâinâ ve ümmehâtinâ ve ihvâninâ ve evlâdinâ mine’n-nâr.',
+    anlam: 'Ey bu Beyt-i Atîk’in (Kâbe’nin) Rabbi olan Allah’ım! Bizim, babalarımızın, annelerimizin, kardeşlerimizin ve evlatlarımızın boyunlarını cehennem ateşinden azat eyle.',
+    fazilet: 'Kâbe kapısı ile Hacerü’l-Esved arasındaki Mültezem’de yapılan duaların geri çevrilmeyeceği rivayet edilmiştir.',
+    gorselIndex: 1,
+    kaynaklar: [{ eser: 'Sünen-i Ebû Dâvûd', yazar: 'Menâsik, 54' }]
+  },
+  {
+    id: 'hu11',
+    anaBaslik: 'Hac Duaları',
+    altBaslik: 'Makâm-ı İbrâhîm',
+    baslik: 'Tavaf Namazı ve Makâm-ı İbrâhîm Duası',
+    okunus: 'Vettehızû min makâmi İbrâhîme musallâ. Allâhümme inneke ta’lemü sırrî ve alâniyetî fakbel ma’ziretî.',
+    anlam: 'İbrahim’in makamından kendinize bir namazgâh edinin. Allah’ım! Şüphesiz Sen benim gizlimi de açığımı da bilirsin; mazeretimi ve tövbemi kabul buyur.',
+    fazilet: 'Tavafın ardından Makâm-ı İbrâhîm arkasında kılınan iki rekât tavaf namazından sonra okunur.',
+    gorselIndex: 1,
+    kaynaklar: [{ eser: 'Kur’ân-ı Kerîm', yazar: 'Bakara Suresi, 125' }]
+  },
+  {
+    id: 'hu12',
+    anaBaslik: 'Hac Duaları',
+    altBaslik: 'Müzdelife ve Meş’ar-i Harâm',
+    baslik: 'Müzdelife Vakfesi Duası',
+    okunus: 'Allâhümme kemâ evkaftenâ fîhi ve eraytenâ iyyâhü fe-veffıknâ li-zikrike kemâ hedeytenâ vağfir lenâ verhamnâ.',
+    anlam: 'Allah’ım! Bizi burada durdurup bu mübarek makamı gösterdiğin gibi, bize hidayet ettiğin şekilde Seni zikretmeye muvaffak kıl; bizi bağışla ve bize merhamet et.',
+    fazilet: 'Arafat dönüşü Müzdelife’de Meş’ar-i Harâm yanında sabah namazı vaktinde yapılan makbul duadır.',
+    gorselIndex: 3,
+    kaynaklar: [{ eser: 'Kur’ân-ı Kerîm', yazar: 'Bakara Suresi, 198' }]
+  },
+  {
+    id: 'hu13',
+    anaBaslik: 'Hac Duaları',
+    altBaslik: 'Mina ve Şeytan Taşlama (Cemerât)',
+    baslik: 'Cemerât’ta Taş Atarken Okunacak Zikir ve Dua',
+    okunus: 'Bismillâhi Allâhu ekber, rağmen li’ş-şeytâni ve hızbihî. Allâhümmec’alhü haccen mebrûran ve zenben mağfûrâ.',
+    anlam: 'Allah’ın adıyla, Allah en büyüktür! Şeytana ve onun taraftarlarına rağmen. Allah’ım! Bu haccı kabul olunmuş (mebrûr) bir hac, günahlarımızı da bağışlanmış eyle.',
+    fazilet: 'Mina’da her bir çakıl taşı atılırken tekbir ile birlikte okunur.',
+    gorselIndex: 3,
+    kaynaklar: [{ eser: 'Sahîh-i Buhârî', yazar: 'Hac, 134' }]
+  },
+  {
+    id: 'hu14',
+    anaBaslik: 'Hac Duaları',
+    altBaslik: 'Vedâ Tavafı',
+    baslik: 'Kâbe’den Ayrılırken Vedâ Duası',
+    okunus: 'Allâhümme lâ tec’al hâzâ âhira’l-ahdi bi-beytike’l-harâm, ve in cealtehû âhira’l-ahdi fe-avvıdnî anhü’l-cenneh.',
+    anlam: 'Allah’ım! Bu ziyaretimi Beyt-i Harâm’ınla son buluşmam eyleme; eğer son buluşmam kıldıysan onun yerine bana cennetini ihsan eyle.',
+    fazilet: 'Mekke’den ayrılmadan önce yapılan vedâ tavafının ardından Kâbe’ye bakılarak okunan hüzünlü veda duasıdır.',
+    gorselIndex: 0,
+    kaynaklar: [{ eser: 'el-Ezkâr', yazar: 'İmam Nevevî, Vedâ Tavafı Bölümü' }]
+  }
+  ,
+  {
+    id: 'hu15',
+    anaBaslik: 'Umre Duaları',
+    altBaslik: 'Umre Niyeti ve İhram',
+    baslik: 'Umre İhramına Giriş ve Niyet Duası',
+    okunus: 'Allâhümme innî ürîdü’l-umrate fe-yessirhâ lî ve tekabbelhâ minnî. Lebbeyk Allâhümme bi-umrah.',
+    anlam: 'Allah’ım! Senin rızan için umre yapmak istiyorum; onu bana kolaylaştır ve benden kabul buyur. Buyur Allah’ım, umre niyetiyle emrine geldim.',
+    fazilet: 'Mîkât sınırında ihrama girip iki rekât ihram namazı kıldıktan sonra yapılan niyet duasıdır.',
+    gorselIndex: 0,
+    kaynaklar: [{ eser: 'Sahîh-i Müslim', yazar: 'Hac, 147' }]
+  },
+  {
+    id: 'hu16',
+    anaBaslik: 'Umre Duaları',
+    altBaslik: 'Hacerü’l-Esved İstîlâmı',
+    baslik: 'Tavafa Başlarken Hacerü’l-Esved Duası',
+    okunus: 'Bismillâhi Allâhu ekber. Allâhümme îmânen bike ve tasdîkan bi-kitâbike ve vefâen bi-ahdike vettibâan li-sünneti nebiyyike Muhammedin sallallâhu aleyhi ve sellem.',
+    anlam: 'Allah’ın adıyla, Allah en büyüktür! Allah’ım! Sana iman ederek, kitabını tasdik ederek, ahdine vefa göstererek ve Peygamberin Muhammed’in (s.a.v.) sünnetine uyarak tavafa başlıyorum.',
+    fazilet: 'Her tavaf şavtının başında Hacerü’l-Esved hizasından geçerken selam vererek okunur.',
+    gorselIndex: 1,
+    kaynaklar: [{ eser: 'Sünen-i Beyhakî', yazar: 'es-Sünenü’l-Kübrâ, 5/79' }]
+  },
+  {
+    id: 'hu17',
+    anaBaslik: 'Umre Duaları',
+    altBaslik: 'Merve Tepesi ve Sa’y',
+    baslik: 'Merve Tepesi ve Sa’y Tamamlama Duası',
+    okunus: 'Rabbiğfir verham ve tecâvez ammâ ta’lem, inneke ente’l-Eazzü’l-Ekrem. Rabbenâ tekabbel minnâ inneke ente’s-Semîu’l-Alîm.',
+    anlam: 'Rabbim! Bağışla, merhamet et ve bildiğin kusurlarımızdan geç; şüphesiz Sen en yüce ve en kerem sahibisin. Rabbimiz! Bizden kabul buyur; şüphesiz Sen her şeyi işiten ve bilensin.',
+    fazilet: 'Safâ ile Merve arasındaki sa’y şavtlarında ve Merve tepesinde Kâbe’ye dönülerek okunan duadır.',
+    gorselIndex: 2,
+    kaynaklar: [{ eser: 'Muvatta', yazar: 'İmam Mâlik, Hac, 128' }]
+  },
+  {
+    id: 'hu18',
+    anaBaslik: 'Umre Duaları',
+    altBaslik: 'Tıraş ve İhramdan Çıkış',
+    baslik: 'Umre Tamamlanıp İhramdan Çıkarken Şükür Duası',
+    okunus: 'Elhamdülillâhillezî kadâ annî nüsükî. Allâhümme zidnî îmânen ve yakînen ve tevfîkan vağfir lî ve li-vâlideyye ve li’l-mü’minîn.',
+    anlam: 'İbadetimi tamamlamayı bana nasip eden Allah’a hamdolsun. Allah’ım! İmanımı, yakinimi ve muvaffakiyetimi artır; beni, anne-babamı ve bütün müminleri bağışla.',
+    fazilet: 'Sa’y tamamlandıktan sonra tıraş olup ihramdan çıkarken okunan şükür duasıdır.',
+    gorselIndex: 2,
+    kaynaklar: [{ eser: 'el-Ezkâr', yazar: 'İmam Nevevî, Umre Bölümü' }]
+  },
+  {
+    id: 'hu19',
+    anaBaslik: 'Umre Duaları',
+    altBaslik: 'Medine-i Münevvere Varış',
+    baslik: 'Medine-i Münevvere’ye Girerken Okunacak Dua',
+    okunus: 'Allâhümme hâzâ haremü Resûlike fec’alhü lî vikâyeten mine’n-nâri ve emânen mine’l-azâbi ve sûi’l-hisâb.',
+    anlam: 'Allah’ım! Burası Resulünün Harem’idir; burayı benim için cehennem ateşinden bir kalkan, azaptan ve kötü hesaptan bir güvence kıl.',
+    fazilet: 'Medine ufukları göründüğünde salât ü selâm eşliğinde okunan ziyaret duasıdır.',
+    gorselIndex: 4,
+    kaynaklar: [{ eser: 'İhyâu Ulûmi’d-Dîn', yazar: 'İmam Gazâlî, Hac Sırları Bölümü' }]
+  },
+  {
+    id: 'hu20',
+    anaBaslik: 'Umre Duaları',
+    altBaslik: 'Ravza-i Mutahhara ve Cennetü’l-Bakî',
+    baslik: 'Ravza-i Mutahhara’da Şefaat ve Mağfiret Duası',
+    okunus: 'Allâhümme inneke kulte ve kavluke’l-hakk: Ve lev ennehüm iz zalemû enfüsehüm câûke festağferullâhe vestağfera lehümü’r-Resûlü le-vecedullâhe Tevvâben Rahîmâ. Allâhümme innî es’elüke en tüșeffia fiyye nebiyyeke ve Resûleke Muhammeden sallallâhu aleyhi ve sellem.',
+    anlam: 'Allah’ım! Sen buyurdun ve Senin sözün haktır: "Eğer onlar kendilerine zulmettiklerinde sana gelip Allah’tan bağışlanma dileseler ve Resul de onlar için bağışlanma dileseydi, Allah’ı tövbeleri çok kabul eden ve çok merhametli bulurlardı." Allah’ım! Nebin ve Resulün Muhammed’i (s.a.v.) hakkımda şefaatçi kılmanı niyaz ediyorum.',
+    fazilet: 'Cennet bahçelerinden bir bahçe olan Ravza-i Mutahhara’da kılınan namazın ardından yapılan duadır.',
+    gorselIndex: 4,
+    kaynaklar: [
+      { eser: 'Kur’ân-ı Kerîm', yazar: 'Nisâ Suresi, 64' },
+      { eser: 'el-Muğnî', yazar: 'İbn Kudâme, Hac Bölümü' }
+    ]
+  }
+
 ];
