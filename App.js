@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   StyleSheet,
   Text,
@@ -13,6 +13,7 @@ import {
   Alert,
   Vibration,
   ActivityIndicator,
+  Animated,
   useColorScheme,
   Platform,
   SafeAreaView,
@@ -25,7 +26,6 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import {
   ZIKIRLER,
   DUALAR,
-  KAHRAMANLAR,
   GORSEL_HAVUZU,
   HAC_UMRE_DUALARI,
   HAC_UMRE_GORSELLERI
@@ -69,6 +69,462 @@ const YAZI_OLCEKLERI = {
   normal: { arapca: 21, metin: 14, satir: 22 },
   buyuk: { arapca: 25, metin: 16, satir: 26 },
 };
+
+const ISLAM_KAHRAMANLARI = [
+  {
+    id: 'kah_1',
+    isim: 'Hz. Hamza bin Abdülmuttalib (r.a.)',
+    unvan: 'Esedullâh • Allah’ın ve Resûlünün Aslanı',
+    donem: 'Asr-ı Saâdet (Sahâbe)',
+    gorselIndex: 0,
+    ozet: 'Müslüman olduğu günden şehadet anına kadar kılıcını yalnızca hakikatin müdafaası için kuşanan, Bedir’in ve Uhud’un sarsılmaz kalesi.',
+    hikaye:
+      'Mekke’de müşriklerin zulmünün zirveye çıktığı karanlık günlerde, Ebû Cehil’in Peygamber Efendimize (s.a.v.) hakaret ettiğini öğrenen Hz. Hamza, hiç tereddüt etmeden Kâbe avlusuna yürüdü. Müşriklerin elebaşlarının gözleri önünde yayını Ebû Cehil’in başına indirip: "Ben de Muhammed’in dinindeyim, onun söylediklerini söylüyorum; gücünüz yetiyorsa bana engel olun!" diyerek İslam’ı kabul ettiğini haykırdı.\n\n' +
+      'Hz. Hamza’nın imanı, o güne kadar gizli ibadet eden ve baskı altında ezilen Müslümanlara büyük bir izzet ve cesaret kazandırdı. Müşrikler artık Resûlullah’a açıktan el uzatamaz oldular. Medine’ye hicretten sonra İslam’ın ilk sancağını o taşıdı. Bedir Gazvesi’nde çarpışma başlamadan önce müşriklerin en namlı üç savaşçısı er dilediğinde, Efendimizin emriyle öne atıldı ve teke tek vuruşmada rakibini yere sererek İslam ordusunun zafer kapısını araladı.\n\n' +
+      'Uhud Günü’nde ise iki elinde iki kılıçla düşman saflarını yaran bir fırtına gibi savaştı. Tek gayesi Allah Resûlünü korumak ve tevhid sancağını yüksekte tutmaktı. Vahşî’nin uzaktan attığı mızrakla şehit düştüğünde, Peygamber Efendimiz onu "Şehitlerin Efendisi (Seyyidü’ş-Şühedâ)" unvanıyla müjdeledi. Onun hayatı, gücün ve cesaretin ancak iman ve hakikat yolunda kullanıldığında ebedî bir şerefe dönüşeceğinin en parlak nişanesidir.',
+    kaynaklar: [
+      { eser: 'es-Sîretü’n-Nebeviyye', yazar: 'İbn Hişâm', detay: 'Bedir ve Uhud Gazveleri Bölümü' },
+      { eser: 'Üsdü’l-Gâbe fî Ma’rifeti’s-Sahâbe', yazar: 'İbnü’l-Esîr' }
+    ]
+  },
+  {
+    id: 'kah_2',
+    isim: 'Selâhaddîn-i Eyyûbî (rh.a.)',
+    unvan: 'Kudüs Fâtihi • Hâdimü’l-Haremeyn',
+    donem: 'Kürt İslam Kahramanı (1137–1193)',
+    gorselIndex: 1,
+    ozet: '88 yıllık Haçlı esaretinin ardından Mescid-i Aksâ’yı tek damla masum kanı dökmeden İslam’a kavuşturan adalet, ilim ve cihad önderi.',
+    hikaye:
+      'Tikrit’te dindar ve ilme hürmetkâr bir Kürt ailesinde dünyaya gelen Selâhaddîn-i Eyyûbî, çocukluğundan itibaren Kur’an-ı Kerim, hadis, fıkıh ve tarih ilimleriyle yetişti. O, kılıcından önce gönülleri fetheden bir mümin, ümmetin dağınıklığını birleştirmeyi hayat gayesi edinen bir dava adamıydı. Kudüs’ün Haçlı işgali altında bulunması onun uykularını kaçırıyor; kendisine "Neden hiç gülmüyorsunuz?" diye soranlara: "Mescid-i Aksâ esaret altındayken ben nasıl gülebilirim?" cevabını veriyordu.\n\n' +
+      'Önce Mısır ve Şam’daki tefrikaları ortadan kaldırıp İslam birliğini tesis etti; medreseler ve vakıflar kurarak nesilleri ilimle diriltti. 1187 yılında Hittîn Meydanı’nda Haçlı ordularını bozguna uğrattı ve aynı yıl Miraç Gecesi’nin yıldönümünde (27 Receb) Kudüs-i Şerîf’i yeniden İslam beldesi kıldı. Haçlılar 88 yıl önce şehre girdiklerinde on binlerce Müslümanı katletmişken, Sultan Selâhaddîn şehre girdiğinde Peygamber ahlâkıyla genel af ilan etti; fidyesini ödeyemeyen yoksul Hristiyanların fidyesini kendi hazinesinden ödedi.\n\n' +
+      'Koca bir İslam coğrafyasına hükmettiği halde vefat ettiğinde şahsî mirası olarak geride yalnızca bir dinar ve kırk yedi dirhem gümüş çıktı; cenaze masrafları bile borç alınarak karşılandı. Bütün servetini Allah yolunda infak eden bu büyük Kürt kumandanı, İslam’ın adalet ve merhamet medeniyetini tüm dünyaya ispat etmiştir.',
+    kaynaklar: [
+      { eser: 'en-Nevâdirü’s-Sultâniyye', yazar: 'Bahâeddin İbn Şeddâd' },
+      { eser: 'el-Kâmil fi’t-Târîh', yazar: 'İbnü’l-Esîr' }
+    ]
+  },
+  {
+    id: 'kah_3',
+    isim: 'Sultan Muhammed Alparslan (rh.a.)',
+    unvan: 'Ebü’l-Feth • İslam’ın Muzaffer Sultanı',
+    donem: 'Türk İslam Kahramanı (1029–1072)',
+    gorselIndex: 2,
+    ozet: 'Malazgirt Ovası’nda beyaz kefenini giyerek ordusuna cuma namazı kıldıran, Anadolu’yu ebedî İslam yurdu haline getiren büyük hükümdar.',
+    hikaye:
+      'Büyük Selçuklu Devleti’nin ikinci sultanı Muhammed Alparslan, ömrünü İslam beldelerini korumaya, Ehl-i Sünnet inancını ihya etmeye ve Anadolu’yu İslam nuruyla tanıştırmaya adadı. Bağdat’taki Abbâsî Halifesi’nin en büyük hâmisi olarak İslam dünyasının birliğini sağladı.\n\n' +
+      '26 Ağustos 1071 Cuma günü, kendisinden katbekat kalabalık Bizans ordusuyla Malazgirt Ovası’nda karşı karşıya geldiğinde, zaferin yalnızca Allah’ın yardımıyla geleceğine olan tam teslimiyetiyle tarihe altın harflerle kazınan o meşhur sahneyi yaşattı. Atından indi, yüzünü toprağa sürerek Rabbine niyazda bulundu. Üzerine beyaz bir elbise giyip atının kuyruğunu kendi eliyle bağladı ve askerlerine şöyle seslendi: "Ey askerlerim! Eğer şehit olursam bu beyaz elbise kefenim olsun. Burada Allah’tan başka bir sultan yoktur; emir ve kader bütünüyle O’nun elindedir. Benimle gelmek isteyenler gelsin, istemeyenler serbestçe geri dönsün."\n\n' +
+      'Cuma vaktinde bütün İslam âleminin minberlerinde kendileri için dua edildiğini hatırlatarak ordusuna imam olup cuma namazını kıldırdı ve tekbirlerle hücuma geçti. Esir alınan Bizans İmparatoru Romanos Diogenes’e bile bir hükümdara yakışır merhamet ve alicenaplıkla muamele ederek İslam ahlâkının zirvesini gösterdi.',
+    kaynaklar: [
+      { eser: 'Ahbârü’d-Devleti’s-Selçukiyye', yazar: 'Sadrüddîn el-Hüseynî' },
+      { eser: 'el-Muntazam fî Târîhi’l-Mülûk ve’l-Ümem', yazar: 'İbnü’l-Cevzî' }
+    ]
+  },
+  {
+    id: 'kah_4',
+    isim: 'Hz. Hâlid bin Velîd (r.a.)',
+    unvan: 'Seyfullâh • Allah’ın Kınından Çekilmiş Kılıcı',
+    donem: 'Asr-ı Saâdet (Sahâbe)',
+    gorselIndex: 3,
+    ozet: 'Girdiği hiçbir savaşı kaybetmeyen, kılıcını ve askeri dehasını İslam’ın hizmetine vakfeden ve şehadet özlemiyle yaşayan büyük kumandan.',
+    hikaye:
+      'Mekke’nin en seçkin süvarilerinden biri olan Hâlid bin Velîd, hakikati arayan samimi bir kalple Medine’ye gelerek Peygamber Efendimizin (s.a.v.) huzurunda şehadet getirdi. İslam’la şereflendikten kısa bir süre sonra Mûte Gazvesi’ne katıldı. Üç büyük kumandan peş peşe şehit düşüp İslam sancağı yere düşmek üzereyken sancağı devraldı; o gün elinde tam dokuz kılıç kırıldı ve üç bin kişilik İslam ordusunu yüz bin kişilik Bizans ordusunun kuşatmasından ustalıkla kurtardı. Efendimiz (s.a.v.) o gün ona "Seyfullâh (Allah’ın Kılıcı)" unvanını verdi.\n\n' +
+      'Hz. Ebû Bekir ve Hz. Ömer dönemlerinde hem Irak hem de Şam cephelerinde İslam ordularına komuta etti. Yermük Meydanı’nda kendilerinden dört kat büyük Bizans ordusunu dağıtırken, bir yandan da İslam’ın savaş hukukunu titizlikle uyguladı: "Çocuklara, kadınlara, yaşlılara, ibadethanelerine çekilmiş din adamlarına ve ekili tarlalara asla dokunmayın" emrini ordusuna düstur kıldı.\n\n' +
+      'Hz. Ömer (r.a.) tarafından başkomutanlık görevinden alınıp sıradan bir nefer olarak safa geçmesi istendiğinde zerrece nefsine kapılmadan: "Ben Ömer için değil, Ömer’in Rabbi olan Allah için savaşıyorum" diyerek sancağın altında çarpışmaya devam etti. Vücudunda kılıç ve mızrak darbesi almamış bir karış yer kalmadığı halde yatağında vefat ederken gözyaşları içinde Allah yolunda şehit olma arzusunu dile getirmesi, ümmete ihlâs ve teslimiyet dersi olarak miras kaldı.',
+    kaynaklar: [
+      { eser: 'el-Bidâye ve’n-Nihâye', yazar: 'İbn Kesîr' },
+      { eser: 'Siyeru A’lâmi’n-Nübelâ', yazar: 'İmam Zehebî' }
+    ]
+  },
+  {
+    id: 'kah_5',
+    isim: 'Bediüzzaman Said Nursî (rh.a.)',
+    unvan: 'Asrın İman Mücahidi • Üstad',
+    donem: 'Kürt İslam Âlimi (1878–1960)',
+    gorselIndex: 0,
+    ozet: 'Bütün ömrünü iman hakikatlerini ispat etmeye adayan, cephede at sırtında Kur’an tefsiri yazan ve zindanları medreseye çeviren ilim kahramanı.',
+    hikaye:
+      'Bitlis’in Hizan kazasına bağlı Nurs köyünde doğan Said Nursî, genç yaşta gösterdiği olağanüstü ilmi dirayet ve hafıza gücüyle âlimler tarafından "Bediüzzaman (Zamanın Harikası)" unvanıyla anıldı. O, bütün hayatını tek bir gayeye vakfetti: İman esaslarını akıl, ilim ve Kur’an nuruyla ispat ederek ümmetin imanını kurtarmak.\n\n' +
+      'Birinci Dünya Savaşı’nda talebelerinden oluşan gönüllü milis alayıyla Kafkas Cephesi’nde ön saflarda çarpıştı. En şiddetli top ateşleri altında dahi ilim ve tefekkürden kopmadı; "İşârâtü’l-İ’câz" adlı Kur’an tefsirini at sırtında, siperlerde kâtibine yazdırdı. Bitlis savunmasında yaralanıp Ruslara esir düştüğünde bile izzet-i İslâmiyeden asla taviz vermedi; esir kampında Rus başkumandanının önünde ayağa kalkmayarak: "Ben bir Müslüman âlimiyim, imanı olan bir kimse imansız birinin önünde eğilmez" diyerek iman vakârını sergiledi.\n\n' +
+      'Hayatının geri kalanında Barla, Kastamonu, Emirdağ ve Isparta’da sürgünler, mahkemeler ve zindanlarla imtihan edildi. Zehirlenmelere ve ağır baskılara rağmen kalemiyle Risale-i Nur Külliyatı’nı telif ederek milyonlarca insanın imanının kurtulmasına vesile oldu. Vefat ettiğinde dünyalık olarak yalnızca bir cübbe, bir sarık, bir seccade ve birkaç şahsî eşya bırakarak tam bir istiğna ve zühd örneği sergiledi.',
+    kaynaklar: [
+      { eser: 'Tarihçe-i Hayat', yazar: 'Bediüzzaman Said Nursî' },
+      { eser: 'Mektubat & Lem’alar', yazar: 'Bediüzzaman Said Nursî' }
+    ]
+  },
+  {
+    id: 'kah_6',
+    isim: 'Fâtih Sultan Mehmed Han (rh.a.)',
+    unvan: 'Ebü’l-Feth • Peygamber Müjdesine Mazhar Sultan',
+    donem: 'Türk İslam Kahramanı (1432–1481)',
+    gorselIndex: 1,
+    ozet: 'Peygamber Efendimizin (s.a.v.) "Ne güzel kumandan, ne güzel ordu" övgüsüne erişen, çağ açıp çağ kapatan âlim ve âdil İslam hükümdarı.',
+    hikaye:
+      'Henüz çocuk yaşta hocası Akşemseddin’in terbiyesinde Kur’an, hadis, fıkıh, matematik ve mühendislik ilimleriyle yetişen Sultan İkinci Mehmed, kalbine tek bir hedef nakşetmişti: Peygamber Efendimizin (s.a.v.) "İstanbul elbette fethedilecektir; onu fetheden kumandan ne güzel kumandan ve o ordu ne güzel ordudur" hadis-i şerifindeki müjdeye nail olmak.\n\n' +
+      'Kuşatma boyunca bizzat en ön saflarda yer aldı, geceleri uyku uyumadan hendekleri ve topları denetledi, zor anlarda hocası Akşemseddin’in duası ve mânevî işaretiyle ordusuna metanet verdi. 29 Mayıs 1453 Salı günü sabah namazını ordusuyla birlikte kılarak nihai hücumu başlattı ve İstanbul’u İslam beldesi haline getirdi. Şehre girdiğinde ilk iş olarak atından inip secdeye kapandı ve yüzüne toprak sürerek Rabbine şükretti.\n\n' +
+      'Ayasofya’da toplanan halka can, mal ve inanç hürriyeti teminatı vererek İslam’ın engin hoşgörüsünü gösterdi; Ayasofya’yı camiye çevirip kıyamete kadar vakıf olarak kalması için vakfiyesini hazırlattı. İstanbul’u Sahn-ı Semân medreseleriyle dünyanın en büyük ilim ve irfan merkezine dönüştürdü.',
+    kaynaklar: [
+      { eser: 'Târîh-i Ebü’l-Feth', yazar: 'Tursun Bey' },
+      { eser: 'Tâcü’t-Tevârîh', yazar: 'Hoca Sâdeddin Efendi' }
+    ]
+  },
+  {
+    id: 'kah_7',
+    isim: 'Hz. Mus’ab bin Umeyr (r.a.)',
+    unvan: 'İslam’ın İlk Muallimi • Safîrü’l-İslâm',
+    donem: 'Asr-ı Saâdet (Sahâbe)',
+    gorselIndex: 2,
+    ozet: 'Mekke’nin en zengin ve gösterişli hayatını iman uğruna terk eden, tek bir kılıç çekmeden Medine’yi Kur’an ile fetheden tebliğ kahramanı.',
+    hikaye:
+      'Mekke’nin en varlıklı ailesinin tek evladı olan Mus’ab bin Umeyr, en nadide elbiseleri giyer, geçtiği sokaklarda güzel kokusu kalırdı. Ancak Dârülerkam’da Peygamber Efendimizin (s.a.v.) sohbetini dinleyip kalbine iman nuru düştüğünde, bütün o dünyalık ihtişamı bir anda elinin tersiyle itti. Annesi onu imanından döndürmek için aç bıraktı, hapsetti ve bütün mal varlığından mahrum etti; fakat o: "Allah ve Resûlü bana dünyadan ve içindeki her şeyden daha sevgilidir" diyerek sabretti.\n\n' +
+      'Birinci Akabe Biatı’ndan sonra Peygamber Efendimiz onu Medine’ye ilk İslam muallimi olarak gönderdi. Mus’ab (r.a.) orada öyle yumuşak bir dil, öyle derin bir hikmet ve güzel bir ahlâkla Kur’an okudu ki, Medine’nin ileri gelen kabile reisleri birer birer Müslüman oldu ve Medine Hicret’e hazır hale geldi.\n\n' +
+      'Uhud Günü’nde İslam sancağını taşırken önce sağ kolu, ardından sol kolu kesildi; sancağı kesik kollarıyla göğsüne bastırarak şehit düştü. Şehit olduğunda üzerinde bedenini tamamen örtecek bir kefen dahi bulunamadı; başı örtülse ayakları açıkta kalıyor, ayakları örtülse başı açılıyordu. Efendimiz (s.a.v.) onun başucunda gözyaşı dökerek: "Mekke’de senden daha güzel giyinen kimse yoktu, bugün ise saçların dağılmış bir hırka içindesin; fakat Allah katında kıyamet günü şahit olacağım ki sen en yüce makamdadasın" buyurdu.',
+    kaynaklar: [
+      { eser: 'et-Tabakâtü’l-Kübrâ', yazar: 'İbn Sa’d' },
+      { eser: 'Sahîh-i Buhârî', yazar: 'İmam Buhârî', detay: 'Menâkıbü’l-Ensâr ve Meğâzî' }
+    ]
+  },
+  {
+    id: 'kah_8',
+    isim: 'Hz. Bilâl-i Habeşî (r.a.)',
+    unvan: 'Müezzin-i Resûl • Tevhid Sabrının Sembolü',
+    donem: 'Asr-ı Saâdet (Sahâbe)',
+    gorselIndex: 3,
+    ozet: 'Mekke’nin kızgın kumları altında göğsüne dev kayalar konulduğu halde "Ehad! Ehad! (Allah birdir)" haykırışıyla küfrü dize getiren sabır abidesi.',
+    hikaye:
+      'Köle olarak yaşadığı Mekke’de kalbini İslam’a açan ilk yedi kişiden biri olan Hz. Bilâl, efendisi Ümeyye bin Halef tarafından akıl almaz işkencelere maruz bırakıldı. Öğle sıcağında kızgın kumların üzerine sırtüstü yatırılıp göğsüne birkaç adamın zor kaldırabileceği kızgın kayalar konuldu. Müşrikler ondan Lât ve Uzzâ putlarının adını anmasını istedikçe, o kurumuş dudaklarıyla yalnızca "Ehad! Ehad! (Allah birdir, tektir)" diyerek tevhid sancağını ruhunda dalgalandırdı.\n\n' +
+      'Hz. Ebû Bekir’in (r.a.) onu satın alıp hürriyetine kavuşturmasının ardından Medine’ye hicret etti ve Peygamber Efendimizin (s.a.v.) emriyle Kâbe’nin ve Mescid-i Nebevî’nin ilk ezanını okuyan şerefli müezzin oldu. Mekke’nin fethinde Kâbe’nin damına çıkıp tevhid ezanını okuduğunda, yıllar önce ona işkence eden müşrikler iman izzetinin karşısında başlarını öne eğdi.\n\n' +
+      'Peygamber Efendimizin vefatından sonra ayrılık acısına dayanamayarak Şam’a gitti; ancak yıllar sonra Medine’yi ziyaret ettiğinde sahâbelerin ricasıyla okuduğu sabah ezanı bütün Medine’yi gözyaşlarına boğdu. Onun hayatı, iman karşısında hiçbir zulmün ve zincirin hüküm süremeyeceğinin ebedî belgesidir.',
+    kaynaklar: [
+      { eser: 'el-İsâbe fî Temyîzi’s-Sahâbe', yazar: 'İbn Hacer el-Askalânî' },
+      { eser: 'Siyeru A’lâmi’n-Nübelâ', yazar: 'İmam Zehebî' }
+    ]
+  },
+  {
+    id: 'kah_9',
+    isim: 'Hz. Nesîbe bint Kâ’b (Ümmü Umâre) (r.anhâ)',
+    unvan: 'Uhud’un Zırhlı Mücahidesi',
+    donem: 'Asr-ı Saâdet (Hanım Sahâbe)',
+    gorselIndex: 0,
+    ozet: 'Uhud Savaşı’nda Peygamber Efendimizin (s.a.v.) etrafında etten duvar ören ve on iki ağır yara alarak İslam tarihine adını yazdıran kahraman sahâbiye.',
+    hikaye:
+      'İkinci Akabe Biatı’nda Peygamber Efendimize (s.a.v.) bizzat biat eden iki hanım sahâbeden biri olan Hz. Nesîbe, Uhud Gazvesi’ne yaralı mücahitlere su taşımak ve yaralarını sarmak üzere katılmıştı. Ancak okçuların yerini terk etmesiyle savaşın seyri değişip müşrikler Peygamber Efendimizin etrafını sardığında, elindeki su kırbasını bırakıp yerden bir kılıç ve kalkan aldı.\n\n' +
+      'Eşi ve iki oğluyla birlikte Efendimizin (s.a.v.) hemen önünde durarak ok ve kılıç darbelerine göğsünü siper etti. Oğlu yaralandığında bizzat yarasını sarıp: "Kalk yavrum, Resûlullah’ı korumaya devam et!" diyerek ona cesaret verdi. Omzuna aldığı derin kılıç darbesi dahil vücudunda tam on iki yara açıldı.\n\n' +
+      'Peygamber Efendimiz (s.a.v.) o gün onun bu eşsiz fedakârlığını görünce: "Uhud Günü sağa da baksam sola da baksam Ümmü Umâre’yi beni savunurken görüyordum. Ey Ümmü Umâre, senin katlandığın şeye kim katlanabilir?" buyurmuş ve kendisi ile ailesinin cennette kendisine komşu olması için dua etmiştir.',
+    kaynaklar: [
+      { eser: 'et-Tabakâtü’l-Kübrâ', yazar: 'İbn Sa’d', detay: 'Hanım Sahâbeler Bölümü' },
+      { eser: 'Üsdü’l-Gâbe', yazar: 'İbnü’l-Esîr' }
+    ]
+  },
+  {
+    id: 'kah_10',
+    isim: 'Şeyh Şâmil (rh.a.)',
+    unvan: 'Kafkasya Kartalı • Dağıstan İmamı',
+    donem: 'Kafkas İslam Mücahidi (1797–1871)',
+    gorselIndex: 1,
+    ozet: 'Kafkasya’nın sarp dağlarında kendisinden katbekat güçlü çarlık ordularına karşı 25 yıl boyunca iman, şeriat ve hürriyet mücadelesi veren âlim kumandan.',
+    hikaye:
+      'Dağıstan’ın Gimri köyünde doğan Şeyh Şâmil, gençliğinde tefsir, hadis, fıkıh ve tasavvuf ilimlerinde derinleşmiş bir İslam âlimiydi. Kafkasya Müslümanlarının inancını ve vatanını yok etmek isteyen işgalci ordulara karşı imam seçildiğinde, dağınık kabileleri Kur’an ve Sünnet hukuku etrafında birleştirdi.\n\n' +
+      '25 yıl boyunca süren destansı cihadında, her türlü imkânsızlığa rağmen zikir, disiplin ve sarsılmaz tevekkülle ordusunu yönetti. Ahulgoh kuşatmasında defalarca yaralanmasına rağmen teslim olmadı. Yıllar süren mücadelenin ardından ümmetin kalan evlatlarının tamamen kırılmaması için silâh bıraktığında dahi düşman kumandanları onun vakârı ve ilmi karşısında saygıyla eğildi.\n\n' +
+      'Ömrünün sonunda hac farizasını yerine getirmek üzere kutsal topraklara gitti ve Medine-i Münevvere’de Peygamber Efendimizin (s.a.v.) komşuluğunda ruhunu teslim ederek Cennetü’l-Bakî’ye defnedildi.',
+    kaynaklar: [
+      { eser: 'Tarih-i Kafkasya ve Şeyh Şâmil', yazar: 'İsmail Berkok' },
+      { eser: 'İslam Ansiklopedisi', yazar: 'TDV', detay: 'Şeyh Şâmil Maddesi' }
+    ]
+  },
+  {
+    id: 'kah_11',
+    isim: 'Ömer Muhtar (rh.a.)',
+    unvan: 'Çöl Aslanı • Şeyhü’ş-Şühedâ',
+    donem: 'İslam Direniş Önderi (1858–1931)',
+    gorselIndex: 2,
+    ozet: 'İleri yaşına rağmen Kur’an muallimliğinden cihad meydanlarına yürüyen, "Biz teslim olmayız; ya kazanırız ya ölürüz" sözüyle ümmete izzet aşılayan şehit.',
+    hikaye:
+      'Libya’da Senûsî zaviyelerinde ömrünü çocuklara Kur’an-ı Kerim öğretmekle geçiren Ömer Muhtar, vatanı işgal edildiğinde 53 yaşında olmasına rağmen eline silâhını alıp cihad saflarına katıldı. Tam 20 yıl boyunca modern tanklara ve uçaklara karşı çöl şartlarında avuç içi kadar mücahitle destansı bir direniş yürüttü.\n\n' +
+      '73 yaşında yaralı olarak esir düştüğünde, işgalci kumandan ona davasından vazgeçmesi karşılığında servet ve özgürlük teklif etti. Ömer Muhtar başını dik tutarak şu tarihi cevabı verdi: "Biz asla teslim olmayız; ya kazanırız ya da ölürüz! Sizden sonraki nesillerle de savaşacağınızı unutmayın. Benim ömrüm, beni asacak olan cellâtlarımın ömründen daha uzun olacaktır."\n\n' +
+      '16 Eylül 1931 sabahı darağacına yürürken dudaklarında Fecr Sûresi’nin "Ey huzura kavuşmuş nefis! Sen O’ndan razı, O da senden razı olarak Rabbine dön" âyetleri vardı. İmanı ve vakârıyla tüm İslam âleminin gönlünde ölümsüzleşti.',
+    kaynaklar: [
+      { eser: 'Ömer Muhtar ve Libya Cihadı', yazar: 'Tâhir ez-Zâvî' },
+      { eser: 'İslam Ansiklopedisi', yazar: 'TDV', detay: 'Ömer Muhtar Maddesi' }
+    ]
+  },
+  {
+    id: 'kah_12',
+    isim: 'Sütçü İmam & Nene Hatun (rh.a.)',
+    unvan: 'Anadolu’nun İman ve İffet Kahramanları',
+    donem: 'Türk İslam Kahramanları (Millî Mücadele)',
+    gorselIndex: 3,
+    ozet: 'Ezan, Kur’an ve Müslüman iffetine uzanan ellere karşı "Önce dinim ve namusum" diyerek iman ateşini yakan Anadolu kahramanları.',
+    hikaye:
+      'Anadolu’nun dört bir yanı işgal altındayken, milletin direnişini ateşleyen kıvılcım doğrudan İslam izzeti ve mukaddesat sevgisiydi. Kahramanmaraş’ta Uzunoluk Camii önünde hamamdan çıkan Müslüman kadınların peçelerine uzanan işgal askerlerine karşı, hayatını süt satarak kazanan mütevazı âlim Sütçü İmam ilk kurşunu sıkarak İslam beldesinde iffete dokunulamayacağını ilan etti. Bu iman kıvılcımı, Ulu Camii’de Rıdvan Hoca’nın "Kalesinde düşman bayrağı dalgalanan bir memlekette cuma namazı kılınmaz!" hutbesiyle birleşerek şehri işgalden kurtardı.\n\n' +
+      'Erzurum’da ise Aziziye Tabyası düşman eline geçtiğinde, henüz 20 yaşında bir anne olan Nene Hatun, beşikteki üç aylık evladını Allah’a emanet edip: "Yavrum anasız büyür ama vatansız ve ezansız büyüyemez" diyerek elinde baltayla tabyalara koştu. Onların bu sarsılmaz imanı, vatan sevgisinin imandan geldiğinin en canlı şahididir.',
+    kaynaklar: [
+      { eser: 'İstiklâl Harbi’nde Maraş ve Erzurum', yazar: 'Genelkurmay Askerî Tarih Arşivi' },
+      { eser: 'İslam Ansiklopedisi', yazar: 'TDV', detay: 'Sütçü İmam & Aziziye Savunması' }
+    ]
+  }
+];
+
+const VECIZELER = [
+  {
+    id: 'vec_1',
+    kategori: 'İman & Âhiret',
+    soz: 'Madem Allah var, elbette âhiret vardır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Onuncu Söz', yazar: 'Bediüzzaman Said Nursî', detay: 'Haşir Risalesi' }]
+  },
+  {
+    id: 'vec_2',
+    kategori: 'İman & Âhiret',
+    soz: 'İnsan ebed için halk edilmiş ve ebede gidecektir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Yirmi Üçüncü Söz', yazar: 'Bediüzzaman Said Nursî', detay: 'İman ve İnsan' }]
+  },
+  {
+    id: 'vec_3',
+    kategori: 'İman & Âhiret',
+    soz: 'Dünya bir mezraadır. Mahşer ise bir beyderdir, harmandır. Cennet, Cehennem ise birer mahzendir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Mesnevî-i Nuriye — Katre', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_4',
+    kategori: 'Dua & İbadet',
+    soz: 'Dua ubûdiyetin ruhudur ve hâlis bir imanın neticesidir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Mektubat — Yirmi Dördüncü Mektup', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_5',
+    kategori: 'Dua & İbadet',
+    soz: 'Dua eden adam bilir ki, birisi var ki onun sesini dinler, derdine derman yetiştirir, ona merhamet eder. Onun kudret eli herşeye yetişir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Yirmi Üçüncü Söz', yazar: 'Bediüzzaman Said Nursî', detay: 'İkinci Mebhas' }]
+  },
+  {
+    id: 'vec_6',
+    kategori: 'Dua & İbadet',
+    soz: 'Dua bir sırr-ı azîm-i ubûdiyettir. Belki ubûdiyetin ruhu hükmündedir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Yirmi Üçüncü Söz', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_7',
+    kategori: 'Dua & İbadet',
+    soz: 'Dua ve tevekkül meyelân-ı hayra büyük bir kuvvet verdiği gibi, istiğfar ve tevbe dahi meyelân-ı şerri keser, tecavüzâtını kırar.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Yirmi Üçüncü Söz', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_8',
+    kategori: 'Dua & İbadet',
+    soz: 'İnsan bu âleme ilim ve dua vasıtasıyla tekemmül etmek için gelmiştir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Yirmi Üçüncü Söz', yazar: 'Bediüzzaman Said Nursî', detay: 'İkinci Mebhas' }]
+  },
+  {
+    id: 'vec_9',
+    kategori: 'Dua & İbadet',
+    soz: 'Namazın mânâsı, Cenâb-ı Hakkı tesbih ve tâzim ve şükürdür.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Dokuzuncu Söz', yazar: 'Bediüzzaman Said Nursî', detay: 'Namazın Vakitleri' }]
+  },
+  {
+    id: 'vec_10',
+    kategori: 'Dua & İbadet',
+    soz: 'Bir tek saat, beş vakit namaza abdestle kâfi gelir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Yirmi Birinci Söz', yazar: 'Bediüzzaman Said Nursî', detay: 'Birinci Makam' }]
+  },
+  {
+    id: 'vec_11',
+    kategori: 'Hikmet & Ahlâk',
+    soz: 'Allah namına ver, Allah namına al, Allah namına başla, Allah namına işle, vesselâm.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Birinci Söz', yazar: 'Bediüzzaman Said Nursî', detay: 'Bismillâh Bahsi' }]
+  },
+  {
+    id: 'vec_12',
+    kategori: 'İman & Âhiret',
+    soz: 'Dost istersen Allah yeter. Evet, O dost ise her şey dosttur.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Mektubat — Yirmi Üçüncü Mektup', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_13',
+    kategori: 'İman & Âhiret',
+    soz: 'Dost dostuyla beraber Cennette bulunacaktır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Mektubat — Yirmi Üçüncü Mektup', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_14',
+    kategori: 'İman & Âhiret',
+    soz: 'İman, mânevî bir cennetin çekirdeğini taşıyor. Küfür dahi, mânevî bir cehennemin tohumunu saklıyor.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — İkinci Söz', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_15',
+    kategori: 'İman & Âhiret',
+    soz: 'Cennet ucuz değil; Cehennem dahi lüzumsuz değil.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Mektubat — Yirminci Mektup', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_16',
+    kategori: 'İman & Âhiret',
+    soz: 'Kimin için Allah var, ona her şey var. Ve kimin için yoksa, her şey ona yoktur, hiçtir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Şuâlar — İkinci Şuâ', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_17',
+    kategori: 'İman & Âhiret',
+    soz: 'İki cihanın ve iki hayatın medar-ı saadeti yalnız imandır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Emirdağ Lâhikası', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_18',
+    kategori: 'İman & Âhiret',
+    soz: 'Onu tanıyan ve itaat eden, zindanda dahi olsa bahtiyardır. Onu unutan, saraylarda da olsa zindandadır, bedbahttır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Mektubat — On Üçüncü Mektup', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_19',
+    kategori: 'İman & Âhiret',
+    soz: 'İman, insanı insan eder. Belki insanı sultan eder. Öyle ise insanın vazife-i asliyesi iman ve duadır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Yirmi Üçüncü Söz', yazar: 'Bediüzzaman Said Nursî', detay: 'Birinci Mebhas' }]
+  },
+  {
+    id: 'vec_20',
+    kategori: 'İman & Âhiret',
+    soz: 'Selâmet ve emniyet yalnız İslâmiyette ve imandadır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Dördüncü Söz', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_21',
+    kategori: 'İman & Âhiret',
+    soz: 'İman hem nurdur, hem kuvvettir. Evet, hakikî imanı elde eden adam, kâinata meydan okuyabilir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Yirmi Üçüncü Söz', yazar: 'Bediüzzaman Said Nursî', detay: 'Birinci Mebhas' }]
+  },
+  {
+    id: 'vec_22',
+    kategori: 'Kur’ân & Sünnet',
+    soz: 'Kur’ân kalblere kuvvet ve gıdadır, ruhlara şifâdır. Gıdanın tekrarı, kuvveti arttırır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — On Dokuzuncu Söz', yazar: 'Bediüzzaman Said Nursî', detay: 'On Dördüncü Reşha' }]
+  },
+  {
+    id: 'vec_23',
+    kategori: 'Kur’ân & Sünnet',
+    soz: 'Mariz bir asrın, hasta bir unsurun, alîl bir uzvun reçetesi, ittibâ-ı Kur’ân’dır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Mektubat — Hakikat Çekirdekleri', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_24',
+    kategori: 'Kur’ân & Sünnet',
+    soz: 'Kur’ân; bütün âlemlerin Rabbi itibarıyla Allah’ın kelâmıdır, hem bütün mevcudatın İlâhı ünvanıyla Allah’ın fermanıdır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — On İkinci Söz', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_25',
+    kategori: 'Kur’ân & Sünnet',
+    soz: 'Kur’ân’ı dinle ve hükmüne mutî ol ve ona yapış ve ahkâmıyla amel et.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — On İkinci Söz', yazar: 'Bediüzzaman Said Nursî', detay: 'Üçüncü Esas' }]
+  },
+  {
+    id: 'vec_26',
+    kategori: 'Kur’ân & Sünnet',
+    soz: 'Sünnet-i Seniyye edeptir. Hiçbir meselesi yoktur ki, altında bir nur, bir edep bulunmasın.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Lem’alar — On Birinci Lem’a', yazar: 'Bediüzzaman Said Nursî', detay: 'Mirkatü’s-Sünne' }]
+  },
+  {
+    id: 'vec_27',
+    kategori: 'Kur’ân & Sünnet',
+    soz: 'Sünnet-i Seniyye, saadet-i dâreynin temel taşıdır ve kemâlâtın madeni ve menbaıdır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Lem’alar — On Birinci Lem’a', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_28',
+    kategori: 'Hikmet & Ahlâk',
+    soz: 'San’atlı bir eser, san’atkârı icab eder.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — Otuz Üçüncü Söz', yazar: 'Bediüzzaman Said Nursî', detay: 'Yirmi İkinci Pencere' }]
+  },
+  {
+    id: 'vec_29',
+    kategori: 'Hikmet & Ahlâk',
+    soz: 'Kâinatı şenlendiren, bilmüşahede, rahmettir. Ve bu karanlıklı mevcudatı ışıklandıran, bilbedâhe, yine rahmettir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Şuâlar — İkinci Şuâ', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_30',
+    kategori: 'Dua & İbadet',
+    soz: 'İbadet, şükürdür. Şükür, Mün’ime edilir; yani nimetleri veren Zâta şükretmek vaciptir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Mektubat — Yirmi Sekizinci Mektup', yazar: 'Bediüzzaman Said Nursî', detay: 'Beşinci Risale olan Beşinci Mesele' }]
+  },
+  {
+    id: 'vec_31',
+    kategori: 'Dua & İbadet',
+    soz: 'Şükür nimeti ziyadeleştirir, gaflet ise kaçırır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Mektubat — Yirmi Sekizinci Mektup', yazar: 'Bediüzzaman Said Nursî', detay: 'Şükür Risalesi' }]
+  },
+  {
+    id: 'vec_32',
+    kategori: 'Kur’ân & Sünnet',
+    soz: 'Anlaşılmaz bir kitap, muallimsiz olsa, mânâsız bir kâğıttan ibaret kalır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Sözler — On Birinci Söz', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_33',
+    kategori: 'Hikmet & Ahlâk',
+    soz: 'Nasıl ateş odunu yer, bitirir; gıybet dahi a’mâl-i salihayı yer, bitirir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Mektubat — Yirmi İkinci Mektup', yazar: 'Bediüzzaman Said Nursî', detay: 'Uhuvvet Risalesi Hatimesi' }]
+  },
+  {
+    id: 'vec_34',
+    kategori: 'Hikmet & Ahlâk',
+    soz: 'Sen valideynine hürmet etmezsen, senin evlâdın dahi sana hizmet etmeyecektir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Mektubat — Yirmi Birinci Mektup', yazar: 'Bediüzzaman Said Nursî', detay: 'İhtiyarlar ve Anne-Baba Hukuku' }]
+  },
+  {
+    id: 'vec_35',
+    kategori: 'Hikmet & Ahlâk',
+    soz: 'İnsanın en birinci üstadı ve tesirli muallimi, onun validesidir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Lem’alar — Yirmi Dördüncü Lem’a', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_36',
+    kategori: 'Hikmet & Ahlâk',
+    soz: 'Pederine isyan eden ve onu rencide eden, insan bozması bir canavardır.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Mektubat — Yirmi Birinci Mektup', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+  {
+    id: 'vec_37',
+    kategori: 'İman & Âhiret',
+    soz: 'İlimlerin esası, ilimlerin şâhı ve padişahı, imân ilmidir.',
+    muellif: 'Bediüzzaman Said Nursî',
+    kaynaklar: [{ eser: 'Asâ-yı Mûsâ — Üçüncü Mesele', yazar: 'Bediüzzaman Said Nursî' }]
+  },
+];
 
 const SEHIRLER = [
   { ad: 'Şanlıurfa', apiCity: 'Sanliurfa', country: 'Turkey', lat: 37.1674, lng: 38.7955 },
@@ -214,12 +670,26 @@ export default function App() {
   const aktifTemaAdi = temaModu === 'auto' ? (sistemTemasi || 'light') : temaModu;
   const renkler = TEMALAR[aktifTemaAdi];
 
+  const [bismillahGoster, setBismillahGoster] = useState(true);
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+  const slideAnim = useRef(new Animated.Value(24)).current;
+
   const [yaziBoyutu, setYaziBoyutu] = useState('normal');
   const olcek = YAZI_OLCEKLERI[yaziBoyutu];
+
+  const [arapcaGoster, setArapcaGoster] = useState(true);
+  const [anaSayfaGorselSerit, setAnaSayfaGorselSerit] = useState(true);
+  const [titresimAktif, setTitresimAktif] = useState(true);
+  const [varsayilanHedef, setVarsayilanHedef] = useState(33);
+  const [vakitOncesiDk, setVakitOncesiDk] = useState(0);
 
   const [aktifSekme, setAktifSekme] = useState('bugun');
   const [favoriler, setFavoriler] = useState([]);
   const [aramaMetni, setAramaMetni] = useState('');
+  const [vecizeArama, setVecizeArama] = useState('');
+  const [vecizeKategori, setVecizeKategori] = useState('Tümü');
+  const [kahramanArama, setKahramanArama] = useState('');
+  const [kahramanFiltre, setKahramanFiltre] = useState('Tümü');
   const [duaBolumu, setDuaBolumu] = useState('peygamber');
   const [duaFiltre, setDuaFiltre] = useState('tumu');
   const [hacUmreFiltre, setHacUmreFiltre] = useState('tumu');
@@ -246,7 +716,6 @@ export default function App() {
   const [aylikVakitHaritasi, setAylikVakitHaritasi] = useState({});
   const [vakitDurumNotu, setVakitDurumNotu] = useState('Diyanet Vakitleri');
   const [vakitYukleniyor, setVakitYukleniyor] = useState(false);
-  const [otomatikKonumAktif, setOtomatikKonumAktif] = useState(true);
 
   const [paylasKartVeri, setPaylasKartVeri] = useState(null);
 
@@ -259,7 +728,8 @@ export default function App() {
   const gunIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
   const gununZikri = ZIKIRLER[gunIndex % ZIKIRLER.length];
   const gununDuasi = DUALAR[gunIndex % DUALAR.length];
-  const gununKahramani = KAHRAMANLAR[gunIndex % KAHRAMANLAR.length];
+  const gununVecizesi = VECIZELER[gunIndex % VECIZELER.length];
+  const gununKahramani = ISLAM_KAHRAMANLARI[gunIndex % ISLAM_KAHRAMANLARI.length];
   const { hicriMetin, ozelGun } = hicriBilgiAl();
 
   const bugunKey = bugunTarihAnahtari();
@@ -288,20 +758,60 @@ export default function App() {
   const siradakiVakit = siradakiVakitBul();
 
   useEffect(() => {
+    Animated.parallel([
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: 750,
+        useNativeDriver: true,
+      }),
+      Animated.timing(slideAnim, {
+        toValue: 0,
+        duration: 750,
+        useNativeDriver: true,
+      }),
+    ]).start();
+
+    const timer = setTimeout(() => {
+      Animated.timing(fadeAnim, {
+        toValue: 0,
+        duration: 450,
+        useNativeDriver: true,
+      }).start(() => setBismillahGoster(false));
+    }, 2300);
+
     baslangicYuklemesi();
     gorselOnbelleginiGuncelle(false);
     bildirimIzniVeDinleyici();
+
+    return () => clearTimeout(timer);
   }, []);
 
   const baslangicYuklemesi = async () => {
     let aktifSehirObj = SEHIRLER[0];
-    let otoKonum = true;
     try {
       const kayitliTema = await AsyncStorage.getItem('temaModu');
       if (kayitliTema) setTemaModu(kayitliTema);
 
       const kayitliYazi = await AsyncStorage.getItem('yaziBoyutu');
       if (kayitliYazi && YAZI_OLCEKLERI[kayitliYazi]) setYaziBoyutu(kayitliYazi);
+
+      const kayitliArapca = await AsyncStorage.getItem('arapcaGoster');
+      if (kayitliArapca !== null) setArapcaGoster(JSON.parse(kayitliArapca));
+
+      const kayitliSerit = await AsyncStorage.getItem('anaSayfaGorselSerit');
+      if (kayitliSerit !== null) setAnaSayfaGorselSerit(JSON.parse(kayitliSerit));
+
+      const kayitliTitresim = await AsyncStorage.getItem('titresimAktif');
+      if (kayitliTitresim !== null) setTitresimAktif(JSON.parse(kayitliTitresim));
+
+      const kayitliHedef = await AsyncStorage.getItem('varsayilanHedef');
+      if (kayitliHedef !== null) {
+        setVarsayilanHedef(Number(kayitliHedef));
+        setHedefSayi(Number(kayitliHedef));
+      }
+
+      const kayitliVakitHatirlatici = await AsyncStorage.getItem('vakitOncesiDk');
+      if (kayitliVakitHatirlatici !== null) setVakitOncesiDk(Number(kayitliVakitHatirlatici));
 
       const kayitliFav = await AsyncStorage.getItem('favoriler');
       if (kayitliFav) setFavoriler(JSON.parse(kayitliFav));
@@ -315,19 +825,13 @@ export default function App() {
       const kayitliNotlar = await AsyncStorage.getItem('duaNotlari');
       if (kayitliNotlar) setDuaNotlari(JSON.parse(kayitliNotlar));
 
-      const kayitliOto = await AsyncStorage.getItem('otomatikKonumAktif');
-      if (kayitliOto !== null) {
-        otoKonum = JSON.parse(kayitliOto);
-        setOtomatikKonumAktif(otoKonum);
-      }
-
       const kayitliSehirStr = await AsyncStorage.getItem('seciliSehirObj');
       if (kayitliSehirStr) {
         aktifSehirObj = JSON.parse(kayitliSehirStr);
         setSeciliSehir(aktifSehirObj);
       }
 
-      const kayitliVakitlerStr = await AsyncStorage.getItem(`diyanet_aylik_${aktifSehirObj.apiCity}`);
+      const kayitliVakitlerStr = await AsyncStorage.getItem(`diyanet_v2_${aktifSehirObj.apiCity}`);
       if (kayitliVakitlerStr) {
         const parsed = JSON.parse(kayitliVakitlerStr);
         setAylikVakitHaritasi(parsed);
@@ -335,45 +839,7 @@ export default function App() {
       }
     } catch (e) {}
 
-    if (otoKonum) {
-      konumdanSehirBulVeVakitIndir(aktifSehirObj, false);
-    } else {
-      diyanetAylikVakitIndir(aktifSehirObj, false);
-    }
-  };
-
-  const konumdanSehirBulVeVakitIndir = async (yedekSehir = seciliSehir, kullaniciIstegi = true) => {
-    setVakitYukleniyor(true);
-    try {
-      const geoRes = await fetch('https://ipwho.is/');
-      const geoData = await geoRes.json();
-
-      if (geoData && geoData.success && geoData.latitude && geoData.longitude) {
-        let enYakin = SEHIRLER[0];
-        let minMesafe = Infinity;
-        for (const s of SEHIRLER) {
-          const dLat = s.lat - geoData.latitude;
-          const dLng = s.lng - geoData.longitude;
-          const mesafe = dLat * dLat + dLng * dLng;
-          if (mesafe < minMesafe) {
-            minMesafe = mesafe;
-            enYakin = s;
-          }
-        }
-
-        setSeciliSehir(enYakin);
-        await AsyncStorage.setItem('seciliSehirObj', JSON.stringify(enYakin));
-        await diyanetAylikVakitIndir(enYakin, kullaniciIstegi);
-        if (kullaniciIstegi) {
-          Alert.alert('Konum Güncellendi', `${enYakin.ad} için Diyanet 1 aylık namaz vakitleri indirildi.`);
-        }
-        setVakitYukleniyor(false);
-        return;
-      }
-    } catch (e) {}
-
-    await diyanetAylikVakitIndir(yedekSehir, kullaniciIstegi);
-    setVakitYukleniyor(false);
+    diyanetAylikVakitIndir(aktifSehirObj, false);
   };
 
   const diyanetAylikVakitIndir = async (sehirObj, uyariGoster = false) => {
@@ -385,11 +851,11 @@ export default function App() {
       const sonrakiAy = ay === 12 ? 1 : ay + 1;
       const sonrakiYil = ay === 12 ? yil + 1 : yil;
 
-      const [resBuAy, resGelecekAy] = await Promise.all([
-        fetch(`https://api.aladhan.com/v1/calendarByCity/${yil}/${ay}?city=${encodeURIComponent(sehirObj.apiCity)}&country=${encodeURIComponent(sehirObj.country)}&method=13`),
-        fetch(`https://api.aladhan.com/v1/calendarByCity/${sonrakiYil}/${sonrakiAy}?city=${encodeURIComponent(sehirObj.apiCity)}&country=${encodeURIComponent(sehirObj.country)}&method=13`)
-      ]);
+      const diyanetTune = '0,0,-2,5,4,3,5,0,0';
+      const url1 = `https://api.aladhan.com/v1/calendar/${yil}/${ay}?latitude=${sehirObj.lat}&longitude=${sehirObj.lng}&method=13&tune=${diyanetTune}`;
+      const url2 = `https://api.aladhan.com/v1/calendar/${sonrakiYil}/${sonrakiAy}?latitude=${sehirObj.lat}&longitude=${sehirObj.lng}&method=13&tune=${diyanetTune}`;
 
+      const [resBuAy, resGelecekAy] = await Promise.all([fetch(url1), fetch(url2)]);
       const jsonBuAy = await resBuAy.json();
       const jsonGelecekAy = await resGelecekAy.json();
 
@@ -417,13 +883,16 @@ export default function App() {
         }
 
         setAylikVakitHaritasi(yeniHarita);
-        await AsyncStorage.setItem(`diyanet_aylik_${sehirObj.apiCity}`, JSON.stringify(yeniHarita));
+        await AsyncStorage.setItem(`diyanet_v2_${sehirObj.apiCity}`, JSON.stringify(yeniHarita));
         setVakitDurumNotu(`Diyanet Resmi • Güncel`);
+        if (uyariGoster) {
+          Alert.alert('Güncellendi', `${sehirObj.ad} için 1 aylık Diyanet namaz vakitleri güncellendi.`);
+        }
       } else {
         throw new Error('Veri boş');
       }
     } catch (e) {
-      const kayitliStr = await AsyncStorage.getItem(`diyanet_aylik_${sehirObj.apiCity}`);
+      const kayitliStr = await AsyncStorage.getItem(`diyanet_v2_${sehirObj.apiCity}`);
       if (kayitliStr) {
         const parsed = JSON.parse(kayitliStr);
         setAylikVakitHaritasi(parsed);
@@ -432,7 +901,7 @@ export default function App() {
         setVakitDurumNotu(`İnternet bekleniyor`);
       }
       if (uyariGoster) {
-        Alert.alert('Çevrimdışı Mod', 'İnternet bağlantısı bulunamadı. Kayıtlı Diyanet vakitleri gösteriliyor.');
+        Alert.alert('Çevrimdışı Mod', 'İnternet bağlantısı bulunamadı. Cihazdaki kayıtlı vakitler gösteriliyor.');
       }
     } finally {
       setVakitYukleniyor(false);
@@ -445,19 +914,13 @@ export default function App() {
     setSehirArama('');
     await AsyncStorage.setItem('seciliSehirObj', JSON.stringify(sehirObj));
 
-    const kayitliStr = await AsyncStorage.getItem(`diyanet_aylik_${sehirObj.apiCity}`);
+    const kayitliStr = await AsyncStorage.getItem(`diyanet_v2_${sehirObj.apiCity}`);
     if (kayitliStr) {
       setAylikVakitHaritasi(JSON.parse(kayitliStr));
+    } else {
+      setAylikVakitHaritasi({});
     }
     await diyanetAylikVakitIndir(sehirObj, false);
-  };
-
-  const otomatikKonumToggle = async (val) => {
-    setOtomatikKonumAktif(val);
-    await AsyncStorage.setItem('otomatikKonumAktif', JSON.stringify(val));
-    if (val) {
-      konumdanSehirBulVeVakitIndir(seciliSehir, true);
-    }
   };
 
   const gorselOnbelleginiGuncelle = async (zorla = false) => {
@@ -566,6 +1029,19 @@ export default function App() {
     } catch (e) {}
   };
 
+  const testBildirimiGonder = async () => {
+    try {
+      await Notifications.scheduleNotificationAsync({
+        content: {
+          title: '✦ Maneviyat',
+          body: `Hayırlı vakitler! ${seciliSehir.ad} için sıradaki vakit: ${siradakiVakit.ad} (${siradakiVakit.saat})`,
+        },
+        trigger: { seconds: 2 },
+      });
+      Alert.alert('Test Bildirimi', '2 saniye içinde örnek hatırlatma bildirimi gelecek.');
+    } catch (e) {}
+  };
+
   const bildirimDegistir = async (tur, yeniDeger) => {
     const guncel = { ...bildirimAyarlari, [tur]: { ...bildirimAyarlari[tur], ...yeniDeger } };
     setBildirimAyarlari(guncel);
@@ -588,8 +1064,35 @@ export default function App() {
     await AsyncStorage.setItem('yaziBoyutu', boyut);
   };
 
+  const arapcaToggle = async (val) => {
+    setArapcaGoster(val);
+    await AsyncStorage.setItem('arapcaGoster', JSON.stringify(val));
+  };
+
+  const seritToggle = async (val) => {
+    setAnaSayfaGorselSerit(val);
+    await AsyncStorage.setItem('anaSayfaGorselSerit', JSON.stringify(val));
+  };
+
+  const titresimToggle = async (val) => {
+    setTitresimAktif(val);
+    await AsyncStorage.setItem('titresimAktif', JSON.stringify(val));
+  };
+
+  const varsayilanHedefSec = async (hedef) => {
+    setVarsayilanHedef(hedef);
+    setHedefSayi(hedef);
+    await AsyncStorage.setItem('varsayilanHedef', String(hedef));
+  };
+
+  const vakitOncesiSec = async (dk) => {
+    setVakitOncesiDk(dk);
+    await AsyncStorage.setItem('vakitOncesiDk', String(dk));
+  };
+
   const zikirmatikAc = (zikirObj) => {
     setAktifZikir(zikirObj);
+    setHedefSayi(varsayilanHedef);
     setSayac(0);
     setZikirmatikAcik(true);
   };
@@ -602,10 +1105,12 @@ export default function App() {
     setToplamTesbih(yeniToplam);
     await AsyncStorage.setItem('toplamTesbih', String(yeniToplam));
 
-    if (hedefSayi > 0 && yeniSayac === hedefSayi) {
-      Vibration.vibrate([0, 120, 80, 120]);
-    } else {
-      Vibration.vibrate(25);
+    if (titresimAktif) {
+      if (hedefSayi > 0 && yeniSayac === hedefSayi) {
+        Vibration.vibrate([0, 120, 80, 120]);
+      } else {
+        Vibration.vibrate(25);
+      }
     }
   };
 
@@ -649,7 +1154,7 @@ export default function App() {
   const favorileriTemizle = () => {
     Alert.alert(
       'Favorileri Sıfırla',
-      'Kaydettiğiniz tüm favori zikir ve dualar silinecek. Onaylıyor musunuz?',
+      'Kaydettiğiniz tüm favori zikir, dua ve vecizeler silinecek. Onaylıyor musunuz?',
       [
         { text: 'Vazgeç', style: 'cancel' },
         {
@@ -673,7 +1178,7 @@ export default function App() {
       const cerceveliMesaj =
         `✨ *${veri.baslik}* (${veri.altEtiket})\n` +
         `━━━━━━━━━━━━━━━━━━\n` +
-        `${veri.okunus}\n\n` +
+        (veri.okunus ? `${veri.okunus}\n\n` : '') +
         `"${veri.anlam}"\n` +
         `━━━━━━━━━━━━━━━━━━\n` +
         `🪶 *Maneviyat*`;
@@ -712,10 +1217,9 @@ export default function App() {
     </TouchableOpacity>
   );
 
-  // 1. SADE & İNCE GÖRSEL ŞERİTLİ BUGÜN SEKMESİ
+  // 1. BUGÜN SEKMESİ
   const renderBugun = () => (
     <ScrollView contentContainerStyle={styles.sadeIcerikBosluk} showsVerticalScrollIndicator={false}>
-      {/* Minimalist Üst Başlık */}
       <View style={styles.sadeUstBar}>
         <View>
           <View style={styles.sanatliMarkaSatir}>
@@ -736,7 +1240,7 @@ export default function App() {
         </TouchableOpacity>
       </View>
 
-      {/* Tek Satırlık Zarif Vakit Şeridi (Dokununca Açılır/Kapanır) */}
+      {/* Tek Satırlık Zarif Vakit Şeridi */}
       <View style={[styles.sadeVakitKapsayici, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
         <TouchableOpacity
           activeOpacity={0.8}
@@ -751,6 +1255,7 @@ export default function App() {
             <Text style={{ fontSize: 13, fontWeight: '700', color: renkler.metin }}>
               {seciliSehir.ad}
             </Text>
+            <Text style={{ fontSize: 11, color: renkler.altin, fontWeight: '700' }}>▼</Text>
           </TouchableOpacity>
 
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -779,11 +1284,11 @@ export default function App() {
               <Text style={{ fontSize: 11, color: renkler.ikincilMetin }}>
                 Kıble: {kibleAci}° • {vakitDurumNotu}
               </Text>
-              <TouchableOpacity onPress={() => konumdanSehirBulVeVakitIndir(seciliSehir, true)}>
+              <TouchableOpacity onPress={() => diyanetAylikVakitIndir(seciliSehir, true)}>
                 {vakitYukleniyor ? (
                   <ActivityIndicator size="small" color={renkler.altin} />
                 ) : (
-                  <Text style={{ fontSize: 11, fontWeight: '700', color: renkler.altin }}>Konum Güncelle</Text>
+                  <Text style={{ fontSize: 11, fontWeight: '700', color: renkler.altin }}>Vakitleri Güncelle ↻</Text>
                 )}
               </TouchableOpacity>
             </View>
@@ -791,9 +1296,11 @@ export default function App() {
         ) : null}
       </View>
 
-      {/* 1. İnce Görsel Şeritli Günün Zikri Kartı */}
+      {/* 1. Günün Zikri Kartı */}
       <View style={[styles.sadeKart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
-        <Image source={{ uri: cennetGorseliAl(0) }} style={styles.inceGorselSerit} />
+        {anaSayfaGorselSerit ? (
+          <Image source={{ uri: cennetGorseliAl(0) }} style={styles.inceGorselSerit} />
+        ) : null}
         <View style={styles.sadeKartIcerik}>
           <View style={styles.etiketSatir}>
             <Text style={[styles.sadeEtiket, { color: renkler.altin }]}>GÜNÜN ZİKRİ</Text>
@@ -820,13 +1327,45 @@ export default function App() {
         </View>
       </View>
 
-      {/* 2. İnce Görsel Şeritli Günün Duası Kartı */}
+      {/* 2. Günün Vecizesi Kartı */}
+      <TouchableOpacity
+        activeOpacity={0.85}
+        onPress={() => setAktifSekme('vecizeler')}
+        style={[styles.sadeKart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}
+      >
+        <View style={styles.sadeKartIcerik}>
+          <View style={styles.etiketSatir}>
+            <Text style={[styles.sadeEtiket, { color: renkler.altin }]}>
+              GÜNÜN VECİZESİ • {gununVecizesi.kategori.toUpperCase()}
+            </Text>
+            <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
+              <TouchableOpacity
+                onPress={() => paylasKartiAc(gununVecizesi.kategori, gununVecizesi.muellif, '', gununVecizesi.soz, cennetGorseliAl(2))}
+              >
+                <Ionicons name="share-social-outline" size={18} color={renkler.ikincilMetin} />
+              </TouchableOpacity>
+              <KaynakYapragiButonu kaynaklar={gununVecizesi.kaynaklar} baslik={gununVecizesi.muellif} />
+            </View>
+          </View>
+
+          <Text style={[styles.vecizeBugunMetin, { color: renkler.metin, fontSize: olcek.metin + 2, lineHeight: olcek.satir + 4 }]}>
+            “{gununVecizesi.soz}”
+          </Text>
+          <Text style={{ fontSize: 12, fontWeight: '700', color: renkler.anaRenk, marginTop: 8 }}>
+            — {gununVecizesi.muellif}
+          </Text>
+        </View>
+      </TouchableOpacity>
+
+      {/* 3. Günün Duası Kartı */}
       <TouchableOpacity
         activeOpacity={0.85}
         onPress={() => { setDuaBolumu('peygamber'); setAktifSekme('dualar'); }}
         style={[styles.sadeKart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}
       >
-        <Image source={{ uri: cennetGorseliAl(gununDuasi.gorselIndex || 1) }} style={styles.inceGorselSerit} />
+        {anaSayfaGorselSerit ? (
+          <Image source={{ uri: cennetGorseliAl(gununDuasi.gorselIndex || 1) }} style={styles.inceGorselSerit} />
+        ) : null}
         <View style={styles.sadeKartIcerik}>
           <View style={styles.etiketSatir}>
             <Text style={[styles.sadeEtiket, { color: renkler.altin }]}>
@@ -845,23 +1384,27 @@ export default function App() {
         </View>
       </TouchableOpacity>
 
-      {/* 3. İnce Görsel Şeritli Günün Şahsiyeti Kartı */}
+      {/* 4. Günün Şahsiyeti Kartı */}
       <TouchableOpacity
         activeOpacity={0.85}
         onPress={() => { setSeciliKahraman(gununKahramani); setAktifSekme('kahramanlar'); }}
         style={[styles.sadeKart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}
       >
-        <Image source={{ uri: tarihiGorselAl(gununKahramani.gorselIndex) }} style={styles.inceGorselSerit} />
+        {anaSayfaGorselSerit ? (
+          <Image source={{ uri: tarihiGorselAl(gununKahramani.gorselIndex) }} style={styles.inceGorselSerit} />
+        ) : null}
         <View style={styles.sadeKartIcerik}>
           <View style={styles.etiketSatir}>
-            <Text style={[styles.sadeEtiket, { color: renkler.altin }]}>GÜNÜN ŞAHSİYETİ</Text>
+            <Text style={[styles.sadeEtiket, { color: renkler.altin }]}>
+              GÜNÜN İSLAM KAHRAMANI • {gununKahramani.donem.toUpperCase()}
+            </Text>
             <KaynakYapragiButonu kaynaklar={gununKahramani.kaynaklar} baslik={gununKahramani.isim} />
           </View>
 
           <Text style={[styles.sadeKartBaslik, { color: renkler.metin }]}>{gununKahramani.isim}</Text>
           <Text
             style={[styles.sadeAnlam, { color: renkler.ikincilMetin, fontSize: olcek.metin, lineHeight: olcek.satir }]}
-            numberOfLines={2}
+            numberOfLines={3}
           >
             {gununKahramani.ozet}
           </Text>
@@ -903,7 +1446,7 @@ export default function App() {
                   </TouchableOpacity>
                 </View>
               </View>
-              {zikir.arapca ? (
+              {arapcaGoster && zikir.arapca ? (
                 <Text style={[styles.arapcaMetin, { color: renkler.metin, fontSize: olcek.arapca }]}>{zikir.arapca}</Text>
               ) : null}
               <Text style={[styles.okunusMetin, { color: renkler.anaRenk, fontSize: olcek.metin }]}>{zikir.okunus}</Text>
@@ -1099,7 +1642,7 @@ export default function App() {
                           </TouchableOpacity>
                         </View>
                         <Text style={[styles.kartBaslik, { color: renkler.metin }]}>{dua.baslik}</Text>
-                        {dua.arapca ? (
+                        {arapcaGoster && dua.arapca ? (
                           <Text style={[styles.arapcaMetin, { color: renkler.metin, fontSize: olcek.arapca }]}>{dua.arapca}</Text>
                         ) : null}
                         <Text style={[styles.okunusMetin, { color: renkler.anaRenk, fontSize: olcek.metin }]}>{dua.okunus}</Text>
@@ -1165,7 +1708,7 @@ export default function App() {
                           </TouchableOpacity>
                         </View>
                         <Text style={[styles.kartBaslik, { color: renkler.metin }]}>{dua.baslik}</Text>
-                        {dua.arapca ? (
+                        {arapcaGoster && dua.arapca ? (
                           <Text style={[styles.arapcaMetin, { color: renkler.metin, fontSize: olcek.arapca }]}>{dua.arapca}</Text>
                         ) : null}
                         <Text style={[styles.okunusMetin, { color: renkler.anaRenk, fontSize: olcek.metin }]}>{dua.okunus}</Text>
@@ -1199,31 +1742,122 @@ export default function App() {
     );
   };
 
-  // 4. KAHRAMANLAR SEKMESİ
+  // 4. VECİZELER SEKMESİ (37 HİKMETLİ SÖZ)
+  const renderVecizeler = () => {
+    const kategoriler = ['Tümü', 'İman & Âhiret', 'Dua & İbadet', 'Kur’ân & Sünnet', 'Hikmet & Ahlâk', 'Favoriler'];
+    const filtreliVecizeler = VECIZELER.filter((v) => {
+      const aramaUyumu =
+        v.soz.toLowerCase().includes(vecizeArama.toLowerCase()) ||
+        v.kategori.toLowerCase().includes(vecizeArama.toLowerCase());
+      if (!aramaUyumu) return false;
+      if (vecizeKategori === 'Tümü') return true;
+      if (vecizeKategori === 'Favoriler') return favoriler.includes(v.id);
+      return v.kategori === vecizeKategori;
+    });
+
+    return (
+      <ScrollView contentContainerStyle={styles.icerikBosluk} showsVerticalScrollIndicator={false}>
+        <View style={styles.ustBar}>
+          <View>
+            <Text style={[styles.anaBaslik, { color: renkler.metin }]}>Vecizeler</Text>
+            <Text style={{ fontSize: 12, color: renkler.ikincilMetin }}>
+              Bediüzzaman Said Nursî • {VECIZELER.length} Hikmetli Söz
+            </Text>
+          </View>
+        </View>
+
+        <TextInput
+          placeholder="Vecize veya konu ara..."
+          placeholderTextColor={renkler.ikincilMetin}
+          value={vecizeArama}
+          onChangeText={setVecizeArama}
+          style={[styles.aramaKutusu, { backgroundColor: renkler.kart, color: renkler.metin, borderColor: renkler.sinir }]}
+        />
+
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 14 }}>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {kategoriler.map((kat) => (
+              <TouchableOpacity
+                key={kat}
+                onPress={() => setVecizeKategori(kat)}
+                style={[
+                  styles.filtreButon,
+                  {
+                    backgroundColor: vecizeKategori === kat ? renkler.anaRenk : renkler.kart,
+                    borderColor: renkler.sinir,
+                  }
+                ]}
+              >
+                <Text style={{ color: vecizeKategori === kat ? '#FFFFFF' : renkler.metin, fontWeight: '600', fontSize: 12 }}>
+                  {kat}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </ScrollView>
+
+        {filtreliVecizeler.map((v, idx) => {
+          const fav = favoriler.includes(v.id);
+          return (
+            <View key={v.id} style={[styles.sadeKart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
+              <View style={styles.sadeKartIcerik}>
+                <View style={styles.etiketSatir}>
+                  <Text style={[styles.sadeEtiket, { color: renkler.altin }]}>
+                    {v.kategori.toUpperCase()}
+                  </Text>
+                  <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
+                    <TouchableOpacity onPress={() => favoriToggle(v.id)}>
+                      <Ionicons name={fav ? 'heart' : 'heart-outline'} size={20} color={fav ? '#DC2626' : renkler.ikincilMetin} />
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => paylasKartiAc(v.kategori, v.muellif, '', v.soz, cennetGorseliAl(idx))}
+                    >
+                      <Ionicons name="share-social-outline" size={19} color={renkler.anaRenk} />
+                    </TouchableOpacity>
+                    <KaynakYapragiButonu kaynaklar={v.kaynaklar} baslik={v.muellif} />
+                  </View>
+                </View>
+
+                <Text style={[styles.vecizeListeMetin, { color: renkler.metin, fontSize: olcek.metin + 2, lineHeight: olcek.satir + 4 }]}>
+                  “{v.soz}”
+                </Text>
+
+                <Text style={{ fontSize: 12, fontWeight: '700', color: renkler.anaRenk, marginTop: 10 }}>
+                  — {v.muellif}
+                </Text>
+              </View>
+            </View>
+          );
+        })}
+      </ScrollView>
+    );
+  };
+
+  // 5. İSLAM KAHRAMANLARI SEKMESİ (UZUN HİKÂYELER & SAHÂBE + KÜRT + TÜRK KAHRAMANLAR)
   const renderKahramanlar = () => {
     if (seciliKahraman) {
       return (
-        <ScrollView contentContainerStyle={styles.icerikBosluk}>
+        <ScrollView contentContainerStyle={styles.icerikBosluk} showsVerticalScrollIndicator={false}>
           <TouchableOpacity onPress={() => setSeciliKahraman(null)} style={styles.geriButonu}>
             <Ionicons name="arrow-back" size={22} color={renkler.anaRenk} />
-            <Text style={{ color: renkler.anaRenk, fontWeight: '700', marginLeft: 6 }}>Tüm Kahramanlar</Text>
+            <Text style={{ color: renkler.anaRenk, fontWeight: '700', marginLeft: 6 }}>Tüm İslam Kahramanları</Text>
           </TouchableOpacity>
           <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
             <Image source={{ uri: tarihiGorselAl(seciliKahraman.gorselIndex) }} style={styles.kartKapak} />
             <View style={styles.kartIcerik}>
               <Text style={[styles.etiket, { color: renkler.altin }]}>{seciliKahraman.donem}</Text>
               <Text style={[styles.anaBaslik, { color: renkler.metin, marginTop: 4 }]}>{seciliKahraman.isim}</Text>
-              <Text style={[styles.okunusMetin, { color: renkler.anaRenk, marginBottom: 12 }]}>{seciliKahraman.unvan}</Text>
-              <Text style={[styles.hikayeMetin, { color: renkler.metin, fontSize: olcek.metin + 1, lineHeight: olcek.satir + 3 }]}>
+              <Text style={[styles.okunusMetin, { color: renkler.anaRenk, marginBottom: 14 }]}>{seciliKahraman.unvan}</Text>
+              <Text style={[styles.hikayeMetin, { color: renkler.metin, fontSize: olcek.metin + 1, lineHeight: olcek.satir + 5 }]}>
                 {seciliKahraman.hikaye}
               </Text>
-              <View style={[styles.kartAltSatir, { marginTop: 18 }]}>
+              <View style={[styles.kartAltSatir, { marginTop: 22, paddingTop: 14, borderTopWidth: 1, borderColor: renkler.sinir }]}>
                 <TouchableOpacity
                   style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}
                   onPress={() => paylasKartiAc(seciliKahraman.isim, seciliKahraman.unvan, seciliKahraman.donem, seciliKahraman.ozet, tarihiGorselAl(seciliKahraman.gorselIndex))}
                 >
-                  <Ionicons name="share-social-outline" size={18} color={renkler.anaRenk} />
-                  <Text style={{ color: renkler.anaRenk, fontWeight: '600' }}>Paylaş</Text>
+                  <Ionicons name="share-social-outline" size={19} color={renkler.anaRenk} />
+                  <Text style={{ color: renkler.anaRenk, fontWeight: '700' }}>Hayatını Paylaş</Text>
                 </TouchableOpacity>
                 <KaynakYapragiButonu kaynaklar={seciliKahraman.kaynaklar} baslik={seciliKahraman.isim} />
               </View>
@@ -1233,25 +1867,79 @@ export default function App() {
       );
     }
 
+    const kahramanKategorileri = ['Tümü', 'Sahâbe', 'Kürt İslam', 'Türk İslam', 'Cihad Önderleri'];
+    const filtreliKahramanlar = ISLAM_KAHRAMANLARI.filter((k) => {
+      const aramaUyumu =
+        k.isim.toLowerCase().includes(kahramanArama.toLowerCase()) ||
+        k.unvan.toLowerCase().includes(kahramanArama.toLowerCase()) ||
+        k.ozet.toLowerCase().includes(kahramanArama.toLowerCase());
+      if (!aramaUyumu) return false;
+      if (kahramanFiltre === 'Tümü') return true;
+      if (kahramanFiltre === 'Sahâbe') return k.donem.includes('Sahâbe');
+      if (kahramanFiltre === 'Kürt İslam') return k.donem.includes('Kürt');
+      if (kahramanFiltre === 'Türk İslam') return k.donem.includes('Türk');
+      if (kahramanFiltre === 'Cihad Önderleri') return k.donem.includes('Kafkas') || k.donem.includes('Direniş');
+      return true;
+    });
+
     return (
-      <ScrollView contentContainerStyle={styles.icerikBosluk}>
-        <Text style={[styles.anaBaslik, { color: renkler.metin, marginBottom: 14 }]}>İslam Kahramanları</Text>
-        {KAHRAMANLAR.map((k) => (
+      <ScrollView contentContainerStyle={styles.icerikBosluk} showsVerticalScrollIndicator={false}>
+        <View style={styles.ustBar}>
+          <View>
+            <Text style={[styles.anaBaslik, { color: renkler.metin }]}>İslam Kahramanları</Text>
+            <Text style={{ fontSize: 12, color: renkler.ikincilMetin }}>
+              İman, Cesaret ve Adalet Mücadelesi Veren Şahsiyetler
+            </Text>
+          </View>
+        </View>
+
+        <TextInput
+          placeholder="İslam kahramanı veya dönem ara..."
+          placeholderTextColor={renkler.ikincilMetin}
+          value={kahramanArama}
+          onChangeText={setKahramanArama}
+          style={[styles.aramaKutusu, { backgroundColor: renkler.kart, color: renkler.metin, borderColor: renkler.sinir }]}
+        />
+
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 14 }}>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {kahramanKategorileri.map((kat) => (
+              <TouchableOpacity
+                key={kat}
+                onPress={() => setKahramanFiltre(kat)}
+                style={[
+                  styles.filtreButon,
+                  {
+                    backgroundColor: kahramanFiltre === kat ? renkler.anaRenk : renkler.kart,
+                    borderColor: renkler.sinir,
+                  }
+                ]}
+              >
+                <Text style={{ color: kahramanFiltre === kat ? '#FFFFFF' : renkler.metin, fontWeight: '600', fontSize: 12 }}>
+                  {kat}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </ScrollView>
+
+        {filtreliKahramanlar.map((k) => (
           <TouchableOpacity
             key={k.id}
             activeOpacity={0.9}
             onPress={() => setSeciliKahraman(k)}
             style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}
           >
-            <Image source={{ uri: tarihiGorselAl(k.gorselIndex) }} style={styles.kartKapak} />
+            <Image source={{ uri: tarihiGorselAl(k.gorselIndex) }} style={styles.kartKapakKucuk} />
             <View style={styles.kartIcerik}>
-              <Text style={[styles.etiket, { color: renkler.altin }]}>{k.unvan} • {k.donem}</Text>
-              <Text style={[styles.kartBaslik, { color: renkler.metin }]}>{k.isim}</Text>
+              <Text style={[styles.etiket, { color: renkler.altin }]}>{k.donem.toUpperCase()}</Text>
+              <Text style={[styles.kartBaslik, { color: renkler.metin, marginTop: 2 }]}>{k.isim}</Text>
+              <Text style={{ fontSize: 12, fontWeight: '600', color: renkler.anaRenk, marginBottom: 6 }}>{k.unvan}</Text>
               <Text style={[styles.anlamMetin, { color: renkler.ikincilMetin, fontSize: olcek.metin, lineHeight: olcek.satir }]}>
                 {k.ozet}
               </Text>
               <View style={styles.kartAltSatir}>
-                <Text style={{ color: renkler.anaRenk, fontWeight: '700', fontSize: 13 }}>Tamamını Oku →</Text>
+                <Text style={{ color: renkler.anaRenk, fontWeight: '700', fontSize: 13 }}>Hayatını ve Mücadelesini Oku →</Text>
                 <KaynakYapragiButonu kaynaklar={k.kaynaklar} baslik={k.isim} />
               </View>
             </View>
@@ -1261,7 +1949,7 @@ export default function App() {
     );
   };
 
-  // 5. AYARLAR SEKMESİ
+  // 6. AYARLAR SEKMESİ
   const renderAyarlar = () => (
     <ScrollView contentContainerStyle={styles.icerikBosluk}>
       <Text style={[styles.anaBaslik, { color: renkler.metin, marginBottom: 14 }]}>Ayarlar</Text>
@@ -1286,40 +1974,54 @@ export default function App() {
         </View>
 
         <View style={[styles.bildirimSatir, { borderColor: renkler.sinir }]}>
-          <View style={{ flex: 1, marginRight: 8 }}>
-            <Text style={[styles.bildirimAd, { color: renkler.metin }]}>Otomatik Konum Güncellemesi</Text>
-            <Text style={{ fontSize: 12, color: renkler.ikincilMetin }}>
-              İnternet açıldığında konumu algılayıp 1 aylık Diyanet vakitlerini indirir.
-            </Text>
-          </View>
-          <Switch
-            value={otomatikKonumAktif}
-            onValueChange={otomatikKonumToggle}
-            trackColor={{ false: '#9CA3AF', true: renkler.anaRenk }}
-            thumbColor="#FFFFFF"
-          />
-        </View>
-
-        <View style={[styles.bildirimSatir, { borderColor: renkler.sinir }]}>
           <View style={{ flex: 1 }}>
             <Text style={[styles.bildirimAd, { color: renkler.metin }]}>1 Aylık Vakit Tablosu</Text>
-            <Text style={{ fontSize: 12, color: renkler.ikincilMetin }}>{vakitDurumNotu}</Text>
+            <Text style={{ fontSize: 12, color: renkler.ikincilMetin }}>
+              {vakitDurumNotu} ({Object.keys(aylikVakitHaritasi).length} gün)
+            </Text>
           </View>
           <TouchableOpacity
             onPress={() => diyanetAylikVakitIndir(seciliSehir, true)}
             style={[styles.saatKutu, { backgroundColor: renkler.rozetArkaPlan }]}
           >
-            <Text style={[styles.saatYazi, { color: renkler.anaRenk }]}>Şimdi İndir</Text>
+            <Text style={[styles.saatYazi, { color: renkler.anaRenk }]}>Vakitleri Güncelle</Text>
           </TouchableOpacity>
+        </View>
+
+        <View style={{ paddingTop: 10, borderTopWidth: 1, borderColor: renkler.sinir }}>
+          <Text style={[styles.bildirimAd, { color: renkler.metin, marginBottom: 8 }]}>Vakit Öncesi Hatırlatma Payı</Text>
+          <View style={[styles.bolumSeciciKutu, { backgroundColor: renkler.arkaPlan, borderColor: renkler.sinir, marginBottom: 0 }]}>
+            {[
+              { dk: 0, ad: 'Kapalı' },
+              { dk: 15, ad: '15 Dk' },
+              { dk: 30, ad: '30 Dk' },
+              { dk: 45, ad: '45 Dk' },
+            ].map((item) => (
+              <TouchableOpacity
+                key={item.dk}
+                onPress={() => vakitOncesiSec(item.dk)}
+                style={[
+                  styles.bolumSeciciButon,
+                  vakitOncesiDk === item.dk && { backgroundColor: renkler.anaRenk }
+                ]}
+              >
+                <Text style={[styles.bolumSeciciYazi, { color: vakitOncesiDk === item.dk ? '#FFFFFF' : renkler.metin }]}>
+                  {item.ad}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
         </View>
       </View>
 
       <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir, padding: 16 }]}>
         <View style={styles.ayarBaslikSatir}>
           <Ionicons name="color-palette-outline" size={20} color={renkler.altin} />
-          <Text style={[styles.kartBaslik, { color: renkler.metin, marginBottom: 0 }]}>Görünüm Teması</Text>
+          <Text style={[styles.kartBaslik, { color: renkler.metin, marginBottom: 0 }]}>Görünüm ve Okuma</Text>
         </View>
-        <View style={[styles.bolumSeciciKutu, { backgroundColor: renkler.arkaPlan, borderColor: renkler.sinir, marginBottom: 0, marginTop: 8 }]}>
+
+        <Text style={{ fontSize: 12, color: renkler.ikincilMetin, marginTop: 4, marginBottom: 6 }}>Renk Teması</Text>
+        <View style={[styles.bolumSeciciKutu, { backgroundColor: renkler.arkaPlan, borderColor: renkler.sinir }]}>
           {[
             { id: 'auto', ad: 'Sistem' },
             { id: 'light', ad: 'Gündüz' },
@@ -1339,14 +2041,9 @@ export default function App() {
             </TouchableOpacity>
           ))}
         </View>
-      </View>
 
-      <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir, padding: 16 }]}>
-        <View style={styles.ayarBaslikSatir}>
-          <Ionicons name="text-outline" size={20} color={renkler.altin} />
-          <Text style={[styles.kartBaslik, { color: renkler.metin, marginBottom: 0 }]}>Yazı Boyutu</Text>
-        </View>
-        <View style={[styles.bolumSeciciKutu, { backgroundColor: renkler.arkaPlan, borderColor: renkler.sinir, marginBottom: 0, marginTop: 8 }]}>
+        <Text style={{ fontSize: 12, color: renkler.ikincilMetin, marginBottom: 6 }}>Metin Ölçeği</Text>
+        <View style={[styles.bolumSeciciKutu, { backgroundColor: renkler.arkaPlan, borderColor: renkler.sinir }]}>
           {[
             { id: 'kucuk', ad: 'Küçük' },
             { id: 'normal', ad: 'Normal' },
@@ -1365,6 +2062,74 @@ export default function App() {
               </Text>
             </TouchableOpacity>
           ))}
+        </View>
+
+        <View style={[styles.bildirimSatir, { borderColor: renkler.sinir }]}>
+          <View style={{ flex: 1, marginRight: 8 }}>
+            <Text style={[styles.bildirimAd, { color: renkler.metin }]}>Arapça Hat Metinleri</Text>
+            <Text style={{ fontSize: 12, color: renkler.ikincilMetin }}>Zikir ve dua kartlarında orijinal Arapça metni göster</Text>
+          </View>
+          <Switch
+            value={arapcaGoster}
+            onValueChange={arapcaToggle}
+            trackColor={{ false: '#9CA3AF', true: renkler.anaRenk }}
+            thumbColor="#FFFFFF"
+          />
+        </View>
+
+        <View style={[styles.bildirimSatir, { borderColor: renkler.sinir }]}>
+          <View style={{ flex: 1, marginRight: 8 }}>
+            <Text style={[styles.bildirimAd, { color: renkler.metin }]}>Ana Sayfa Görsel Şeritleri</Text>
+            <Text style={{ fontSize: 12, color: renkler.ikincilMetin }}>Bugün sekmesindeki ince manzara şeritlerini göster</Text>
+          </View>
+          <Switch
+            value={anaSayfaGorselSerit}
+            onValueChange={seritToggle}
+            trackColor={{ false: '#9CA3AF', true: renkler.anaRenk }}
+            thumbColor="#FFFFFF"
+          />
+        </View>
+      </View>
+
+      <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir, padding: 16 }]}>
+        <View style={styles.ayarBaslikSatir}>
+          <MaterialCommunityIcons name="counter" size={20} color={renkler.altin} />
+          <Text style={[styles.kartBaslik, { color: renkler.metin, marginBottom: 0 }]}>Zikirmatik Tercihleri</Text>
+        </View>
+
+        <Text style={{ fontSize: 12, color: renkler.ikincilMetin, marginTop: 4, marginBottom: 6 }}>Varsayılan Tesbih Hedefi</Text>
+        <View style={[styles.bolumSeciciKutu, { backgroundColor: renkler.arkaPlan, borderColor: renkler.sinir }]}>
+          {[
+            { h: 33, ad: '33 Tesbih' },
+            { h: 99, ad: '99 Tesbih' },
+            { h: 0, ad: 'Serbest' },
+          ].map((item) => (
+            <TouchableOpacity
+              key={item.h}
+              onPress={() => varsayilanHedefSec(item.h)}
+              style={[
+                styles.bolumSeciciButon,
+                varsayilanHedef === item.h && { backgroundColor: renkler.anaRenk }
+              ]}
+            >
+              <Text style={[styles.bolumSeciciYazi, { color: varsayilanHedef === item.h ? '#FFFFFF' : renkler.metin }]}>
+                {item.ad}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        <View style={[styles.bildirimSatir, { borderColor: renkler.sinir }]}>
+          <View style={{ flex: 1, marginRight: 8 }}>
+            <Text style={[styles.bildirimAd, { color: renkler.metin }]}>Titreşim Geri Bildirimi</Text>
+            <Text style={{ fontSize: 12, color: renkler.ikincilMetin }}>Her dokunuşta ve hedef tamamlandığında titreşim ver</Text>
+          </View>
+          <Switch
+            value={titresimAktif}
+            onValueChange={titresimToggle}
+            trackColor={{ false: '#9CA3AF', true: renkler.anaRenk }}
+            thumbColor="#FFFFFF"
+          />
         </View>
       </View>
 
@@ -1398,12 +2163,19 @@ export default function App() {
             </View>
           </View>
         ))}
+
+        <TouchableOpacity
+          onPress={testBildirimiGonder}
+          style={[styles.saatKutu, { backgroundColor: renkler.rozetArkaPlan, alignItems: 'center', marginTop: 8, paddingVertical: 9 }]}
+        >
+          <Text style={[styles.saatYazi, { color: renkler.anaRenk }]}>Test Bildirimi Gönder</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir, padding: 16 }]}>
         <View style={styles.ayarBaslikSatir}>
           <Ionicons name="server-outline" size={20} color={renkler.altin} />
-          <Text style={[styles.kartBaslik, { color: renkler.metin, marginBottom: 0 }]}>Veri ve Zikir İstatistiği</Text>
+          <Text style={[styles.kartBaslik, { color: renkler.metin, marginBottom: 0 }]}>Veri ve Önbellek</Text>
         </View>
 
         <View style={[styles.bildirimSatir, { borderColor: renkler.sinir }]}>
@@ -1445,12 +2217,48 @@ export default function App() {
           </TouchableOpacity>
         </View>
       </View>
+
+      <View style={{ alignItems: 'center', marginTop: 6, marginBottom: 14 }}>
+        <Text style={{ fontSize: 12, fontWeight: '700', color: renkler.altin, fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif' }}>
+          ✦ Maneviyat • Sürüm 3.2 ✦
+        </Text>
+      </View>
     </ScrollView>
   );
 
   const filtrelenmisSehirler = SEHIRLER.filter((s) =>
     s.ad.toLowerCase().includes(sehirArama.toLowerCase())
   );
+
+  if (bismillahGoster) {
+    return (
+      <SafeAreaView style={styles.bismillahEkran}>
+        <StatusBar barStyle="light-content" />
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={() => setBismillahGoster(false)}
+          style={styles.bismillahDokunAlan}
+        >
+          <Animated.View
+            style={[
+              styles.bismillahCerceve,
+              {
+                opacity: fadeAnim,
+                transform: [{ translateY: slideAnim }],
+              },
+            ]}
+          >
+            <MaterialCommunityIcons name="feather" size={28} color="#E0B43C" style={{ marginBottom: 16 }} />
+            <Text style={styles.bismillahArapca}>بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</Text>
+            <View style={styles.bismillahCizgi} />
+            <Text style={styles.bismillahOkunus}>Bismillâhirrahmânirrahîm</Text>
+            <Text style={styles.bismillahMeal}>Rahmân ve Rahîm olan Allah’ın adıyla</Text>
+            <Text style={styles.bismillahMarka}>✦ Maneviyat ✦</Text>
+          </Animated.View>
+        </TouchableOpacity>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={[styles.ekran, { backgroundColor: renkler.arkaPlan }]}>
@@ -1460,6 +2268,7 @@ export default function App() {
         {aktifSekme === 'bugun' && renderBugun()}
         {aktifSekme === 'zikirler' && renderZikirler()}
         {aktifSekme === 'dualar' && renderDualar()}
+        {aktifSekme === 'vecizeler' && renderVecizeler()}
         {aktifSekme === 'kahramanlar' && renderKahramanlar()}
         {aktifSekme === 'ayarlar' && renderAyarlar()}
       </View>
@@ -1480,23 +2289,12 @@ export default function App() {
               </TouchableOpacity>
             </View>
 
-            <TouchableOpacity
-              onPress={() => {
-                setSehirModalAcik(false);
-                konumdanSehirBulVeVakitIndir(seciliSehir, true);
-              }}
-              style={[styles.tamButon, { backgroundColor: renkler.anaRenk, marginVertical: 10, flexDirection: 'row', gap: 8 }]}
-            >
-              <Ionicons name="navigate" size={16} color="#FFFFFF" />
-              <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 13 }}>Konumumu Otomatik Bul</Text>
-            </TouchableOpacity>
-
             <TextInput
               placeholder="İl veya kutsal belde adı yazın..."
               placeholderTextColor={renkler.ikincilMetin}
               value={sehirArama}
               onChangeText={setSehirArama}
-              style={[styles.aramaKutusu, { backgroundColor: renkler.arkaPlan, color: renkler.metin, borderColor: renkler.sinir }]}
+              style={[styles.aramaKutusu, { backgroundColor: renkler.arkaPlan, color: renkler.metin, borderColor: renkler.sinir, marginTop: 10 }]}
             />
 
             <ScrollView>
@@ -1610,9 +2408,11 @@ export default function App() {
                   <Text style={{ color: '#FFFFFF', fontSize: 17, fontWeight: '800', marginVertical: 6 }}>
                     {paylasKartVeri.baslik}
                   </Text>
-                  <Text style={{ color: '#D1FAE5', fontSize: 13, fontStyle: 'italic', marginBottom: 8 }}>
-                    {paylasKartVeri.okunus}
-                  </Text>
+                  {paylasKartVeri.okunus ? (
+                    <Text style={{ color: '#D1FAE5', fontSize: 13, fontStyle: 'italic', marginBottom: 8 }}>
+                      {paylasKartVeri.okunus}
+                    </Text>
+                  ) : null}
                   <Text style={{ color: '#F3F4F6', fontSize: 13, lineHeight: 20 }}>
                     "{paylasKartVeri.anlam}"
                   </Text>
@@ -1685,12 +2485,13 @@ export default function App() {
         </TouchableOpacity>
       </Modal>
 
-      {/* Alt Menü (5 Sekme) */}
+      {/* Alt Menü (6 Sekme) */}
       <View style={[styles.altMenu, { backgroundColor: renkler.altMenu, borderColor: renkler.sinir }]}>
         {[
           { id: 'bugun', ad: 'Bugün', ikon: 'sunny-outline' },
           { id: 'zikirler', ad: 'Zikirler', ikon: 'sparkles-outline' },
           { id: 'dualar', ad: 'Dualar', ikon: 'book-outline' },
+          { id: 'vecizeler', ad: 'Vecizeler', ikon: 'chatbox-ellipses-outline' },
           { id: 'kahramanlar', ad: 'Kahramanlar', ikon: 'shield-checkmark-outline' },
           { id: 'ayarlar', ad: 'Ayarlar', ikon: 'settings-outline' },
         ].map((sekme) => {
@@ -1706,10 +2507,10 @@ export default function App() {
             >
               <Ionicons
                 name={sekme.ikon}
-                size={21}
+                size={20}
                 color={secili ? renkler.altin : renkler.ikincilMetin}
               />
-              <Text style={[styles.sekmeYazi, { color: secili ? renkler.altin : renkler.ikincilMetin }]}>
+              <Text style={[styles.sekmeYazi, { color: secili ? renkler.altin : renkler.ikincilMetin }]} numberOfLines={1}>
                 {sekme.ad}
               </Text>
             </TouchableOpacity>
@@ -1723,7 +2524,63 @@ export default function App() {
 const styles = StyleSheet.create({
   ekran: { flex: 1, paddingTop: Platform.OS === 'android' ? 28 : 0 },
   icerikBosluk: { padding: 16, paddingBottom: 32 },
-  // Sade & İnce Görsel Şeritli Bugün Ekranı Stilleri
+  bismillahEkran: {
+    flex: 1,
+    backgroundColor: '#0D261C',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  bismillahDokunAlan: {
+    flex: 1,
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 28,
+  },
+  bismillahCerceve: {
+    width: '100%',
+    paddingVertical: 42,
+    paddingHorizontal: 24,
+    borderRadius: 24,
+    borderWidth: 1.5,
+    borderColor: '#C59B27',
+    backgroundColor: '#133326',
+    alignItems: 'center',
+  },
+  bismillahArapca: {
+    fontSize: 30,
+    color: '#F9FAFB',
+    fontWeight: '700',
+    textAlign: 'center',
+    lineHeight: 48,
+  },
+  bismillahCizgi: {
+    width: 90,
+    height: 1.5,
+    backgroundColor: '#C59B27',
+    marginVertical: 18,
+    opacity: 0.8,
+  },
+  bismillahOkunus: {
+    fontSize: 16,
+    color: '#E0B43C',
+    fontStyle: 'italic',
+    fontWeight: '600',
+    marginBottom: 6,
+  },
+  bismillahMeal: {
+    fontSize: 14,
+    color: '#D1FAE5',
+    textAlign: 'center',
+  },
+  bismillahMarka: {
+    marginTop: 28,
+    fontSize: 18,
+    color: '#E0B43C',
+    fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
+    fontStyle: 'italic',
+    letterSpacing: 1.4,
+  },
   sadeIcerikBosluk: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 32 },
   sadeUstBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 },
   sadeTarihMetni: { fontSize: 12, fontWeight: '500', marginTop: 2, letterSpacing: 0.3 },
@@ -1737,7 +2594,15 @@ const styles = StyleSheet.create({
   sadeKartBaslik: { fontSize: 18, fontWeight: '700', marginTop: 6, marginBottom: 8 },
   sadeOkunus: { fontStyle: 'italic', marginBottom: 8, lineHeight: 21 },
   sadeAnlam: { lineHeight: 22 },
-  // Ortak Stiller
+  vecizeBugunMetin: {
+    fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
+    fontStyle: 'italic',
+    marginTop: 8,
+  },
+  vecizeListeMetin: {
+    fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
+    marginTop: 6,
+  },
   ustBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
   sanatliMarkaSatir: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   sanatliSus: { fontSize: 14, fontWeight: '700' },
@@ -1761,7 +2626,7 @@ const styles = StyleSheet.create({
   arapcaMetin: { fontSize: 21, textAlign: 'right', lineHeight: 34, marginVertical: 8, fontWeight: '600' },
   okunusMetin: { fontSize: 14, fontStyle: 'italic', marginBottom: 6, lineHeight: 20 },
   anlamMetin: { fontSize: 14, lineHeight: 21 },
-  hikayeMetin: { fontSize: 15, lineHeight: 24 },
+  hikayeMetin: { fontSize: 15, lineHeight: 25 },
   faziletKutu: { padding: 10, borderRadius: 10, marginTop: 10 },
   faziletMetin: { fontSize: 13, lineHeight: 19 },
   kartAltSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 12 },
@@ -1783,11 +2648,11 @@ const styles = StyleSheet.create({
   bolumSeciciYazi: { fontSize: 13, fontWeight: '700' },
   aramaKutusu: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, fontSize: 14, marginBottom: 10 },
   filtreSatiri: { flexDirection: 'row', gap: 10, marginBottom: 14 },
-  filtreButon: { paddingVertical: 7, paddingHorizontal: 16, borderRadius: 20, borderWidth: 1 },
+  filtreButon: { paddingVertical: 7, paddingHorizontal: 14, borderRadius: 20, borderWidth: 1 },
   geriButonu: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-  altMenu: { flexDirection: 'row', borderTopWidth: 1, paddingVertical: 8 },
+  altMenu: { flexDirection: 'row', borderTopWidth: 1, paddingVertical: 8, paddingHorizontal: 2 },
   sekmeButon: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  sekmeYazi: { fontSize: 10, fontWeight: '700', marginTop: 3 },
+  sekmeYazi: { fontSize: 9, fontWeight: '700', marginTop: 3 },
   modalArkaPlan: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'flex-end' },
   modalKutu: { borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, borderTopWidth: 2 },
   modalBaslikSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
