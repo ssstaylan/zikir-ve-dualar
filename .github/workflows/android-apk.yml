@@ -22,22 +22,20 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Android SDK Lisanslarını Onayla
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-
-      - name: Expo ve EAS CLI Kurulumu
-        run: npm install -g eas-cli
-
       - name: Bağımlılıkları Yükle
-        run: npm install
+        run: npm install --legacy-peer-deps
 
-      - name: APK Derle (GitHub Sunucusu)
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: eas build --platform android --profile preview --local --non-interactive --output=./app-release.apk
+      - name: Android Projesini Oluştur (Prebuild)
+        run: npx expo prebuild --platform android --non-interactive
+
+      - name: APK Derle (Gradle Release)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
 
       - name: APK Dosyasını Yükle
         uses: actions/upload-artifact@v4
         with:
           name: Maneviyat-APK
-          path: ./app-release.apk
+          path: android/app/build/outputs/apk/release/app-release.apk
