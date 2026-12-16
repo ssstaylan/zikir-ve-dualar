@@ -89,74 +89,26 @@ const ISLAM_KAHRAMANLARI = [
   },
   {
     id: 'kah_2',
-    isim: 'Selâhaddîn-i Eyyûbî (rh.a.)',
-    unvan: 'Kudüs Fâtihi • Hâdimü’l-Haremeyn',
-    donem: 'Kürt İslam Kahramanı (1137–1193)',
+    isim: 'Osman Gazi (rh.a.)',
+    unvan: 'Gâzi-i Nâmdâr • İ’lâ-yı Kelimetullâh Mücahidi',
+    donem: 'Osmanlı İslam Kahramanı (1258–1326)',
     gorselIndex: 1,
-    ozet: '88 yıllık Haçlı esaretinin ardından Mescid-i Aksâ’yı tek damla masum kanı dökmeden İslam’a kavuşturan adalet, ilim ve cihad önderi.',
+    ozet: 'Kur’an-ı Kerim’e duyduğu derin hürmetle altı asırlık İslam medeniyetinin temelini atan, adalet ve fütüvvet ahlâkının kurucu önderi.',
     hikaye:
-      'Tikrit’te dindar ve ilme hürmetkâr bir Kürt ailesinde dünyaya gelen Selâhaddîn-i Eyyûbî, çocukluğundan itibaren Kur’an-ı Kerim, hadis, fıkıh ve tarih ilimleriyle yetişti. O, kılıcından önce gönülleri fetheden bir mümin, ümmetin dağınıklığını birleştirmeyi hayat gayesi edinen bir dava adamıydı. Kudüs’ün Haçlı işgali altında bulunması onun uykularını kaçırıyor; kendisine "Neden hiç gülmüyorsunuz?" diye soranlara: "Mescid-i Aksâ esaret altındayken ben nasıl gülebilirim?" cevabını veriyordu.\n\n' +
-      'Önce Mısır ve Şam’daki tefrikaları ortadan kaldırıp İslam birliğini tesis etti; medreseler ve vakıflar kurarak nesilleri ilimle diriltti. 1187 yılında Hittîn Meydanı’nda Haçlı ordularını bozguna uğrattı ve aynı yıl Miraç Gecesi’nin yıldönümünde (27 Receb) Kudüs-i Şerîf’i yeniden İslam beldesi kıldı. Haçlılar 88 yıl önce şehre girdiklerinde on binlerce Müslümanı katletmişken, Sultan Selâhaddîn şehre girdiğinde Peygamber ahlâkıyla genel af ilan etti; fidyesini ödeyemeyen yoksul Hristiyanların fidyesini kendi hazinesinden ödedi.\n\n' +
-      'Koca bir İslam coğrafyasına hükmettiği halde vefat ettiğinde şahsî mirası olarak geride yalnızca bir dinar ve kırk yedi dirhem gümüş çıktı; cenaze masrafları bile borç alınarak karşılandı. Bütün servetini Allah yolunda infak eden bu büyük Kürt kumandanı, İslam’ın adalet ve merhamet medeniyetini tüm dünyaya ispat etmiştir.',
+      'Söğüt ve Domaniç yaylalarında İslam’ın gaza ruhuyla yetişen Osman Gazi, hocası Şeyh Edebâli’nin dergâhında Kur’an ve Sünnet edebiyle yoğruldu. Rivayet olunur ki Edebâli’nin misafirhanesinde kaldığı gece, odada bulunan Kur’an-ı Kerim’e hürmetsizlik olmasın diye sabaha kadar uyumayıp ayakta bekledi; bu derin saygısı üzerine kendisine kıyamete kadar sürecek büyük bir İslam hizmetinin müjdesi verildi.\n\n' +
+      'Osman Gazi’nin tek gayesi toprak kazanmak değil, Allah’ın adını yüceltmek (İ’lâ-yı Kelimetullâh) ve mazlumlara adalet götürmekti. Pazar yerinde haklı olan gayrimüslim bir tüccarın hakkını kendi tebaasına karşı tereddütsüz koruması, Anadolu’daki halkların gönüllü olarak İslam adaletine sığınmasını sağladı.\n\n' +
+      'Vefat ederken oğlu Orhan Gazi’ye bıraktığı şu vasiyet, İslam devlet ahlâkının özüdür: "Oğul! Din işlerini her şeyden üstün tut. Âlimleri koru, adaletten asla ayrılma ve ordunu daima Allah yolunda hazır tut."',
     kaynaklar: [
-      { eser: 'en-Nevâdirü’s-Sultâniyye', yazar: 'Bahâeddin İbn Şeddâd' },
-      { eser: 'el-Kâmil fi’t-Târîh', yazar: 'İbnü’l-Esîr' }
+      { eser: 'Tevârîh-i Âl-i Osmân', yazar: 'Âşıkpaşazâde' },
+      { eser: 'Tâcü’t-Tevârîh', yazar: 'Hoca Sâdeddin Efendi' }
     ]
   },
   {
     id: 'kah_3',
-    isim: 'Sultan Muhammed Alparslan (rh.a.)',
-    unvan: 'Ebü’l-Feth • İslam’ın Muzaffer Sultanı',
-    donem: 'Türk İslam Kahramanı (1029–1072)',
-    gorselIndex: 2,
-    ozet: 'Malazgirt Ovası’nda beyaz kefenini giyerek ordusuna cuma namazı kıldıran, Anadolu’yu ebedî İslam yurdu haline getiren büyük hükümdar.',
-    hikaye:
-      'Büyük Selçuklu Devleti’nin ikinci sultanı Muhammed Alparslan, ömrünü İslam beldelerini korumaya, Ehl-i Sünnet inancını ihya etmeye ve Anadolu’yu İslam nuruyla tanıştırmaya adadı. Bağdat’taki Abbâsî Halifesi’nin en büyük hâmisi olarak İslam dünyasının birliğini sağladı.\n\n' +
-      '26 Ağustos 1071 Cuma günü, kendisinden katbekat kalabalık Bizans ordusuyla Malazgirt Ovası’nda karşı karşıya geldiğinde, zaferin yalnızca Allah’ın yardımıyla geleceğine olan tam teslimiyetiyle tarihe altın harflerle kazınan o meşhur sahneyi yaşattı. Atından indi, yüzünü toprağa sürerek Rabbine niyazda bulundu. Üzerine beyaz bir elbise giyip atının kuyruğunu kendi eliyle bağladı ve askerlerine şöyle seslendi: "Ey askerlerim! Eğer şehit olursam bu beyaz elbise kefenim olsun. Burada Allah’tan başka bir sultan yoktur; emir ve kader bütünüyle O’nun elindedir. Benimle gelmek isteyenler gelsin, istemeyenler serbestçe geri dönsün."\n\n' +
-      'Cuma vaktinde bütün İslam âleminin minberlerinde kendileri için dua edildiğini hatırlatarak ordusuna imam olup cuma namazını kıldırdı ve tekbirlerle hücuma geçti. Esir alınan Bizans İmparatoru Romanos Diogenes’e bile bir hükümdara yakışır merhamet ve alicenaplıkla muamele ederek İslam ahlâkının zirvesini gösterdi.',
-    kaynaklar: [
-      { eser: 'Ahbârü’d-Devleti’s-Selçukiyye', yazar: 'Sadrüddîn el-Hüseynî' },
-      { eser: 'el-Muntazam fî Târîhi’l-Mülûk ve’l-Ümem', yazar: 'İbnü’l-Cevzî' }
-    ]
-  },
-  {
-    id: 'kah_4',
-    isim: 'Hz. Hâlid bin Velîd (r.a.)',
-    unvan: 'Seyfullâh • Allah’ın Kınından Çekilmiş Kılıcı',
-    donem: 'Asr-ı Saâdet (Sahâbe)',
-    gorselIndex: 3,
-    ozet: 'Girdiği hiçbir savaşı kaybetmeyen, kılıcını ve askeri dehasını İslam’ın hizmetine vakfeden ve şehadet özlemiyle yaşayan büyük kumandan.',
-    hikaye:
-      'Mekke’nin en seçkin süvarilerinden biri olan Hâlid bin Velîd, hakikati arayan samimi bir kalple Medine’ye gelerek Peygamber Efendimizin (s.a.v.) huzurunda şehadet getirdi. İslam’la şereflendikten kısa bir süre sonra Mûte Gazvesi’ne katıldı. Üç büyük kumandan peş peşe şehit düşüp İslam sancağı yere düşmek üzereyken sancağı devraldı; o gün elinde tam dokuz kılıç kırıldı ve üç bin kişilik İslam ordusunu yüz bin kişilik Bizans ordusunun kuşatmasından ustalıkla kurtardı. Efendimiz (s.a.v.) o gün ona "Seyfullâh (Allah’ın Kılıcı)" unvanını verdi.\n\n' +
-      'Hz. Ebû Bekir ve Hz. Ömer dönemlerinde hem Irak hem de Şam cephelerinde İslam ordularına komuta etti. Yermük Meydanı’nda kendilerinden dört kat büyük Bizans ordusunu dağıtırken, bir yandan da İslam’ın savaş hukukunu titizlikle uyguladı: "Çocuklara, kadınlara, yaşlılara, ibadethanelerine çekilmiş din adamlarına ve ekili tarlalara asla dokunmayın" emrini ordusuna düstur kıldı.\n\n' +
-      'Hz. Ömer (r.a.) tarafından başkomutanlık görevinden alınıp sıradan bir nefer olarak safa geçmesi istendiğinde zerrece nefsine kapılmadan: "Ben Ömer için değil, Ömer’in Rabbi olan Allah için savaşıyorum" diyerek sancağın altında çarpışmaya devam etti. Vücudunda kılıç ve mızrak darbesi almamış bir karış yer kalmadığı halde yatağında vefat ederken gözyaşları içinde Allah yolunda şehit olma arzusunu dile getirmesi, ümmete ihlâs ve teslimiyet dersi olarak miras kaldı.',
-    kaynaklar: [
-      { eser: 'el-Bidâye ve’n-Nihâye', yazar: 'İbn Kesîr' },
-      { eser: 'Siyeru A’lâmi’n-Nübelâ', yazar: 'İmam Zehebî' }
-    ]
-  },
-  {
-    id: 'kah_5',
-    isim: 'Bediüzzaman Said Nursî (rh.a.)',
-    unvan: 'Asrın İman Mücahidi • Üstad',
-    donem: 'Kürt İslam Âlimi (1878–1960)',
-    gorselIndex: 0,
-    ozet: 'Bütün ömrünü iman hakikatlerini ispat etmeye adayan, cephede at sırtında Kur’an tefsiri yazan ve zindanları medreseye çeviren ilim kahramanı.',
-    hikaye:
-      'Bitlis’in Hizan kazasına bağlı Nurs köyünde doğan Said Nursî, genç yaşta gösterdiği olağanüstü ilmi dirayet ve hafıza gücüyle âlimler tarafından "Bediüzzaman (Zamanın Harikası)" unvanıyla anıldı. O, bütün hayatını tek bir gayeye vakfetti: İman esaslarını akıl, ilim ve Kur’an nuruyla ispat ederek ümmetin imanını kurtarmak.\n\n' +
-      'Birinci Dünya Savaşı’nda talebelerinden oluşan gönüllü milis alayıyla Kafkas Cephesi’nde ön saflarda çarpıştı. En şiddetli top ateşleri altında dahi ilim ve tefekkürden kopmadı; "İşârâtü’l-İ’câz" adlı Kur’an tefsirini at sırtında, siperlerde kâtibine yazdırdı. Bitlis savunmasında yaralanıp Ruslara esir düştüğünde bile izzet-i İslâmiyeden asla taviz vermedi; esir kampında Rus başkumandanının önünde ayağa kalkmayarak: "Ben bir Müslüman âlimiyim, imanı olan bir kimse imansız birinin önünde eğilmez" diyerek iman vakârını sergiledi.\n\n' +
-      'Hayatının geri kalanında Barla, Kastamonu, Emirdağ ve Isparta’da sürgünler, mahkemeler ve zindanlarla imtihan edildi. Zehirlenmelere ve ağır baskılara rağmen kalemiyle Risale-i Nur Külliyatı’nı telif ederek milyonlarca insanın imanının kurtulmasına vesile oldu. Vefat ettiğinde dünyalık olarak yalnızca bir cübbe, bir sarık, bir seccade ve birkaç şahsî eşya bırakarak tam bir istiğna ve zühd örneği sergiledi.',
-    kaynaklar: [
-      { eser: 'Tarihçe-i Hayat', yazar: 'Bediüzzaman Said Nursî' },
-      { eser: 'Mektubat & Lem’alar', yazar: 'Bediüzzaman Said Nursî' }
-    ]
-  },
-  {
-    id: 'kah_6',
     isim: 'Fâtih Sultan Mehmed Han (rh.a.)',
     unvan: 'Ebü’l-Feth • Peygamber Müjdesine Mazhar Sultan',
-    donem: 'Türk İslam Kahramanı (1432–1481)',
-    gorselIndex: 1,
+    donem: 'Osmanlı İslam Kahramanı (1432–1481)',
+    gorselIndex: 2,
     ozet: 'Peygamber Efendimizin (s.a.v.) "Ne güzel kumandan, ne güzel ordu" övgüsüne erişen, çağ açıp çağ kapatan âlim ve âdil İslam hükümdarı.',
     hikaye:
       'Henüz çocuk yaşta hocası Akşemseddin’in terbiyesinde Kur’an, hadis, fıkıh, matematik ve mühendislik ilimleriyle yetişen Sultan İkinci Mehmed, kalbine tek bir hedef nakşetmişti: Peygamber Efendimizin (s.a.v.) "İstanbul elbette fethedilecektir; onu fetheden kumandan ne güzel kumandan ve o ordu ne güzel ordudur" hadis-i şerifindeki müjdeye nail olmak.\n\n' +
@@ -168,7 +120,118 @@ const ISLAM_KAHRAMANLARI = [
     ]
   },
   {
+    id: 'kah_4',
+    isim: 'Yavuz Sultan Selim Han (rh.a.)',
+    unvan: 'Hâdimü’l-Haremeyni’ş-Şerîfeyn • Mukaddes Emanetlerin Hâmisi',
+    donem: 'Osmanlı İslam Kahramanı (1470–1520)',
+    gorselIndex: 3,
+    ozet: 'Mekke ve Medine’nin hâkimi değil "hizmetkârı" olmayı en büyük şeref sayan, İslam dünyasını tek sancak altında toplayan büyük sultan.',
+    hikaye:
+      'Ömrünü İslam dünyasındaki parçalanmışlığı gidermeye ve mukaddes toprakları dış tehditlerden korumaya adayan Yavuz Sultan Selim, sekiz yıllık kısa saltanatına asırlara sığacak İslam hizmetleri sığdırdı. Mercidâbık ve Ridâniye seferleriyle Şam, Kudüs, Mısır ve Hicaz topraklarını Osmanlı himayesine alarak İslam birliğini sağladı.\n\n' +
+      'Mısır’ın fethinden sonra hutbede hatip kendisinden "Hâkimü’l-Haremeyn (Mekke ve Medine’nin Hâkimi)" diye bahsedince, Sultan Selim gözyaşları içinde ayağa kalkıp müdahale etti: "Hayır! Hâkimü’l-Haremeyn değil, Hâdimü’l-Haremeyn (Mekke ve Medine’nin Hizmetkârı) deyin!" diyerek üzerindeki değerli kaftanı çıkarıp hatibe hediye etti. Peygamber Efendimizin beldesine hizmetkâr olmayı cihan sultanlığından üstün tuttu.\n\n' +
+      'Kudüs’e girdiğinde Mescid-i Aksâ ve Kubbetü’s-Sahra’da şükür namazı kıldı, yüzlerce kandil yaktırarak bölgedeki fakirlere büyük sadakalar dağıttı. Mukaddes Emanetleri İstanbul’a getirerek Topkapı Sarayı’nda kırk hafızın gece gündüz hiç durmadan Kur’an-ı Kerim okuyacağı Hırka-i Saâdet Dairesi’ni kurdu.',
+    kaynaklar: [
+      { eser: 'Selimnâme', yazar: 'İdrîs-i Bitlisî' },
+      { eser: 'Tâcü’t-Tevârîh', yazar: 'Hoca Sâdeddin Efendi' }
+    ]
+  },
+  {
+    id: 'kah_5',
+    isim: 'Sultan II. Abdülhamid Han (rh.a.)',
+    unvan: 'Ulu Hakan • İttihâd-ı İslâm Müdafii',
+    donem: 'Osmanlı İslam Kahramanı (1842–1918)',
+    gorselIndex: 0,
+    ozet: 'En zorlu kuşatma yıllarında dahi Filistin’den tek karış toprak vermeyen, Müslümanların Kâbe’ye ulaşması için Hicaz Demiryolu’nu inşa ettiren sultan.',
+    hikaye:
+      'İslam dünyasının sömürgeci güçler tarafından kuşatıldığı bir dönemde tahta çıkan Sultan II. Abdülhamid Han, 33 yıl boyunca ümmetin birliği (İttihâd-ı İslâm) ve mukaddes beldelerin korunması için eşsiz bir dirayetle mücadele etti. Siyonist liderlerin Osmanlı’nın tüm dış borçlarını ödeme karşılığında Filistin’den toprak istemeleri üzerine: "Ben bir karış dahi olsa vatan toprağını satmam; zira bu vatan bana değil milletime ve ümmetime aittir" diyerek tarihi red cevabını verdi.\n\n' +
+      'Bütün İslam âleminden toplanan bağışlarla İstanbul’dan Medine-i Münevvere’ye kadar uzanan Hicaz Demiryolu’nu inşa ettirdi. Peygamber Efendimizin (s.a.v.) ruhaniyeti rahatsız olmasın diye Medine’ye yaklaşıldığında rayların altına keçe döşetmesi, onun Resûlullah’a olan ince edebinin ve derin muhabbetinin en güzel örneğidir.\n\n' +
+      'Hayatı boyunca abdestsiz yere basmayan, devlet evraklarını besmeleyle imzalayan ve tahttan indirildikten sonra dahi sabır ve tevekkülden ayrılmayan vakur bir İslam büyüğü olarak ömrünü tamamladı.',
+    kaynaklar: [
+      { eser: 'Siyâsî Hâtıratım', yazar: 'Sultan II. Abdülhamid Han' },
+      { eser: 'İslam Ansiklopedisi', yazar: 'TDV', detay: 'Abdülhamid II Maddesi' }
+    ]
+  },
+  {
+    id: 'kah_6',
+    isim: 'Sultan Muhammed Alparslan (rh.a.)',
+    unvan: 'Ebü’l-Feth • Anadolu’nun Kapılarını İslam’a Açan Sultan',
+    donem: 'Anadolu & Türkiye İslam Tarihi (1029–1072)',
+    gorselIndex: 1,
+    ozet: 'Malazgirt Ovası’nda beyaz kefenini giyerek ordusuna cuma namazı kıldıran, Anadolu’yu ebedî İslam yurdu haline getiren büyük hükümdar.',
+    hikaye:
+      'Büyük Selçuklu Devleti’nin ikinci sultanı Muhammed Alparslan, ömrünü İslam beldelerini korumaya, Ehl-i Sünnet inancını ihya etmeye ve Anadolu’yu İslam nuruyla tanıştırmaya adadı. Bağdat’taki Abbâsî Halifesi’nin en büyük hâmisi olarak İslam dünyasının birliğini sağladı.\n\n' +
+      '26 Ağustos 1071 Cuma günü, kendisinden katbekat kalabalık Bizans ordusuyla Malazgirt Ovası’nda karşı karşıya geldiğinde, zaferin yalnızca Allah’ın yardımıyla geleceğine olan tam teslimiyetiyle tarihe altın harflerle kazınan o meşhur sahneyi yaşattı. Atından indi, yüzünü toprağa sürerek Rabbine niyazda bulundu. Üzerine beyaz bir elbise giyip atının kuyruğunu kendi eliyle bağladı ve askerlerine şöyle seslendi: "Ey askerlerim! Eğer şehit olursam bu beyaz elbise kefenim olsun. Burada Allah’tan başka bir sultan yoktur; emir ve kader bütünüyle O’nun elindedir. Benimle gelmek isteyenler gelsin, istemeyenler serbestçe geri dönsün."\n\n' +
+      'Cuma vaktinde bütün İslam âleminin minberlerinde kendileri için dua edildiğini hatırlatarak ordusuna imam olup cuma namazını kıldırdı ve tekbirlerle hücuma geçti. Esir alınan Bizans İmparatoru Romanos Diogenes’e bile bir hükümdara yakışır merhamet ve alicenaplıkla muamele ederek İslam ahlâkının zirvesini gösterdi.',
+    kaynaklar: [
+      { eser: 'Ahbârü’d-Devleti’s-Selçukiyye', yazar: 'Sadrüddîn el-Hüseynî' },
+      { eser: 'el-Muntazam fî Târîhi’l-Mülûk ve’l-Ümem', yazar: 'İbnü’l-Cevzî' }
+    ]
+  },
+  {
     id: 'kah_7',
+    isim: 'Bediüzzaman Said Nursî (rh.a.)',
+    unvan: 'Asrın İman Mücahidi • Üstad',
+    donem: 'Anadolu & Türkiye İslam Tarihi (1878–1960)',
+    gorselIndex: 2,
+    ozet: 'Bütün ömrünü iman hakikatlerini ispat etmeye adayan, cephede at sırtında Kur’an tefsiri yazan ve zindanları medreseye çeviren ilim kahramanı.',
+    hikaye:
+      'Bitlis’in Nurs köyünde dünyaya gelen Said Nursî, genç yaşta gösterdiği olağanüstü ilmi dirayet ve hafıza gücüyle âlimler tarafından "Bediüzzaman (Zamanın Harikası)" unvanıyla anıldı. O, bütün hayatını tek bir gayeye vakfetti: İman esaslarını akıl, ilim ve Kur’an nuruyla ispat ederek ümmetin imanını kurtarmak.\n\n' +
+      'Birinci Dünya Savaşı’nda talebelerinden oluşan gönüllü milis alayıyla Kafkas Cephesi’nde ön saflarda çarpıştı. En şiddetli top ateşleri altında dahi ilim ve tefekkürden kopmadı; "İşârâtü’l-İ’câz" adlı Kur’an tefsirini at sırtında, siperlerde kâtibine yazdırdı. Bitlis savunmasında yaralanıp esir düştüğünde bile izzet-i İslâmiyeden asla taviz vermedi; esir kampında işgalci kumandanın önünde ayağa kalkmayarak: "Ben bir Müslüman âlimiyim, imanı olan bir kimse imansız birinin önünde eğilmez" diyerek iman vakârını sergiledi.\n\n' +
+      'Hayatının geri kalanında Barla, Kastamonu, Emirdağ ve Isparta’da sürgünler, mahkemeler ve zindanlarla imtihan edildi. Ağır baskılara rağmen kalemiyle Risale-i Nur Külliyatı’nı telif ederek milyonlarca insanın imanının kurtulmasına vesile oldu. Vefat ettiğinde dünyalık olarak yalnızca bir cübbe, bir sarık, bir seccade ve birkaç şahsî eşya bırakarak tam bir istiğna ve zühd örneği sergiledi.',
+    kaynaklar: [
+      { eser: 'Tarihçe-i Hayat', yazar: 'Bediüzzaman Said Nursî' },
+      { eser: 'Mektubat & Lem’alar', yazar: 'Bediüzzaman Said Nursî' }
+    ]
+  },
+  {
+    id: 'kah_8',
+    isim: 'Sütçü İmam & Nene Hatun (rh.a.)',
+    unvan: 'Anadolu’nun İman ve İffet Kahramanları',
+    donem: 'Anadolu & Türkiye İslam Tarihi (Millî Mücadele)',
+    gorselIndex: 3,
+    ozet: 'Ezan, Kur’an ve Müslüman iffetine uzanan ellere karşı "Önce dinim ve namusum" diyerek iman ateşini yakan Anadolu kahramanları.',
+    hikaye:
+      'Anadolu’nun dört bir yanı işgal altındayken, milletin direnişini ateşleyen kıvılcım doğrudan İslam izzeti ve mukaddesat sevgisiydi. Kahramanmaraş’ta Uzunoluk Camii önünde hamamdan çıkan Müslüman kadınların peçelerine uzanan işgal askerlerine karşı, hayatını süt satarak kazanan mütevazı âlim Sütçü İmam ilk kurşunu sıkarak İslam beldesinde iffete dokunulamayacağını ilan etti. Bu iman kıvılcımı, Ulu Camii’de Rıdvan Hoca’nın "Kalesinde düşman bayrağı dalgalanan bir memlekette cuma namazı kılınmaz!" hutbesiyle birleşerek şehri işgalden kurtardı.\n\n' +
+      'Erzurum’da ise Aziziye Tabyası düşman eline geçtiğinde, henüz 20 yaşında bir anne olan Nene Hatun, beşikteki üç aylık evladını Allah’a emanet edip: "Yavrum anasız büyür ama vatansız ve ezansız büyüyemez" diyerek elinde baltayla tabyalara koştu. Onların bu sarsılmaz imanı, vatan sevgisinin imandan geldiğinin en canlı şahididir.',
+    kaynaklar: [
+      { eser: 'İstiklâl Harbi’nde Maraş ve Erzurum', yazar: 'Genelkurmay Askerî Tarih Arşivi' },
+      { eser: 'İslam Ansiklopedisi', yazar: 'TDV', detay: 'Sütçü İmam & Aziziye Savunması' }
+    ]
+  },
+  {
+    id: 'kah_9',
+    isim: 'Selâhaddîn-i Eyyûbî (rh.a.)',
+    unvan: 'Kudüs Fâtihi • Hâdimü’l-Haremeyn',
+    donem: 'İslam Tarihi (1137–1193)',
+    gorselIndex: 0,
+    ozet: '88 yıllık Haçlı esaretinin ardından Mescid-i Aksâ’yı tek damla masum kanı dökmeden İslam’a kavuşturan adalet, ilim ve cihad önderi.',
+    hikaye:
+      'Tikrit’te dindar ve ilme hürmetkâr bir ailede dünyaya gelen Selâhaddîn-i Eyyûbî, çocukluğundan itibaren Kur’an-ı Kerim, hadis, fıkıh ve tarih ilimleriyle yetişti. O, kılıcından önce gönülleri fetheden bir mümin, ümmetin dağınıklığını birleştirmeyi hayat gayesi edinen bir dava adamıydı. Kudüs’ün Haçlı işgali altında bulunması onun uykularını kaçırıyor; kendisine "Neden hiç gülmüyorsunuz?" diye soranlara: "Mescid-i Aksâ esaret altındayken ben nasıl gülebilirim?" cevabını veriyordu.\n\n' +
+      'Önce Mısır ve Şam’daki tefrikaları ortadan kaldırıp İslam birliğini tesis etti; medreseler ve vakıflar kurarak nesilleri ilimle diriltti. 1187 yılında Hittîn Meydanı’nda Haçlı ordularını bozguna uğrattı ve aynı yıl Miraç Gecesi’nin yıldönümünde (27 Receb) Kudüs-i Şerîf’i yeniden İslam beldesi kıldı. Haçlılar 88 yıl önce şehre girdiklerinde on binlerce Müslümanı katletmişken, Sultan Selâhaddîn şehre girdiğinde Peygamber ahlâkıyla genel af ilan etti; fidyesini ödeyemeyen yoksul Hristiyanların fidyesini kendi hazinesinden ödedi.\n\n' +
+      'Koca bir İslam coğrafyasına hükmettiği halde vefat ettiğinde şahsî mirası olarak geride yalnızca bir dinar ve kırk yedi dirhem gümüş çıktı; cenaze masrafları bile borç alınarak karşılandı. Bütün servetini Allah yolunda infak eden bu büyük İslam kumandanı, İslam’ın adalet ve merhamet medeniyetini tüm dünyaya ispat etmiştir.',
+    kaynaklar: [
+      { eser: 'en-Nevâdirü’s-Sultâniyye', yazar: 'Bahâeddin İbn Şeddâd' },
+      { eser: 'el-Kâmil fi’t-Târîh', yazar: 'İbnü’l-Esîr' }
+    ]
+  },
+  {
+    id: 'kah_10',
+    isim: 'Hz. Hâlid bin Velîd (r.a.)',
+    unvan: 'Seyfullâh • Allah’ın Kınından Çekilmiş Kılıcı',
+    donem: 'Asr-ı Saâdet (Sahâbe)',
+    gorselIndex: 1,
+    ozet: 'Girdiği hiçbir savaşı kaybetmeyen, kılıcını ve askeri dehasını İslam’ın hizmetine vakfeden ve şehadet özlemiyle yaşayan büyük kumandan.',
+    hikaye:
+      'Mekke’nin en seçkin süvarilerinden biri olan Hâlid bin Velîd, hakikati arayan samimi bir kalple Medine’ye gelerek Peygamber Efendimizin (s.a.v.) huzurunda şehadet getirdi. İslam’la şereflendikten kısa bir süre sonra Mûte Gazvesi’ne katıldı. Üç büyük kumandan peş peşe şehit düşüp İslam sancağı yere düşmek üzereyken sancağı devraldı; o gün elinde tam dokuz kılıç kırıldı ve üç bin kişilik İslam ordusunu yüz bin kişilik Bizans ordusunun kuşatmasından ustalıkla kurtardı. Efendimiz (s.a.v.) o gün ona "Seyfullâh (Allah’ın Kılıcı)" unvanını verdi.\n\n' +
+      'Hz. Ebû Bekir ve Hz. Ömer dönemlerinde hem Irak hem de Şam cephelerinde İslam ordularına komuta etti. Yermük Meydanı’nda kendilerinden dört kat büyük Bizans ordusunu dağıtırken, bir yandan da İslam’ın savaş hukukunu titizlikle uyguladı: "Çocuklara, kadınlara, yaşlılara, ibadethanelerine çekilmiş din adamlarına ve ekili tarlalara asla dokunmayın" emrini ordusuna düstur kıldı.\n\n' +
+      'Hz. Ömer (r.a.) tarafından başkomutanlık görevinden alınıp sıradan bir nefer olarak safa geçmesi istendiğinde zerrece nefsine kapılmadan: "Ben Ömer için değil, Ömer’in Rabbi olan Allah için savaşıyorum" diyerek sancağın altında çarpışmaya devam etti. Vücudunda kılıç ve mızrak darbesi almamış bir karış yer kalmadığı halde yatağında vefat ederken gözyaşları içinde Allah yolunda şehit olma arzusunu dile getirmesi, ümmete ihlâs ve teslimiyet dersi olarak miras kaldı.',
+    kaynaklar: [
+      { eser: 'el-Bidâye ve’n-Nihâye', yazar: 'İbn Kesîr' },
+      { eser: 'Siyeru A’lâmi’n-Nübelâ', yazar: 'İmam Zehebî' }
+    ]
+  },
+  {
+    id: 'kah_11',
     isim: 'Hz. Mus’ab bin Umeyr (r.a.)',
     unvan: 'İslam’ın İlk Muallimi • Safîrü’l-İslâm',
     donem: 'Asr-ı Saâdet (Sahâbe)',
@@ -184,7 +247,7 @@ const ISLAM_KAHRAMANLARI = [
     ]
   },
   {
-    id: 'kah_8',
+    id: 'kah_12',
     isim: 'Hz. Bilâl-i Habeşî (r.a.)',
     unvan: 'Müezzin-i Resûl • Tevhid Sabrının Sembolü',
     donem: 'Asr-ı Saâdet (Sahâbe)',
@@ -200,10 +263,10 @@ const ISLAM_KAHRAMANLARI = [
     ]
   },
   {
-    id: 'kah_9',
+    id: 'kah_13',
     isim: 'Hz. Nesîbe bint Kâ’b (Ümmü Umâre) (r.anhâ)',
     unvan: 'Uhud’un Zırhlı Mücahidesi',
-    donem: 'Asr-ı Saâdet (Hanım Sahâbe)',
+    donem: 'Asr-ı Saâdet (Sahâbe)',
     gorselIndex: 0,
     ozet: 'Uhud Savaşı’nda Peygamber Efendimizin (s.a.v.) etrafında etten duvar ören ve on iki ağır yara alarak İslam tarihine adını yazdıran kahraman sahâbiye.',
     hikaye:
@@ -213,53 +276,6 @@ const ISLAM_KAHRAMANLARI = [
     kaynaklar: [
       { eser: 'et-Tabakâtü’l-Kübrâ', yazar: 'İbn Sa’d', detay: 'Hanım Sahâbeler Bölümü' },
       { eser: 'Üsdü’l-Gâbe', yazar: 'İbnü’l-Esîr' }
-    ]
-  },
-  {
-    id: 'kah_10',
-    isim: 'Şeyh Şâmil (rh.a.)',
-    unvan: 'Kafkasya Kartalı • Dağıstan İmamı',
-    donem: 'Kafkas İslam Mücahidi (1797–1871)',
-    gorselIndex: 1,
-    ozet: 'Kafkasya’nın sarp dağlarında kendisinden katbekat güçlü çarlık ordularına karşı 25 yıl boyunca iman, şeriat ve hürriyet mücadelesi veren âlim kumandan.',
-    hikaye:
-      'Dağıstan’ın Gimri köyünde doğan Şeyh Şâmil, gençliğinde tefsir, hadis, fıkıh ve tasavvuf ilimlerinde derinleşmiş bir İslam âlimiydi. Kafkasya Müslümanlarının inancını ve vatanını yok etmek isteyen işgalci ordulara karşı imam seçildiğinde, dağınık kabileleri Kur’an ve Sünnet hukuku etrafında birleştirdi.\n\n' +
-      '25 yıl boyunca süren destansı cihadında, her türlü imkânsızlığa rağmen zikir, disiplin ve sarsılmaz tevekkülle ordusunu yönetti. Ahulgoh kuşatmasında defalarca yaralanmasına rağmen teslim olmadı. Yıllar süren mücadelenin ardından ümmetin kalan evlatlarının tamamen kırılmaması için silâh bıraktığında dahi düşman kumandanları onun vakârı ve ilmi karşısında saygıyla eğildi.\n\n' +
-      'Ömrünün sonunda hac farizasını yerine getirmek üzere kutsal topraklara gitti ve Medine-i Münevvere’de Peygamber Efendimizin (s.a.v.) komşuluğunda ruhunu teslim ederek Cennetü’l-Bakî’ye defnedildi.',
-    kaynaklar: [
-      { eser: 'Tarih-i Kafkasya ve Şeyh Şâmil', yazar: 'İsmail Berkok' },
-      { eser: 'İslam Ansiklopedisi', yazar: 'TDV', detay: 'Şeyh Şâmil Maddesi' }
-    ]
-  },
-  {
-    id: 'kah_11',
-    isim: 'Ömer Muhtar (rh.a.)',
-    unvan: 'Çöl Aslanı • Şeyhü’ş-Şühedâ',
-    donem: 'İslam Direniş Önderi (1858–1931)',
-    gorselIndex: 2,
-    ozet: 'İleri yaşına rağmen Kur’an muallimliğinden cihad meydanlarına yürüyen, "Biz teslim olmayız; ya kazanırız ya ölürüz" sözüyle ümmete izzet aşılayan şehit.',
-    hikaye:
-      'Libya’da Senûsî zaviyelerinde ömrünü çocuklara Kur’an-ı Kerim öğretmekle geçiren Ömer Muhtar, vatanı işgal edildiğinde 53 yaşında olmasına rağmen eline silâhını alıp cihad saflarına katıldı. Tam 20 yıl boyunca modern tanklara ve uçaklara karşı çöl şartlarında avuç içi kadar mücahitle destansı bir direniş yürüttü.\n\n' +
-      '73 yaşında yaralı olarak esir düştüğünde, işgalci kumandan ona davasından vazgeçmesi karşılığında servet ve özgürlük teklif etti. Ömer Muhtar başını dik tutarak şu tarihi cevabı verdi: "Biz asla teslim olmayız; ya kazanırız ya da ölürüz! Sizden sonraki nesillerle de savaşacağınızı unutmayın. Benim ömrüm, beni asacak olan cellâtlarımın ömründen daha uzun olacaktır."\n\n' +
-      '16 Eylül 1931 sabahı darağacına yürürken dudaklarında Fecr Sûresi’nin "Ey huzura kavuşmuş nefis! Sen O’ndan razı, O da senden razı olarak Rabbine dön" âyetleri vardı. İmanı ve vakârıyla tüm İslam âleminin gönlünde ölümsüzleşti.',
-    kaynaklar: [
-      { eser: 'Ömer Muhtar ve Libya Cihadı', yazar: 'Tâhir ez-Zâvî' },
-      { eser: 'İslam Ansiklopedisi', yazar: 'TDV', detay: 'Ömer Muhtar Maddesi' }
-    ]
-  },
-  {
-    id: 'kah_12',
-    isim: 'Sütçü İmam & Nene Hatun (rh.a.)',
-    unvan: 'Anadolu’nun İman ve İffet Kahramanları',
-    donem: 'Türk İslam Kahramanları (Millî Mücadele)',
-    gorselIndex: 3,
-    ozet: 'Ezan, Kur’an ve Müslüman iffetine uzanan ellere karşı "Önce dinim ve namusum" diyerek iman ateşini yakan Anadolu kahramanları.',
-    hikaye:
-      'Anadolu’nun dört bir yanı işgal altındayken, milletin direnişini ateşleyen kıvılcım doğrudan İslam izzeti ve mukaddesat sevgisiydi. Kahramanmaraş’ta Uzunoluk Camii önünde hamamdan çıkan Müslüman kadınların peçelerine uzanan işgal askerlerine karşı, hayatını süt satarak kazanan mütevazı âlim Sütçü İmam ilk kurşunu sıkarak İslam beldesinde iffete dokunulamayacağını ilan etti. Bu iman kıvılcımı, Ulu Camii’de Rıdvan Hoca’nın "Kalesinde düşman bayrağı dalgalanan bir memlekette cuma namazı kılınmaz!" hutbesiyle birleşerek şehri işgalden kurtardı.\n\n' +
-      'Erzurum’da ise Aziziye Tabyası düşman eline geçtiğinde, henüz 20 yaşında bir anne olan Nene Hatun, beşikteki üç aylık evladını Allah’a emanet edip: "Yavrum anasız büyür ama vatansız ve ezansız büyüyemez" diyerek elinde baltayla tabyalara koştu. Onların bu sarsılmaz imanı, vatan sevgisinin imandan geldiğinin en canlı şahididir.',
-    kaynaklar: [
-      { eser: 'İstiklâl Harbi’nde Maraş ve Erzurum', yazar: 'Genelkurmay Askerî Tarih Arşivi' },
-      { eser: 'İslam Ansiklopedisi', yazar: 'TDV', detay: 'Sütçü İmam & Aziziye Savunması' }
     ]
   }
 ];
@@ -672,7 +688,7 @@ export default function App() {
 
   const [bismillahGoster, setBismillahGoster] = useState(true);
   const fadeAnim = useRef(new Animated.Value(0)).current;
-  const slideAnim = useRef(new Animated.Value(24)).current;
+  const slideAnim = useRef(new Animated.Value(20)).current;
 
   const [yaziBoyutu, setYaziBoyutu] = useState('normal');
   const olcek = YAZI_OLCEKLERI[yaziBoyutu];
@@ -1742,7 +1758,7 @@ export default function App() {
     );
   };
 
-  // 4. VECİZELER SEKMESİ (37 HİKMETLİ SÖZ)
+  // 4. VECİZELER SEKMESİ
   const renderVecizeler = () => {
     const kategoriler = ['Tümü', 'İman & Âhiret', 'Dua & İbadet', 'Kur’ân & Sünnet', 'Hikmet & Ahlâk', 'Favoriler'];
     const filtreliVecizeler = VECIZELER.filter((v) => {
@@ -1833,7 +1849,7 @@ export default function App() {
     );
   };
 
-  // 5. İSLAM KAHRAMANLARI SEKMESİ (UZUN HİKÂYELER & SAHÂBE + KÜRT + TÜRK KAHRAMANLAR)
+  // 5. İSLAM KAHRAMANLARI SEKMESİ (SAHÂBE + OSMANLI + ANADOLU & TÜRKİYE + İSLAM TARİHİ)
   const renderKahramanlar = () => {
     if (seciliKahraman) {
       return (
@@ -1867,7 +1883,7 @@ export default function App() {
       );
     }
 
-    const kahramanKategorileri = ['Tümü', 'Sahâbe', 'Kürt İslam', 'Türk İslam', 'Cihad Önderleri'];
+    const kahramanKategorileri = ['Tümü', 'Sahâbe', 'Osmanlı', 'Anadolu & Türkiye', 'İslam Tarihi'];
     const filtreliKahramanlar = ISLAM_KAHRAMANLARI.filter((k) => {
       const aramaUyumu =
         k.isim.toLowerCase().includes(kahramanArama.toLowerCase()) ||
@@ -1876,9 +1892,9 @@ export default function App() {
       if (!aramaUyumu) return false;
       if (kahramanFiltre === 'Tümü') return true;
       if (kahramanFiltre === 'Sahâbe') return k.donem.includes('Sahâbe');
-      if (kahramanFiltre === 'Kürt İslam') return k.donem.includes('Kürt');
-      if (kahramanFiltre === 'Türk İslam') return k.donem.includes('Türk');
-      if (kahramanFiltre === 'Cihad Önderleri') return k.donem.includes('Kafkas') || k.donem.includes('Direniş');
+      if (kahramanFiltre === 'Osmanlı') return k.donem.includes('Osmanlı');
+      if (kahramanFiltre === 'Anadolu & Türkiye') return k.donem.includes('Anadolu & Türkiye');
+      if (kahramanFiltre === 'İslam Tarihi') return k.donem.startsWith('İslam Tarihi');
       return true;
     });
 
@@ -2220,7 +2236,7 @@ export default function App() {
 
       <View style={{ alignItems: 'center', marginTop: 6, marginBottom: 14 }}>
         <Text style={{ fontSize: 12, fontWeight: '700', color: renkler.altin, fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif' }}>
-          ✦ Maneviyat • Sürüm 3.2 ✦
+          ✦ Maneviyat • Sürüm 3.3 ✦
         </Text>
       </View>
     </ScrollView>
@@ -2230,40 +2246,11 @@ export default function App() {
     s.ad.toLowerCase().includes(sehirArama.toLowerCase())
   );
 
-  if (bismillahGoster) {
-    return (
-      <SafeAreaView style={styles.bismillahEkran}>
-        <StatusBar barStyle="light-content" />
-        <TouchableOpacity
-          activeOpacity={1}
-          onPress={() => setBismillahGoster(false)}
-          style={styles.bismillahDokunAlan}
-        >
-          <Animated.View
-            style={[
-              styles.bismillahCerceve,
-              {
-                opacity: fadeAnim,
-                transform: [{ translateY: slideAnim }],
-              },
-            ]}
-          >
-            <MaterialCommunityIcons name="feather" size={28} color="#E0B43C" style={{ marginBottom: 16 }} />
-            <Text style={styles.bismillahArapca}>بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</Text>
-            <View style={styles.bismillahCizgi} />
-            <Text style={styles.bismillahOkunus}>Bismillâhirrahmânirrahîm</Text>
-            <Text style={styles.bismillahMeal}>Rahmân ve Rahîm olan Allah’ın adıyla</Text>
-            <Text style={styles.bismillahMarka}>✦ Maneviyat ✦</Text>
-          </Animated.View>
-        </TouchableOpacity>
-      </SafeAreaView>
-    );
-  }
-
   return (
     <SafeAreaView style={[styles.ekran, { backgroundColor: renkler.arkaPlan }]}>
-      <StatusBar barStyle={aktifTemaAdi === 'light' ? 'dark-content' : 'light-content'} />
+      <StatusBar barStyle={bismillahGoster ? 'light-content' : (aktifTemaAdi === 'light' ? 'dark-content' : 'light-content')} />
 
+      {/* Ana Uygulama Ekranı (Açılışta Silüet Olarak Arka Planda Görünür) */}
       <View style={{ flex: 1 }}>
         {aktifSekme === 'bugun' && renderBugun()}
         {aktifSekme === 'zikirler' && renderZikirler()}
@@ -2517,6 +2504,28 @@ export default function App() {
           );
         })}
       </View>
+
+      {/* AÇILIŞ KATMANI: ARKA PLANDA UYGULAMA SİLÜETİ + ALTTA SADECE ARAPÇA BİSMİLLAH */}
+      {bismillahGoster ? (
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={() => setBismillahGoster(false)}
+          style={styles.bismillahSiluetKatman}
+        >
+          <Animated.View
+            style={[
+              styles.bismillahAltKutu,
+              {
+                opacity: fadeAnim,
+                transform: [{ translateY: slideAnim }],
+              },
+            ]}
+          >
+            <MaterialCommunityIcons name="feather" size={24} color="#E0B43C" style={{ marginBottom: 10 }} />
+            <Text style={styles.bismillahSadeceArapca}>بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</Text>
+          </Animated.View>
+        </TouchableOpacity>
+      ) : null}
     </SafeAreaView>
   );
 }
@@ -2524,62 +2533,32 @@ export default function App() {
 const styles = StyleSheet.create({
   ekran: { flex: 1, paddingTop: Platform.OS === 'android' ? 28 : 0 },
   icerikBosluk: { padding: 16, paddingBottom: 32 },
-  bismillahEkran: {
-    flex: 1,
-    backgroundColor: '#0D261C',
-    justifyContent: 'center',
+  // Açılış Silüet + Sadece Arapça Bismillah Katmanı
+  bismillahSiluetKatman: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(10, 26, 19, 0.84)',
+    justifyContent: 'flex-end',
     alignItems: 'center',
+    paddingHorizontal: 22,
+    paddingBottom: 68,
+    zIndex: 99,
   },
-  bismillahDokunAlan: {
-    flex: 1,
+  bismillahAltKutu: {
     width: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 28,
-  },
-  bismillahCerceve: {
-    width: '100%',
-    paddingVertical: 42,
-    paddingHorizontal: 24,
-    borderRadius: 24,
+    paddingVertical: 26,
+    paddingHorizontal: 20,
+    borderRadius: 22,
     borderWidth: 1.5,
     borderColor: '#C59B27',
-    backgroundColor: '#133326',
+    backgroundColor: 'rgba(19, 51, 38, 0.94)',
     alignItems: 'center',
   },
-  bismillahArapca: {
-    fontSize: 30,
-    color: '#F9FAFB',
+  bismillahSadeceArapca: {
+    fontSize: 32,
+    color: '#FFFFFF',
     fontWeight: '700',
     textAlign: 'center',
-    lineHeight: 48,
-  },
-  bismillahCizgi: {
-    width: 90,
-    height: 1.5,
-    backgroundColor: '#C59B27',
-    marginVertical: 18,
-    opacity: 0.8,
-  },
-  bismillahOkunus: {
-    fontSize: 16,
-    color: '#E0B43C',
-    fontStyle: 'italic',
-    fontWeight: '600',
-    marginBottom: 6,
-  },
-  bismillahMeal: {
-    fontSize: 14,
-    color: '#D1FAE5',
-    textAlign: 'center',
-  },
-  bismillahMarka: {
-    marginTop: 28,
-    fontSize: 18,
-    color: '#E0B43C',
-    fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
-    fontStyle: 'italic',
-    letterSpacing: 1.4,
+    lineHeight: 50,
   },
   sadeIcerikBosluk: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 32 },
   sadeUstBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 },
