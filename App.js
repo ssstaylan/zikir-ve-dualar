@@ -29,6 +29,7 @@ import {
   HAC_UMRE_DUALARI,
   HAC_UMRE_GORSELLERI
 } from './data/icerikler';
+import { CEVSEN_FAZILETI, CEVSEN_BABLARI, CEVSEN_HATIME } from './data/cevsen';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -49,6 +50,10 @@ const TEMALAR = {
     sinir: '#EAE5DC',
     altMenu: '#FFFFFF',
     rozetArkaPlan: '#F2F7F4',
+    modalZemin: '#F7F5EE',
+    modalKutu: '#FFFFFF',
+    modalSinir: '#E5DFD2',
+    modalMetin: '#18221D',
   },
   dark: {
     arkaPlan: '#0A120F',
@@ -60,14 +65,18 @@ const TEMALAR = {
     sinir: '#1D332A',
     altMenu: '#0D1713',
     rozetArkaPlan: '#162922',
+    modalZemin: '#13211B',
+    modalKutu: '#1A2C24',
+    modalSinir: '#2B463A',
+    modalMetin: '#F4F7F5',
   }
 };
 
 const YAZI_OLCEKLERI = {
-  kucuk: { arapca: 20, metin: 13, satir: 20 },
-  normal: { arapca: 24, metin: 14, satir: 22 },
-  buyuk: { arapca: 28, metin: 16, satir: 26 },
-  cokBuyuk: { arapca: 32, metin: 18, satir: 29 },
+  kucuk: { arapca: 20, metin: 13, satir: 22 },
+  normal: { arapca: 24, metin: 14, satir: 25 },
+  buyuk: { arapca: 28, metin: 16, satir: 28 },
+  cokBuyuk: { arapca: 32, metin: 18, satir: 32 },
 };
 
 const ARAPCA_RENKLER = [
@@ -76,61 +85,6 @@ const ARAPCA_RENKLER = [
   { id: 'altin', ad: 'Altın', renk: '#B8891E' },
   { id: 'lacivert', ad: 'Lacivert', renk: '#1E3A8A' },
   { id: 'bordo', ad: 'Bordo', renk: '#7F1D1D' },
-];
-
-const CEVSEN_FAZILETI =
-  'Cevşenü’l-Kebîr; Peygamber Efendimizin (s.a.v.) Cebrâil (a.s.) vasıtasıyla aldığı rivayet edilen, Allah’ın (c.c.) bin bir ismini ve sıfatını içeren yüce bir münâcattır. ' +
-  '100 bâbdan oluşan bu mübarek dua, İslam âlimleri tarafından asırlardır okunmuş; manevî bir zırh, kalbe huzur, belâlara karşı sığınak ve Allah’a yakınlaşma vesilesi olarak görülmüştür.';
-
-const VARSAYILAN_CEVSEN_BABLARI = [
-  {
-    id: 'cev_1',
-    bab: 1,
-    baslik: '1. Bâb',
-    arapca:
-      'اَللّٰهُمَّ اِنّى اَسْئَلُكَ بِاَسْمَائِكَ: يَا اَللّٰهُ يَا رَحْمٰنُ يَا رَحيمُ يَا عَليمُ يَا حَليمُ يَا عَظيمُ يَا حَكيمُ يَا قَديمُ يَا مُقيمُ يَا كَريمُ. سُبْحَانَكَ يَا لَا اِلٰهَ اِلَّا اَنْتَ الْاَمَانُ الْاَمَانُ خَلِّصْنَا مِنَ النَّارِ.',
-    okunus:
-      'Allâhümme innî es’elüke bi-esmâike: Yâ Allâh, Yâ Rahmân, Yâ Rahîm, Yâ Alîm, Yâ Halîm, Yâ Azîm, Yâ Hakîm, Yâ Kadîm, Yâ Mukîm, Yâ Kerîm. Sübhâneke yâ lâ ilâhe illâ entel emânül emân hallisnâ minen nâr.',
-    anlam:
-      'Allah’ım! Şu isimlerin hürmetine Senden istiyorum: Ey Allah, Ey Rahmân, Ey Rahîm, Ey Alîm, Ey Halîm, Ey Azîm, Ey Hakîm, Ey Kadîm, Ey Mukîm, Ey Kerîm! Bütün kusurlardan münezzehsin Sen, Senden başka ilâh yoktur. Aman ver, aman ver; bizi ateşten kurtar!',
-    fazilet: 'Cevşenü’l-Kebîr’in açılış bâbıdır. Allah’ın en yüce isimleriyle rahmet ve mağfiret kapısını aralar.'
-  },
-  {
-    id: 'cev_2',
-    bab: 2,
-    baslik: '2. Bâb',
-    arapca:
-      'يَا سَيِّدَ السَّادَاتِ، يَا مُجيبَ الدَّعَوَاتِ، يَا رَافِعَ الدَّرَجَاتِ، يَا وَلِىَّ الْحَسَنَاتِ، يَا غَافِرَ الْخَطيـئَاتِ، يَا مُعْطِىَ الْمَسْئَلَاتِ، يَا قَابِلَ التَّوْبَاتِ، يَا سَامِعَ الْاَصْوَاتِ، يَا عَالِمَ الْخَفِيَّاتِ، يَا دَافِعَ الْبَلِيَّاتِ. سُبْحَانَكَ يَا لَا اِلٰهَ اِلَّا اَنْتَ الْاَمَانُ الْاَمَانُ خَلِّصْنَا مِنَ النَّارِ.',
-    okunus:
-      'Yâ Seyyides sâdât, Yâ Mucîbed daavât, Yâ Râfiad derecât, Yâ Veliyyel hasenât, Yâ Gâfirel hatîât, Yâ Mu’tiyel mes’elât, Yâ Kâbilet tevbât, Yâ Sâmial asvât, Yâ Âlimel hafiyyât, Yâ Dâfial beliyyât. Sübhâneke yâ lâ ilâhe illâ entel emânül emân hallisnâ minen nâr.',
-    anlam:
-      'Ey efendilerin Efendisi, Ey dualara icabet eden, Ey dereceleri yükselten, Ey iyiliklerin sahibi, Ey hataları bağışlayan, Ey istenenleri veren, Ey tevbeleri kabul eden, Ey sesleri işiten, Ey gizlilikleri bilen, Ey belâları defeden! Senden başka ilâh yoktur, bizi ateşten kurtar!',
-    fazilet: 'Duaların kabulü, hataların bağışlanması ve belâlardan korunmak için okunur.'
-  },
-  {
-    id: 'cev_3',
-    bab: 3,
-    baslik: '3. Bâb',
-    arapca:
-      'يَا خَيْرَ الْغَافِرينَ، يَا خَيْرَ الْفَاتِحينَ، يَا خَيْرَ النَّاصِرينَ، يَا خَيْرَ الْحَاكِمينَ، يَا خَيْرَ الرَّازِقينَ، يَا خَيْرَ الْوَارِثينَ، يَا خَيْرَ الْحَامِدينَ، يَا خَيْرَ الذَّاكِرينَ، يَا خَيْرَ الْمُنْزِلينَ، يَا خَيْرَ الْمُحْسِنينَ. سُبْحَانَكَ يَا لَا اِلٰهَ اِلَّا اَنْتَ الْاَمَانُ الْاَمَانُ خَلِّصْنَا مِنَ النَّارِ.',
-    okunus:
-      'Yâ Hayral gâfirîn, Yâ Hayral fâtihîn, Yâ Hayran nâsırîn, Yâ Hayral hâkimîn, Yâ Hayrar râzıkîn, Yâ Hayral vârisîn, Yâ Hayral hâmidîn, Yâ Hayraz zâkirîn, Yâ Hayral münzilîn, Yâ Hayral muhsinîn. Sübhâneke yâ lâ ilâhe illâ entel emânül emân hallisnâ minen nâr.',
-    anlam:
-      'Ey bağışlayanların en hayırlısı, Ey fethedenlerin en hayırlısı, Ey yardım edenlerin en hayırlısı, Ey hükmedenlerin en hayırlısı, Ey rızık verenlerin en hayırlısı, Ey vârislerin en hayırlısı, Ey hamd edenlerin en hayırlısı, Ey zikredenlerin en hayırlısı, Ey ikram edenlerin en hayırlısı! Senden başka ilâh yoktur, bizi ateşten kurtar!',
-    fazilet: 'Rızık bereketi, yardım ve hayırlı kapıların açılması niyetiyle okunur.'
-  },
-  {
-    id: 'cev_100',
-    bab: 100,
-    baslik: '100. Bâb (Hâtime)',
-    arapca:
-      'يَا مَنْ هُوَ رَبُّ الْعَرْشِ الْعَظيمِ، يَا مَنْ هُوَ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ، يَا مَنْ هُوَ الْحَىُّ الْقَيُّومُ، يَا مَنْ هُوَ الْاَوَّلُ وَالْاٰخِرُ وَالظَّاهِرُ وَالْبَاطِنُ. سُبْحَانَكَ يَا لَا اِلٰهَ اِلَّا اَنْتَ الْاَمَانُ الْاَمَانُ أَجِرْنَا مِنَ النَّارِ.',
-    okunus:
-      'Yâ men hüve Rabbül arşil azîm, Yâ men hüve âlimül gaybi veş şehâdeh, Yâ men hüvel Hayyul Kayyûm, Yâ men hüvel Evvelü vel Âhiru vez Zâhiru vel Bâtın. Sübhâneke yâ lâ ilâhe illâ entel emânül emân ecirnâ minen nâr.',
-    anlam:
-      'Ey yüce Arş’ın Rabbi, Ey görüneni ve görünmeyeni bilen, Ey ezelî ve ebedî diri olan, Ey Evvel, Âhir, Zâhir ve Bâtın olan! Senden başka ilâh yoktur. Aman ver, aman ver; bizi ateşten koru!',
-    fazilet: 'Cevşenü’l-Kebîr’in kapanış bâbıdır; tüm duaların mührü ve Rabb’e tam teslimiyet ifadesidir.'
-  }
 ];
 
 const VECIZELER = [
@@ -174,7 +128,7 @@ const VECIZELER = [
     kategori: 'İman & Âhiret',
     soz: 'Dost istersen Allah yeter. Evet, O dost ise her şey dosttur.',
     muellif: 'Bediüzzaman Said Nursî',
-    kaynaklar: [{ eser: 'Mektubat — Yirmi Üçüncü Mektup', yazar: 'Bediüzzaman Said Nursî' }]
+    kaynaklar: [{ eser: 'Mektubat — Yirmi Üçüncü Söz', yazar: 'Bediüzzaman Said Nursî' }]
   },
   {
     id: 'vec_7',
@@ -324,7 +278,6 @@ export default function App() {
   const aktifTemaAdi = temaModu === 'auto' ? (sistemTemasi || 'light') : temaModu;
   const renkler = TEMALAR[aktifTemaAdi];
 
-  // Tam ekran logo + Arapça Bismillah açılış ekranı (2 saniye)
   const [acilisGoster, setAcilisGoster] = useState(true);
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
@@ -351,9 +304,7 @@ export default function App() {
   const [hacUmreFiltre, setHacUmreFiltre] = useState('tumu');
   const [seciliKahraman, setSeciliKahraman] = useState(null);
 
-  // Sarı Ay ikonu ile açılan Meal + Okunuş + Fazilet modalı
   const [ayModalVeri, setAyModalVeri] = useState(null);
-  const [kaynakModalVeri, setKaynakModalVeri] = useState(null);
   const [paylasKartVeri, setPaylasKartVeri] = useState(null);
 
   const [yerelGorseller, setYerelGorseller] = useState({ cennet: {}, tarihi: {}, hacUmre: {} });
@@ -369,7 +320,6 @@ export default function App() {
   const [yeniKisi, setYeniKisi] = useState('');
   const [yeniDuaNotu, setYeniDuaNotu] = useState('');
 
-  // Varsayılan olarak kapalı: kullanıcı yalnızca kendi açtığında bildirim planlanır
   const [bildirimAyarlari, setBildirimAyarlari] = useState({
     zikir: { aktif: false, saat: 9, dakika: 0 },
     dua: { aktif: false, saat: 13, dakika: 0 },
@@ -503,7 +453,6 @@ export default function App() {
     }
   };
 
-  // Sadece kullanıcı değiştirdiğinde ve sadece belirlenen saatte tetiklenecek şekilde planlanır
   const bildirimleriYenidenPlanla = async (ayarlar) => {
     try {
       await Notifications.cancelAllScheduledNotificationsAsync();
@@ -724,7 +673,6 @@ export default function App() {
     return yerelGorseller.hacUmre?.[gercekIdx] || HAC_UMRE_GORSELLERI[gercekIdx];
   };
 
-  // Sarı küçük ay ikonu: Okunuş + Meal + Fazilet açar
   const AyDetayButonu = ({ baslik, okunus, anlam, fazilet, kaynaklar }) => (
     <TouchableOpacity
       style={styles.ayButon}
@@ -735,7 +683,7 @@ export default function App() {
     </TouchableOpacity>
   );
 
-  // 1. BUGÜN SEKMESİ (Namaz vakitleri kaldırıldı)
+  // 1. BUGÜN SEKMESİ
   const renderBugun = () => (
     <ScrollView contentContainerStyle={styles.sadeIcerikBosluk} showsVerticalScrollIndicator={false}>
       <View style={styles.sadeUstBar}>
@@ -758,7 +706,6 @@ export default function App() {
         </TouchableOpacity>
       </View>
 
-      {/* 1. Günün Zikri */}
       <View style={[styles.sadeKart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
         {anaSayfaGorselSerit ? (
           <Image source={{ uri: cennetGorseliAl(0) }} style={styles.inceGorselSerit} />
@@ -794,7 +741,6 @@ export default function App() {
         </View>
       </View>
 
-      {/* 2. Günün Duası */}
       <TouchableOpacity
         activeOpacity={0.85}
         onPress={() => { setDuaBolumu('peygamber'); setAktifSekme('dualar'); }}
@@ -826,7 +772,6 @@ export default function App() {
         </View>
       </TouchableOpacity>
 
-      {/* 3. Günün Vecizesi */}
       <TouchableOpacity
         activeOpacity={0.85}
         onPress={() => setAktifSekme('vecizeler')}
@@ -856,7 +801,6 @@ export default function App() {
         </View>
       </TouchableOpacity>
 
-      {/* 4. Günün İslam Kahramanı */}
       <TouchableOpacity
         activeOpacity={0.85}
         onPress={() => { setSeciliKahraman(gununKahramani); setAktifSekme('kahramanlar'); }}
@@ -886,7 +830,7 @@ export default function App() {
     </ScrollView>
   );
 
-  // 2. ZİKİRLER SEKMESİ (Arapça ön planda, meal/okunuş/fazilet sarı ay ikonuyla açılır)
+  // 2. ZİKİRLER SEKMESİ
   const renderZikirler = () => (
     <ScrollView contentContainerStyle={styles.icerikBosluk} showsVerticalScrollIndicator={false}>
       <View style={styles.ustBar}>
@@ -939,7 +883,10 @@ export default function App() {
                   <MaterialCommunityIcons name="counter" size={16} color={renkler.anaRenk} />
                   <Text style={{ color: renkler.anaRenk, fontSize: 12, fontWeight: '700' }}>Tesbih Çek</Text>
                 </TouchableOpacity>
-                <Text style={{ fontSize: 11, color: renkler.ikincilMetin }}>Meal ve fazilet için 🌙</Text>
+
+                <View style={styles.tuyKaynakKutu}>
+                  <MaterialCommunityIcons name="feather" size={16} color={renkler.ikincilMetin} />
+                </View>
               </View>
             </View>
           </View>
@@ -948,7 +895,7 @@ export default function App() {
     </ScrollView>
   );
 
-  // 3. DUALAR SEKMESİ (Arapça ön planda, meal/okunuş/fazilet sarı ay ikonuyla açılır)
+  // 3. DUALAR SEKMESİ
   const renderDualar = () => {
     const peygamberFiltreli = DUALAR.filter((d) => {
       const aramaUyumu =
@@ -1094,6 +1041,9 @@ export default function App() {
                         </View>
                         <Text style={[styles.kartBaslik, { color: renkler.metin }]}>{dua.baslik}</Text>
                         <Text style={[styles.arapcaMetin, { color: aktifArapcaRengi, fontSize: olcek.arapca }]}>{dua.arapca}</Text>
+                        <View style={styles.kartAltSatirSag}>
+                          <MaterialCommunityIcons name="feather" size={16} color={renkler.ikincilMetin} />
+                        </View>
                       </View>
                     </View>
                   );
@@ -1145,6 +1095,9 @@ export default function App() {
                         </View>
                         <Text style={[styles.kartBaslik, { color: renkler.metin }]}>{dua.baslik}</Text>
                         <Text style={[styles.arapcaMetin, { color: aktifArapcaRengi, fontSize: olcek.arapca }]}>{dua.arapca}</Text>
+                        <View style={styles.kartAltSatirSag}>
+                          <MaterialCommunityIcons name="feather" size={16} color={renkler.ikincilMetin} />
+                        </View>
                       </View>
                     </View>
                   );
@@ -1157,32 +1110,34 @@ export default function App() {
     );
   };
 
-  // 4. CEVŞEN SEKMESİ (Arapça bâblar + Fazilet + Sarı Ay ikonuyla meal/okunuş)
+  // 4. CEVŞEN SEKMESİ
   const renderCevsen = () => {
-    const filtreliBablar = VARSAYILAN_CEVSEN_BABLARI.filter(
-      (b) =>
-        b.baslik.toLowerCase().includes(cevsenArama.toLowerCase()) ||
-        b.anlam.toLowerCase().includes(cevsenArama.toLowerCase()) ||
-        b.okunus.toLowerCase().includes(cevsenArama.toLowerCase())
+    const q = cevsenArama.toLowerCase();
+    const liste = Array.isArray(CEVSEN_BABLARI) ? CEVSEN_BABLARI : [];
+    const filtreliBablar = liste.filter((b) =>
+      (b.baslik || '').toLowerCase().includes(q) ||
+      (b.anlam || '').toLowerCase().includes(q) ||
+      (b.okunus || '').toLowerCase().includes(q)
     );
 
     return (
       <ScrollView contentContainerStyle={styles.icerikBosluk} showsVerticalScrollIndicator={false}>
         <Text style={[styles.anaBaslik, { color: renkler.metin, marginBottom: 4 }]}>Cevşenü’l-Kebîr</Text>
         <Text style={{ fontSize: 12, color: renkler.ikincilMetin, marginBottom: 12 }}>
-          Arapça Bâblar • Meal ve okunuş için sarı ay ikonuna dokunun
+          Arapça Bâblar • {liste.length} Bâb
         </Text>
 
-        {/* Cevşen'in Fazileti Kartı */}
-        <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.altin, padding: 16 }]}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-            <Ionicons name="moon" size={18} color="#EAB308" />
-            <Text style={{ fontSize: 14, fontWeight: '800', color: renkler.altin }}>Cevşen’in Fazileti</Text>
+        {CEVSEN_FAZILETI ? (
+          <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.altin, padding: 16 }]}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+              <Ionicons name="moon" size={18} color="#EAB308" />
+              <Text style={{ fontSize: 14, fontWeight: '800', color: renkler.altin }}>Cevşen’in Fazileti</Text>
+            </View>
+            <Text style={[styles.anlamMetin, { color: renkler.metin, fontSize: olcek.metin, lineHeight: olcek.satir }]}>
+              {CEVSEN_FAZILETI}
+            </Text>
           </View>
-          <Text style={[styles.anlamMetin, { color: renkler.metin, fontSize: olcek.metin, lineHeight: olcek.satir }]}>
-            {CEVSEN_FAZILETI}
-          </Text>
-        </View>
+        ) : null}
 
         <TextInput
           placeholder="Bâb numarası veya kelime ara..."
@@ -1198,7 +1153,7 @@ export default function App() {
             <View key={b.id} style={[styles.sadeKart, { backgroundColor: renkler.kart, borderColor: renkler.sinir }]}>
               <View style={styles.sadeKartIcerik}>
                 <View style={styles.etiketSatir}>
-                  <Text style={[styles.sadeEtiket, { color: renkler.altin }]}>{b.baslik.toUpperCase()}</Text>
+                  <Text style={[styles.sadeEtiket, { color: renkler.altin }]}>{(b.baslik || '').toUpperCase()}</Text>
                   <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
                     <TouchableOpacity onPress={() => favoriToggle(b.id)}>
                       <Ionicons name={fav ? 'heart' : 'heart-outline'} size={20} color={fav ? '#DC2626' : renkler.ikincilMetin} />
@@ -1215,15 +1170,41 @@ export default function App() {
                 <Text style={[styles.arapcaMetin, { color: aktifArapcaRengi, fontSize: olcek.arapca, lineHeight: olcek.arapca * 1.75, marginTop: 10 }]}>
                   {b.arapca}
                 </Text>
+
+                <View style={styles.kartAltSatirSag}>
+                  <MaterialCommunityIcons name="feather" size={16} color={renkler.ikincilMetin} />
+                </View>
               </View>
             </View>
           );
         })}
+
+        {CEVSEN_HATIME ? (
+          <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.altin, padding: 18, marginTop: 4 }]}>
+            <View style={styles.etiketSatir}>
+              <Text style={[styles.sadeEtiket, { color: renkler.altin }]}>{(CEVSEN_HATIME.baslik || 'HÂTİME').toUpperCase()}</Text>
+              <AyDetayButonu
+                baslik={CEVSEN_HATIME.baslik || 'Hâtime'}
+                okunus={CEVSEN_HATIME.okunus}
+                anlam={CEVSEN_HATIME.anlam}
+                fazilet={CEVSEN_HATIME.fazilet}
+              />
+            </View>
+            {CEVSEN_HATIME.arapca ? (
+              <Text style={[styles.arapcaMetin, { color: aktifArapcaRengi, fontSize: olcek.arapca, lineHeight: olcek.arapca * 1.75, marginTop: 10 }]}>
+                {CEVSEN_HATIME.arapca}
+              </Text>
+            ) : null}
+            <View style={styles.kartAltSatirSag}>
+              <MaterialCommunityIcons name="feather" size={16} color={renkler.ikincilMetin} />
+            </View>
+          </View>
+        ) : null}
       </ScrollView>
     );
   };
 
-  // 5. VECİZELER SEKMESİ (Görsellerle süslendi)
+  // 5. VECİZELER SEKMESİ
   const renderVecizeler = () => {
     const kategoriler = ['Tümü', 'İman & Âhiret', 'Dua & İbadet', 'Kur’ân & Sünnet', 'Hikmet & Ahlâk', 'Favoriler'];
     const filtreliVecizeler = VECIZELER.filter((v) => {
@@ -1289,9 +1270,12 @@ export default function App() {
                 <Text style={[styles.vecizeListeMetin, { color: renkler.metin, fontSize: olcek.metin + 2, lineHeight: olcek.satir + 4 }]}>
                   “{v.soz}”
                 </Text>
-                <Text style={{ fontSize: 12, fontWeight: '700', color: renkler.anaRenk, marginTop: 10 }}>
-                  — {v.muellif}
-                </Text>
+                <View style={styles.kartAltSatir}>
+                  <Text style={{ fontSize: 12, fontWeight: '700', color: renkler.anaRenk }}>
+                    — {v.muellif}
+                  </Text>
+                  <MaterialCommunityIcons name="feather" size={16} color={renkler.ikincilMetin} />
+                </View>
               </View>
             </View>
           );
@@ -1379,6 +1363,9 @@ export default function App() {
               <Text style={[styles.anlamMetin, { color: renkler.ikincilMetin, fontSize: olcek.metin, lineHeight: olcek.satir }]}>
                 {k.ozet}
               </Text>
+              <View style={styles.kartAltSatirSag}>
+                <MaterialCommunityIcons name="feather" size={16} color={renkler.ikincilMetin} />
+              </View>
             </View>
           </TouchableOpacity>
         ))}
@@ -1386,12 +1373,11 @@ export default function App() {
     );
   };
 
-  // 7. AYARLAR SEKMESİ (Kapsayıcı ama sade)
+  // 7. AYARLAR SEKMESİ
   const renderAyarlar = () => (
     <ScrollView contentContainerStyle={styles.icerikBosluk} showsVerticalScrollIndicator={false}>
       <Text style={[styles.anaBaslik, { color: renkler.metin, marginBottom: 14 }]}>Ayarlar</Text>
 
-      {/* Görünüm & Arapça Hat Ayarları */}
       <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir, padding: 16 }]}>
         <View style={styles.ayarBaslikSatir}>
           <Ionicons name="color-palette-outline" size={20} color={renkler.altin} />
@@ -1462,7 +1448,6 @@ export default function App() {
         </View>
       </View>
 
-      {/* Zikirmatik */}
       <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir, padding: 16 }]}>
         <View style={styles.ayarBaslikSatir}>
           <MaterialCommunityIcons name="counter" size={20} color={renkler.altin} />
@@ -1491,7 +1476,6 @@ export default function App() {
         </View>
       </View>
 
-      {/* Günlük Hatırlatmalar (Sadece saati gelince çalışır) */}
       <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir, padding: 16 }]}>
         <View style={styles.ayarBaslikSatir}>
           <Ionicons name="notifications-outline" size={20} color={renkler.altin} />
@@ -1524,7 +1508,6 @@ export default function App() {
         ))}
       </View>
 
-      {/* Veri & Önbellek */}
       <View style={[styles.kart, { backgroundColor: renkler.kart, borderColor: renkler.sinir, padding: 16 }]}>
         <View style={styles.ayarBaslikSatir}>
           <Ionicons name="server-outline" size={20} color={renkler.altin} />
@@ -1568,7 +1551,7 @@ export default function App() {
         {aktifSekme === 'ayarlar' && renderAyarlar()}
       </View>
 
-      {/* SARI AY İKONU İLE AÇILAN MEAL / OKUNUŞ / FAZİLET PENCERESİ */}
+      {/* SARI AY İKONU İLE AÇILAN OKUNAKLI DETAY PENCERESİ */}
       <Modal
         visible={!!ayModalVeri}
         transparent
@@ -1576,55 +1559,66 @@ export default function App() {
         onRequestClose={() => setAyModalVeri(null)}
       >
         <TouchableOpacity style={styles.modalArkaPlan} activeOpacity={1} onPress={() => setAyModalVeri(null)}>
-          <View style={[styles.modalKutu, { backgroundColor: renkler.kart, borderColor: '#EAB308' }]}>
-            <View style={styles.modalBaslikSatir}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={() => {}}
+            style={[styles.modalKutu, { backgroundColor: renkler.modalZemin, borderColor: '#EAB308' }]}
+          >
+            <View style={[styles.modalBaslikSatir, { borderBottomWidth: 1, borderBottomColor: renkler.modalSinir, paddingBottom: 12 }]}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1, marginRight: 8 }}>
                 <Ionicons name="moon" size={20} color="#EAB308" />
-                <Text style={[styles.kartBaslik, { color: renkler.metin, marginBottom: 0 }]}>{ayModalVeri?.baslik}</Text>
+                <Text style={[styles.kartBaslik, { color: renkler.modalMetin, marginBottom: 0, flex: 1 }]} numberOfLines={2}>
+                  {ayModalVeri?.baslik}
+                </Text>
               </View>
               <TouchableOpacity onPress={() => setAyModalVeri(null)}>
-                <Ionicons name="close" size={24} color={renkler.ikincilMetin} />
+                <Ionicons name="close" size={26} color={renkler.modalMetin} />
               </TouchableOpacity>
             </View>
 
-            <ScrollView style={{ maxHeight: 420 }}>
+            <ScrollView style={{ maxHeight: 520 }} contentContainerStyle={{ paddingTop: 12, paddingBottom: 16 }} showsVerticalScrollIndicator={false}>
               {ayModalVeri?.okunus ? (
-                <View style={{ marginTop: 10 }}>
+                <View style={[styles.modalBolumKart, { backgroundColor: renkler.modalKutu, borderColor: renkler.modalSinir }]}>
                   <Text style={[styles.etiket, { color: renkler.altin }]}>TÜRKÇE OKUNUŞU</Text>
-                  <Text style={[styles.okunusMetin, { color: renkler.anaRenk, marginTop: 4, fontSize: olcek.metin }]}>
+                  <Text style={[styles.okunusMetin, { color: renkler.modalMetin, marginTop: 6, fontSize: olcek.metin + 1.5, lineHeight: olcek.satir + 8 }]}>
                     {ayModalVeri.okunus}
                   </Text>
                 </View>
               ) : null}
 
               {ayModalVeri?.anlam ? (
-                <View style={{ marginTop: 12 }}>
+                <View style={[styles.modalBolumKart, { backgroundColor: renkler.modalKutu, borderColor: renkler.modalSinir }]}>
                   <Text style={[styles.etiket, { color: renkler.altin }]}>TÜRKÇE MEALİ</Text>
-                  <Text style={[styles.anlamMetin, { color: renkler.metin, marginTop: 4, fontSize: olcek.metin, lineHeight: olcek.satir }]}>
+                  <Text style={[styles.anlamMetin, { color: renkler.modalMetin, marginTop: 6, fontSize: olcek.metin + 1.5, lineHeight: olcek.satir + 8 }]}>
                     {ayModalVeri.anlam}
                   </Text>
                 </View>
               ) : null}
 
               {ayModalVeri?.fazilet ? (
-                <View style={[styles.faziletKutu, { backgroundColor: renkler.rozetArkaPlan, marginTop: 14 }]}>
-                  <Text style={[styles.etiket, { color: renkler.altin, marginBottom: 4 }]}>FAZİLETİ</Text>
-                  <Text style={[styles.faziletMetin, { color: renkler.metin }]}>{ayModalVeri.fazilet}</Text>
+                <View style={[styles.faziletKutu, { backgroundColor: renkler.modalKutu, borderWidth: 1, borderColor: renkler.modalSinir }]}>
+                  <Text style={[styles.etiket, { color: renkler.altin, marginBottom: 6 }]}>FAZİLETİ</Text>
+                  <Text style={[styles.faziletMetin, { color: renkler.modalMetin, fontSize: olcek.metin + 0.5, lineHeight: olcek.satir + 6 }]}>
+                    {ayModalVeri.fazilet}
+                  </Text>
                 </View>
               ) : null}
 
               {ayModalVeri?.kaynaklar?.length ? (
-                <View style={{ marginTop: 14 }}>
-                  <Text style={[styles.etiket, { color: renkler.altin, marginBottom: 4 }]}>KAYNAK</Text>
+                <View style={[styles.modalBolumKart, { backgroundColor: renkler.modalKutu, borderColor: renkler.modalSinir }]}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4 }}>
+                    <MaterialCommunityIcons name="feather" size={16} color={renkler.altin} />
+                    <Text style={[styles.etiket, { color: renkler.altin }]}>KAYNAK</Text>
+                  </View>
                   {ayModalVeri.kaynaklar.map((k, idx) => (
-                    <Text key={idx} style={{ fontSize: 12, color: renkler.ikincilMetin }}>
+                    <Text key={idx} style={{ fontSize: 13, lineHeight: 21, color: renkler.modalMetin }}>
                       • {k.eser} ({k.yazar})
                     </Text>
                   ))}
                 </View>
               ) : null}
             </ScrollView>
-          </View>
+          </TouchableOpacity>
         </TouchableOpacity>
       </Modal>
 
@@ -1682,7 +1676,7 @@ export default function App() {
         </View>
       </Modal>
 
-      {/* ALT MENÜ (7 Sekme) */}
+      {/* ALT MENÜ */}
       <View style={[styles.altMenu, { backgroundColor: renkler.altMenu, borderColor: renkler.sinir }]}>
         {[
           { id: 'bugun', ad: 'Bugün', ikon: 'sunny-outline' },
@@ -1712,7 +1706,7 @@ export default function App() {
         })}
       </View>
 
-      {/* TAM EKRAN LOGO + ARAPÇA BİSMİLLAH AÇILIŞ EKRANI (2 SANİYE) */}
+      {/* AÇILIŞ EKRANI */}
       {acilisGoster ? (
         <Animated.View style={[styles.tamEkranAcilis, { opacity: fadeAnim }]}>
           <Image
@@ -1786,12 +1780,15 @@ const styles = StyleSheet.create({
   etiket: { fontSize: 11, fontWeight: '800', letterSpacing: 0.8 },
   kartBaslik: { fontSize: 17, fontWeight: '700', marginBottom: 8 },
   arapcaMetin: { textAlign: 'right', lineHeight: 38, marginVertical: 6, fontWeight: '600' },
-  okunusMetin: { fontStyle: 'italic', marginBottom: 6, lineHeight: 21 },
-  anlamMetin: { lineHeight: 22 },
-  hikayeMetin: { lineHeight: 25 },
-  faziletKutu: { padding: 12, borderRadius: 10 },
-  faziletMetin: { fontSize: 13, lineHeight: 20 },
+  okunusMetin: { fontStyle: 'italic', marginBottom: 6, lineHeight: 24 },
+  anlamMetin: { lineHeight: 24 },
+  hikayeMetin: { lineHeight: 26 },
+  modalBolumKart: { padding: 14, borderRadius: 14, borderWidth: 1, marginBottom: 12 },
+  faziletKutu: { padding: 14, borderRadius: 14, marginBottom: 12 },
+  faziletMetin: { fontSize: 14, lineHeight: 23 },
   kartAltSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 12 },
+  kartAltSatirSag: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', marginTop: 10 },
+  tuyKaynakKutu: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6, paddingVertical: 4 },
   ayButon: { padding: 4, alignItems: 'center', justifyContent: 'center' },
   tesbihRozetButon: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 7, paddingHorizontal: 12, borderRadius: 20 },
   tesbihMiniButon: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 5, paddingHorizontal: 10, borderRadius: 8 },
@@ -1816,7 +1813,7 @@ const styles = StyleSheet.create({
   altMenu: { flexDirection: 'row', borderTopWidth: 1, paddingVertical: 8, paddingHorizontal: 2 },
   sekmeButon: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   sekmeYazi: { fontSize: 9, fontWeight: '700', marginTop: 3 },
-  modalArkaPlan: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'flex-end' },
+  modalArkaPlan: { flex: 1, backgroundColor: 'rgba(0,0,0,0.65)', justifyContent: 'flex-end' },
   modalKutu: { borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, borderTopWidth: 2 },
   modalBaslikSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
 });
